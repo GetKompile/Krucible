@@ -1,6 +1,6 @@
 # Developer & Integrator Overview
 
-`GetKompile/krucible-harness` is structured as a standalone, zero-submodule Kompile spin repository mirroring `elthoria-ai/elthoria-harness`:
+`GetKompile/Krucible` is structured as a standalone, zero-submodule Kompile spin repository mirroring `elthoria-ai/elthoria-harness`:
 
 | Module / Directory | Purpose |
 | --- | --- |

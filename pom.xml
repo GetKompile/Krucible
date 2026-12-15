@@ -11,7 +11,7 @@
 
   <name>Krucible Harness (Parent)</name>
   <description>Apache-2.0 local-first decision support harness for messy operational data — built as a standalone Kompile spin paired with Contextual Intelligence (:8083), .kgraph reasoning, and companion plugins.</description>
-  <url>https://getkompile.github.io/krucible-harness/</url>
+  <url>https://getkompile.github.io/Krucible/</url>
 
   <licenses>
     <license>
@@ -21,9 +21,9 @@
   </licenses>
 
   <scm>
-    <url>https://github.com/GetKompile/krucible-harness</url>
-    <connection>scm:git:https://github.com/GetKompile/krucible-harness.git</connection>
-    <developerConnection>scm:git:git@github.com:GetKompile/krucible-harness.git</developerConnection>
+    <url>https://github.com/GetKompile/Krucible</url>
+    <connection>scm:git:https://github.com/GetKompile/Krucible.git</connection>
+    <developerConnection>scm:git:git@github.com:GetKompile/Krucible.git</developerConnection>
   </scm>
 
   <modules>

@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitepress'
 
-const base = process.env.DOCS_BASE || '/krucible-harness/'
+const base = process.env.DOCS_BASE || '/Krucible/'
 
 const analystSidebar = [
   {
@@ -175,11 +175,11 @@ export default defineConfig({
     },
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/GetKompile/krucible-harness' }
+      { icon: 'github', link: 'https://github.com/GetKompile/Krucible' }
     ],
 
     editLink: {
-      pattern: 'https://github.com/GetKompile/krucible-harness/edit/main/docs/:path',
+      pattern: 'https://github.com/GetKompile/Krucible/edit/main/docs/:path',
       text: 'Edit this page on GitHub'
     },
 

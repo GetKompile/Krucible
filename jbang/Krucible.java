@@ -22,7 +22,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
 public class Krucible {
-    private static final String GITHUB_REPO = System.getenv().getOrDefault("KRUCIBLE_GITHUB_REPO", "GetKompile/krucible-harness");
+    private static final String GITHUB_REPO = System.getenv().getOrDefault("KRUCIBLE_GITHUB_REPO", "GetKompile/Krucible");
 
     public static void main(String[] args) throws Exception {
         List<String> argv = Arrays.asList(args);

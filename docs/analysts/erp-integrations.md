@@ -69,4 +69,4 @@ Inside `krucible chat` or `krucible web`, use the built-in **`/krucible-erp`** s
 
 Crawled ERP records land as Markdown documents with stable per-record provenance inside `graph.kgraph`, ready to reconcile against supplier PDFs, spreadsheets, emails, and Obsidian notes with full `SUPPORTED` / `REFUTED` / `UNKNOWN` proof traces.
 
-Ready-to-adapt templates for all 11 ERPs ship in [`integrations/erp/erp-crawl-presets.json`](https://github.com/GetKompile/krucible-harness/blob/main/integrations/erp/erp-crawl-presets.json) and inside your installed `~/.krucible` distribution under `share/krucible/integrations/erp/`.
+Ready-to-adapt templates for all 11 ERPs ship in [`integrations/erp/erp-crawl-presets.json`](https://github.com/GetKompile/Krucible/blob/main/integrations/erp/erp-crawl-presets.json) and inside your installed `~/.krucible` distribution under `share/krucible/integrations/erp/`.

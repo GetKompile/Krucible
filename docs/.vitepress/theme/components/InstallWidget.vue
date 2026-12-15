@@ -13,13 +13,13 @@ const latestPrerelease = ref<string | null>(null)
 
 const command = computed(() => {
   if (platform.value === 'unix') {
-    const base = 'curl -fsSL https://raw.githubusercontent.com/GetKompile/krucible-harness/main/install.sh | bash'
+    const base = 'curl -fsSL https://raw.githubusercontent.com/GetKompile/Krucible/main/install.sh | bash'
     return channel.value === 'prerelease' ? `${base} -s -- --channel prerelease` : base
   }
   if (channel.value === 'prerelease') {
-    return '& ([scriptblock]::Create((irm https://raw.githubusercontent.com/GetKompile/krucible-harness/main/install.ps1))) -Channel prerelease'
+    return '& ([scriptblock]::Create((irm https://raw.githubusercontent.com/GetKompile/Krucible/main/install.ps1))) -Channel prerelease'
   }
-  return 'irm https://raw.githubusercontent.com/GetKompile/krucible-harness/main/install.ps1 | iex'
+  return 'irm https://raw.githubusercontent.com/GetKompile/Krucible/main/install.ps1 | iex'
 })
 
 const activeVersion = computed(() =>
@@ -28,8 +28,8 @@ const activeVersion = computed(() =>
 
 const releaseUrl = computed(() =>
   activeVersion.value
-    ? `https://github.com/GetKompile/krucible-harness/releases/tag/${activeVersion.value}`
-    : 'https://github.com/GetKompile/krucible-harness/releases'
+    ? `https://github.com/GetKompile/Krucible/releases/tag/${activeVersion.value}`
+    : 'https://github.com/GetKompile/Krucible/releases'
 )
 
 async function copyCommand() {
@@ -49,7 +49,7 @@ onMounted(async () => {
     platform.value = 'windows'
   }
   try {
-    const res = await fetch('https://api.github.com/repos/GetKompile/krucible-harness/releases?per_page=20', {
+    const res = await fetch('https://api.github.com/repos/GetKompile/Krucible/releases?per_page=20', {
       headers: { Accept: 'application/vnd.github+json' }
     })
     if (!res.ok) return
@@ -150,7 +150,7 @@ onMounted(async () => {
           <a :href="withBase('/playbooks/')">Playbooks</a>
           <a :href="withBase('/analysts/erp-integrations')">11 ERPs</a>
           <a :href="withBase('/getting-started/installation')">Install options</a>
-          <a href="https://github.com/GetKompile/krucible-harness/releases" target="_blank" rel="noopener noreferrer">
+          <a href="https://github.com/GetKompile/Krucible/releases" target="_blank" rel="noopener noreferrer">
             All releases
           </a>
         </div>

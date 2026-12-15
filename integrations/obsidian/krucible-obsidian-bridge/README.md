@@ -4,7 +4,7 @@ Connect **Obsidian** directly to your local **Krucible Harness** over **Agent Cl
 
 ## Install in Obsidian
 
-1. Download [`krucible-obsidian-bridge.zip`](https://getkompile.github.io/krucible-harness/obsidian/krucible-obsidian-bridge.zip) (or copy `share/krucible/integrations/obsidian/krucible-obsidian-bridge/` from your `~/.krucible` install).
+1. Download [`krucible-obsidian-bridge.zip`](https://getkompile.github.io/Krucible/obsidian/krucible-obsidian-bridge.zip) (or copy `share/krucible/integrations/obsidian/krucible-obsidian-bridge/` from your `~/.krucible` install).
 2. Extract `krucible-obsidian-bridge/` into `<your-vault>/.obsidian/plugins/krucible-obsidian-bridge/`.
 3. Open **Obsidian → Settings → Community Plugins**, enable **Krucible Decision Vault Bridge**, and configure your ACP URL.
 

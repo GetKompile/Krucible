@@ -7,13 +7,13 @@
 # ~/.krucible/bin to your shell PATH.
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/GetKompile/krucible-harness/main/install.sh | bash
-#   curl -fsSL https://raw.githubusercontent.com/GetKompile/krucible-harness/main/install.sh | bash -s -- --channel prerelease
-#   curl -fsSL https://raw.githubusercontent.com/GetKompile/krucible-harness/main/install.sh | bash -s -- --version 0.1.0
+#   curl -fsSL https://raw.githubusercontent.com/GetKompile/Krucible/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/GetKompile/Krucible/main/install.sh | bash -s -- --channel prerelease
+#   curl -fsSL https://raw.githubusercontent.com/GetKompile/Krucible/main/install.sh | bash -s -- --version 0.1.0
 # ──────────────────────────────────────────────────────────────────────────────
 set -euo pipefail
 
-GITHUB_REPO="${KRUCIBLE_GITHUB_REPO:-GetKompile/krucible-harness}"
+GITHUB_REPO="${KRUCIBLE_GITHUB_REPO:-GetKompile/Krucible}"
 INSTALL_DIR="${KRUCIBLE_INSTALL_DIR:-$HOME/.krucible}"
 VERSION="${KRUCIBLE_VERSION:-}"
 CHANNEL="${KRUCIBLE_CHANNEL:-stable}"

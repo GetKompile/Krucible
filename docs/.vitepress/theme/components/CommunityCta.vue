@@ -11,7 +11,7 @@ const props = withDefaults(
   }
 )
 
-const REPO = 'GetKompile/krucible-harness'
+const REPO = 'GetKompile/Krucible'
 const GITHUB_URL = `https://github.com/${REPO}`
 const RELEASES_URL = `${GITHUB_URL}/releases`
 const STAR_CACHE_KEY = 'krucible:github-stars:v1'
@@ -28,12 +28,12 @@ const installCommands = [
   {
     id: 'unix',
     label: 'macOS & Linux',
-    cmd: 'curl -fsSL https://raw.githubusercontent.com/GetKompile/krucible-harness/main/install.sh | bash'
+    cmd: 'curl -fsSL https://raw.githubusercontent.com/GetKompile/Krucible/main/install.sh | bash'
   },
   {
     id: 'windows',
     label: 'Windows (PowerShell)',
-    cmd: 'irm https://raw.githubusercontent.com/GetKompile/krucible-harness/main/install.ps1 | iex'
+    cmd: 'irm https://raw.githubusercontent.com/GetKompile/Krucible/main/install.ps1 | iex'
   },
   {
     id: 'launch',

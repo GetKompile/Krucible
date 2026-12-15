@@ -8,10 +8,10 @@
     and adds %USERPROFILE%\.krucible\bin to your user PATH.
 
 .EXAMPLE
-    irm https://raw.githubusercontent.com/GetKompile/krucible-harness/main/install.ps1 | iex
+    irm https://raw.githubusercontent.com/GetKompile/Krucible/main/install.ps1 | iex
 
 .EXAMPLE
-    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/GetKompile/krucible-harness/main/install.ps1))) -Channel prerelease
+    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/GetKompile/Krucible/main/install.ps1))) -Channel prerelease
 #>
 [CmdletBinding()]
 param(
@@ -28,7 +28,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 
-$GitHubRepo = "GetKompile/krucible-harness"
+$GitHubRepo = "GetKompile/Krucible"
 
 if ($Stable -and $Prerelease) {
     throw "Cannot combine -Stable and -Prerelease."

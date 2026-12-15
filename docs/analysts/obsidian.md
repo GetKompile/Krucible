@@ -4,7 +4,7 @@ Keep your operational research notes, supplier bulletins, and verified decision 
 
 ## 1. Download & Install the Plugin
 
-- **Pre-packaged ZIP:** [`krucible-obsidian-bridge.zip`](https://getkompile.github.io/krucible-harness/obsidian/krucible-obsidian-bridge.zip) ([`manifest.json`](https://getkompile.github.io/krucible-harness/obsidian/manifest.json) · [SHA-256](https://getkompile.github.io/krucible-harness/obsidian/krucible-obsidian-bridge.zip.sha256))
+- **Pre-packaged ZIP:** [`krucible-obsidian-bridge.zip`](https://getkompile.github.io/Krucible/obsidian/krucible-obsidian-bridge.zip) ([`manifest.json`](https://getkompile.github.io/Krucible/obsidian/manifest.json) · [SHA-256](https://getkompile.github.io/Krucible/obsidian/krucible-obsidian-bridge.zip.sha256))
 - **From your local `~/.krucible` install:** copy `~/.krucible/components/krucible/current/share/krucible/integrations/obsidian/krucible-obsidian-bridge/`
 
 Extract the `krucible-obsidian-bridge/` directory into:

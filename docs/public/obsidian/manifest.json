@@ -5,7 +5,7 @@
   "minAppVersion": "1.5.0",
   "description": "Connect Obsidian directly to your local Krucible Harness over ACP v1: send notes to Fact Sheets, verify claims with SUPPORTED/REFUTED/UNKNOWN proof traces, and sync .kgraph decision briefs.",
   "author": "Kompile Inc.",
-  "authorUrl": "https://getkompile.github.io/krucible-harness/",
+  "authorUrl": "https://getkompile.github.io/Krucible/",
   "fundingUrl": "",
   "isDesktopOnly": false
 }

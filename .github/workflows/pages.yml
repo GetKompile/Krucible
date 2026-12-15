@@ -46,7 +46,7 @@ jobs:
       - name: Package Obsidian plugin & build VitePress site
         working-directory: docs
         env:
-          DOCS_BASE: /krucible-harness/
+          DOCS_BASE: /Krucible/
         run: npm run build
 
       - name: Upload Pages artifact

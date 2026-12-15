@@ -171,7 +171,7 @@ Krucible's pre-built `krucible-ops-channel` policy restricts channel agents to r
 | Harness | Focus | Repository & Surface |
 | --- | --- | --- |
 | **[Kompile](https://getkompile.github.io/kompile/)** | **Coding-agent workbench** for developers running Claude Code, Codex, OpenCode, Hermes, and local models across peers. | `GetKompile/kompile` · CLI, Web Harness (`:8081`), Coding Tools (`:8084`) |
-| **Krucible** *(this site)* | **Decision support harness** for reconciling messy disparate data sources into verifiable `.kgraph` models and proof traces. | `GetKompile/krucible-harness` · Decision Workbench, Contextual Intelligence (`:8083`), Obsidian Plugin |
+| **Krucible** *(this site)* | **Decision support harness** for reconciling messy disparate data sources into verifiable `.kgraph` models and proof traces. | `GetKompile/Krucible` · Decision Workbench, Contextual Intelligence (`:8083`), Obsidian Plugin |
 | **[Elthoria](https://elthoria-ai.github.io/elthoria-harness/)** | **Interactive world and game harness** built on the same isolated Kompile spin architecture. | `elthoria-ai/elthoria-harness` · TTRPG Engine, Tactical/Hex Boards, Foundry VTT Plugin |
 
 ---

@@ -1,26 +1,26 @@
 # Installation, Builds & Spin Packaging
 
-Krucible Harness (`GetKompile/krucible-harness`) is a **100% self-contained** standalone repository built on the same isolated Kompile spin pattern as **Elthoria**.
+Krucible Harness (`GetKompile/Krucible`) is a **100% self-contained** standalone repository built on the same isolated Kompile spin pattern as **Elthoria**.
 
 ## 1. One-Command Install (`~/.krucible`)
 
 ```bash
 # macOS & Linux
-curl -fsSL https://raw.githubusercontent.com/GetKompile/krucible-harness/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/GetKompile/Krucible/main/install.sh | bash
 
 # Pin a version or prerelease channel
-curl -fsSL https://raw.githubusercontent.com/GetKompile/krucible-harness/main/install.sh | bash -s -- --channel prerelease
+curl -fsSL https://raw.githubusercontent.com/GetKompile/Krucible/main/install.sh | bash -s -- --channel prerelease
 ```
 
 ```powershell
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/GetKompile/krucible-harness/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/GetKompile/Krucible/main/install.ps1 | iex
 ```
 
 Or run via **JBang** on any platform:
 
 ```bash
-jbang app install krucible@GetKompile/krucible-harness
+jbang app install krucible@GetKompile/Krucible
 ```
 
 ## 2. Build & Test From Source

@@ -2,7 +2,7 @@
 
 Following the same battle-tested spin architecture proven in **`elthoria-harness`**, Krucible locks in these architectural decisions up front so teams can push, release, and extend it cleanly from day one:
 
-1. **Standalone Repository (Never a `kompile` Submodule):** Independent Git history, independent Maven reactor (`ai.kompile.krucible:krucible-parent`), independent GitHub Actions & Releases (`GetKompile/krucible-harness`).
+1. **Standalone Repository (Never a `kompile` Submodule):** Independent Git history, independent Maven reactor (`ai.kompile.krucible:krucible-parent`), independent GitHub Actions & Releases (`GetKompile/Krucible`).
 2. **Isolated Install Home (`~/.krucible`):** Installing or upgrading Krucible never modifies `~/.kompile`, credentials, or coding workspaces. Atomic release switching lives under `~/.krucible/components/krucible/releases/`.
 3. **Strict Process Boundary:** Kompile owns chat, auth, model routing, Enforcer/Judge, and `.kgraph`/crawl execution; `krucible-mcp-server` owns deterministic operational tools and runs as a child stdio MCP process (`KRUCIBLE_KOMPILE_HARNESS_CHILD=true`).
 4. **Zero-Native-Binary Portable Distribution (`krucible-harness-any.zip`):** Pure Java 17 + zero-Angular esbuild web panels keep the release archive compact, platform-neutral, and runnable via `install.sh`, `install.ps1`, or JBang.

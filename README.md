@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://getkompile.github.io/krucible-harness/">
+  <a href="https://getkompile.github.io/Krucible/">
     <img alt="Krucible" src="docs/public/images/logo/krucible-logo.jpg" width="220" style="border-radius: 16px;" />
   </a>
 </p>
@@ -12,23 +12,23 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/GetKompile/krucible-harness/actions/workflows/ci.yml"><img src="https://github.com/GetKompile/krucible-harness/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://github.com/GetKompile/krucible-harness/actions/workflows/release.yml"><img src="https://github.com/GetKompile/krucible-harness/actions/workflows/release.yml/badge.svg" alt="Release" /></a>
-  <a href="https://github.com/GetKompile/krucible-harness/actions/workflows/pages.yml"><img src="https://github.com/GetKompile/krucible-harness/actions/workflows/pages.yml/badge.svg" alt="Docs" /></a>
-  <a href="https://github.com/GetKompile/krucible-harness/releases"><img src="https://img.shields.io/github/v/release/GetKompile/krucible-harness?include_prereleases&label=release" alt="Latest Release" /></a>
+  <a href="https://github.com/GetKompile/Krucible/actions/workflows/ci.yml"><img src="https://github.com/GetKompile/Krucible/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/GetKompile/Krucible/actions/workflows/release.yml"><img src="https://github.com/GetKompile/Krucible/actions/workflows/release.yml/badge.svg" alt="Release" /></a>
+  <a href="https://github.com/GetKompile/Krucible/actions/workflows/pages.yml"><img src="https://github.com/GetKompile/Krucible/actions/workflows/pages.yml/badge.svg" alt="Docs" /></a>
+  <a href="https://github.com/GetKompile/Krucible/releases"><img src="https://img.shields.io/github/v/release/GetKompile/Krucible?include_prereleases&label=release" alt="Latest Release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-orange.svg" alt="Apache-2.0 License" /></a>
 </p>
 
 <p align="center">
-  <a href="https://getkompile.github.io/krucible-harness/"><strong>Documentation</strong></a> ·
-  <a href="https://getkompile.github.io/krucible-harness/how-it-works">How It Works</a> ·
-  <a href="https://getkompile.github.io/krucible-harness/playbooks/">Pre-Done Playbooks</a> ·
-  <a href="https://getkompile.github.io/krucible-harness/analysts/erp-integrations">11 ERP Connectors</a> ·
-  <a href="https://getkompile.github.io/krucible-harness/analysts/contextual-intelligence">Contextual Intelligence (:8083)</a> ·
-  <a href="https://getkompile.github.io/krucible-harness/analysts/obsidian">Obsidian Plugin</a> ·
-  <a href="https://getkompile.github.io/krucible-harness/concepts/component-profile">Component Profile</a> ·
-  <a href="https://getkompile.github.io/krucible-harness/reference/mcp-tools">27 MCP Tools</a> ·
-  <a href="https://github.com/GetKompile/krucible-harness/releases">Releases</a>
+  <a href="https://getkompile.github.io/Krucible/"><strong>Documentation</strong></a> ·
+  <a href="https://getkompile.github.io/Krucible/how-it-works">How It Works</a> ·
+  <a href="https://getkompile.github.io/Krucible/playbooks/">Pre-Done Playbooks</a> ·
+  <a href="https://getkompile.github.io/Krucible/analysts/erp-integrations">11 ERP Connectors</a> ·
+  <a href="https://getkompile.github.io/Krucible/analysts/contextual-intelligence">Contextual Intelligence (:8083)</a> ·
+  <a href="https://getkompile.github.io/Krucible/analysts/obsidian">Obsidian Plugin</a> ·
+  <a href="https://getkompile.github.io/Krucible/concepts/component-profile">Component Profile</a> ·
+  <a href="https://getkompile.github.io/Krucible/reference/mcp-tools">27 MCP Tools</a> ·
+  <a href="https://github.com/GetKompile/Krucible/releases">Releases</a>
 </p>
 
 ---
@@ -61,17 +61,17 @@ Krucible installs self-contained into **`~/.krucible`** and never modifies `~/.k
 
 **macOS & Linux**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/GetKompile/krucible-harness/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/GetKompile/Krucible/main/install.sh | bash
 ```
 
 **Windows (PowerShell)**
 ```powershell
-irm https://raw.githubusercontent.com/GetKompile/krucible-harness/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/GetKompile/Krucible/main/install.ps1 | iex
 ```
 
 **JBang (Any OS/Architecture)**
 ```bash
-jbang app install krucible@GetKompile/krucible-harness
+jbang app install krucible@GetKompile/Krucible
 ```
 
 ### 2. Launch
@@ -136,7 +136,7 @@ krucible erp auth --name odoo-prod --source-type ODOO \
 krucible erp list
 ```
 
-Ready-to-adapt crawl envelopes for all 11 ERPs ship in [integrations/erp/erp-crawl-presets.json](integrations/erp/erp-crawl-presets.json). See the full **[11 ERP Integrations Guide](https://getkompile.github.io/krucible-harness/analysts/erp-integrations)**.
+Ready-to-adapt crawl envelopes for all 11 ERPs ship in [integrations/erp/erp-crawl-presets.json](integrations/erp/erp-crawl-presets.json). See the full **[11 ERP Integrations Guide](https://getkompile.github.io/Krucible/analysts/erp-integrations)**.
 
 ---
 
@@ -178,7 +178,7 @@ Inspect or toggle components anytime with `krucible profile`, `krucible models`,
 | Harness | Focus | Repository & Surface |
 | --- | --- | --- |
 | **[Kompile](https://getkompile.github.io/kompile/)** | Coding-agent workbench (Claude Code, Codex, OpenCode, Hermes, local models) | `GetKompile/kompile` · CLI, Web Harness (`:8081`), Coding Tools (`:8084`) |
-| **Krucible** *(this repo)* | Local-first decision support over messy operational data | `GetKompile/krucible-harness` · Decision Workbench, Contextual Intelligence (`:8083`), 11 ERPs, Obsidian Plugin |
+| **Krucible** *(this repo)* | Local-first decision support over messy operational data | `GetKompile/Krucible` · Decision Workbench, Contextual Intelligence (`:8083`), 11 ERPs, Obsidian Plugin |
 | **[Elthoria](https://elthoria-ai.github.io/elthoria-harness/)** | Interactive tabletop world & game agent environment | `elthoria-ai/elthoria-harness` · TTRPG Engine, Tactical/Hex Boards, Foundry VTT Plugin |
 
 ---
