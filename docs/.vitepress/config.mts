@@ -9,7 +9,9 @@ const analystSidebar = [
     items: [
       { text: 'How Krucible Works', link: '/how-it-works' },
       { text: 'Start Here (Analyst Guide)', link: '/analysts/' },
+      { text: 'Excel, PDFs & Messy Tables', link: '/analysts/spreadsheets-and-pdfs' },
       { text: '11 Read-Only ERP Integrations', link: '/analysts/erp-integrations' },
+      { text: 'AI Providers & Local Models', link: '/analysts/providers-and-models' },
       { text: 'Contextual Intelligence (:8083)', link: '/analysts/contextual-intelligence' },
       { text: 'Obsidian Decision Vault Plugin', link: '/analysts/obsidian' },
       { text: 'Read-Only Ops Channels (Slack/Discord)', link: '/analysts/channels' },
@@ -17,10 +19,14 @@ const analystSidebar = [
     ]
   },
   {
-    text: 'Pre-Done Decision Playbooks',
+    text: 'Step-by-Step Playbooks',
     collapsed: false,
     items: [
-      { text: 'Playbooks Overview', link: '/playbooks/' }
+      { text: 'Playbooks Overview', link: '/playbooks/' },
+      { text: '1. SKU Cold-Chain Fulfillment', link: '/playbooks/sku-cold-chain' },
+      { text: '2. AP Invoice 3-Way Match', link: '/playbooks/invoice-three-way-match' },
+      { text: '3. Vendor Tariff & Waiver Audit', link: '/playbooks/tariff-contract-audit' },
+      { text: '4. Live Read-Only ERP Reconciliation', link: '/playbooks/erp-live-reconciliation' }
     ]
   },
   {
@@ -28,8 +34,8 @@ const analystSidebar = [
     collapsed: true,
     items: [
       { text: 'Switch to For Developers →', link: '/developers/' },
+      { text: 'Verification & Proof Traces →', link: '/concepts/verification-and-proof-traces' },
       { text: 'Component Profile & Loaders →', link: '/concepts/component-profile' },
-      { text: 'Pre-Done Architecture Decisions →', link: '/concepts/pre-done-decisions' },
       { text: '27 Bundled MCP Tools →', link: '/reference/mcp-tools' }
     ]
   }
@@ -47,13 +53,20 @@ const developerSidebar = [
     ]
   },
   {
-    text: 'Architecture & Contracts',
+    text: 'Architecture Deep Dives',
     collapsed: false,
     items: [
-      { text: 'Component Profile & Loaders', link: '/concepts/component-profile' },
-      { text: 'Pre-Done Decisions & Spin Design', link: '/concepts/pre-done-decisions' },
+      { text: 'Verification & Proof Traces', link: '/concepts/verification-and-proof-traces' },
+      { text: 'Component Profile & Messy-Data Loaders', link: '/concepts/component-profile' },
+      { text: 'Pre-Done Decisions & Spin Design', link: '/concepts/pre-done-decisions' }
+    ]
+  },
+  {
+    text: 'CLI, MCP & Integration',
+    collapsed: false,
+    items: [
       { text: 'CLI & Launcher Reference', link: '/reference/cli-and-launcher' },
-      { text: 'Bundled MCP Tools & API', link: '/reference/mcp-tools' }
+      { text: '27 Bundled MCP Tools & HTTP API', link: '/reference/mcp-tools' }
     ]
   },
   {
@@ -64,16 +77,19 @@ const developerSidebar = [
       { text: 'Graphs & Grounded Reasoning', link: 'https://getkompile.github.io/kompile/concepts/graphs-and-reasoning' },
       { text: 'Ontologies & Fuzzy Types', link: 'https://getkompile.github.io/kompile/concepts/ontologies-and-type-schemas' },
       { text: 'Reasoning Traces & Explainability', link: 'https://getkompile.github.io/kompile/concepts/reasoning-traces' },
-      { text: 'Kompile Spins', link: 'https://getkompile.github.io/kompile/cli/spins' }
+      { text: 'Local Models (local-runtime)', link: 'https://getkompile.github.io/kompile/local-models/' },
+      { text: 'Kompile Spins & Extensions', link: 'https://getkompile.github.io/kompile/cli/spins' }
     ]
   },
   {
     text: 'Analyst Side',
-    collapsed: true,
+    collapsed: false,
     items: [
       { text: '← Back to Analysts & Ops', link: '/analysts/' },
-      { text: 'Pre-Done Playbooks', link: '/playbooks/' },
-      { text: 'Obsidian Plugin', link: '/analysts/obsidian' }
+      { text: 'Excel, PDFs & Messy Tables', link: '/analysts/spreadsheets-and-pdfs' },
+      { text: '11 Read-Only ERP Integrations', link: '/analysts/erp-integrations' },
+      { text: 'Step-by-Step Playbooks', link: '/playbooks/' },
+      { text: 'Obsidian Decision Vault Plugin', link: '/analysts/obsidian' }
     ]
   }
 ]
@@ -82,16 +98,33 @@ export default defineConfig({
   lang: 'en-US',
   title: 'Krucible',
   description:
-    'Local-first decision support harness for messy operational data — forge spreadsheets, PDFs, ERPs, and workspace feeds into verifiable .kgraph decision briefs with proof traces.',
+    'Local-first decision support harness for messy operational data — forge spreadsheets, PDFs, 11 ERPs, and workspace feeds into verifiable .kgraph decision agents with proof traces.',
   base,
   cleanUrls: true,
   lastUpdated: true,
+
+  rewrites: {
+    ':dir/README.md': ':dir/index.md',
+    ':dir/:sub/README.md': ':dir/:sub/index.md'
+  },
 
   srcExclude: ['node_modules/**'],
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}krucible-favicon.svg` }],
+    ['meta', { name: 'theme-color', content: '#EA580C' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:title', content: 'Krucible — Local-First Decision Support for Messy Data' }],
+    [
+      'meta',
+      {
+        property: 'og:description',
+        content:
+          'Forge disparate spreadsheets, scanned PDFs, 11 ERPs, and workspace feeds into verifiable .kgraph decision agents with walkable proof traces.'
+      }
+    ],
     ['meta', { property: 'og:image', content: `https://getkompile.github.io${base}images/logo/krucible-logo.jpg` }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     [
@@ -116,10 +149,11 @@ export default defineConfig({
 
     nav: [
       { text: 'How It Works', link: '/how-it-works' },
-      { text: 'Analysts & Ops', link: '/analysts/', activeMatch: '^/(analysts|getting-started)/' },
+      { text: 'Analyst Guide', link: '/analysts/', activeMatch: '^/(analysts|getting-started)/' },
+      { text: 'Excel & PDFs', link: '/analysts/spreadsheets-and-pdfs' },
       { text: '11 ERPs', link: '/analysts/erp-integrations' },
       { text: 'Playbooks', link: '/playbooks/' },
-      { text: 'Obsidian Plugin', link: '/analysts/obsidian' },
+      { text: 'Obsidian', link: '/analysts/obsidian' },
       {
         text: 'For Developers',
         link: '/developers/',

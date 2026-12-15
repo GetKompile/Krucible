@@ -17,17 +17,19 @@ Welcome to **Krucible**. If you reconcile messy spreadsheets, vendor PDFs, ERP e
 
 | Skill | When to use it |
 | --- | --- |
-| `/krucible-ingest` | Profile messy CSV/TSV/JSON files or import an Obsidian folder into Fact Sheets |
+| `/krucible-ingest` | Profile messy CSV/Excel/JSON files, crawl scanned PDFs, or import an Obsidian folder into Fact Sheets |
 | `/krucible-reconcile` | Cluster duplicate SKUs/vendors, inspect fuzzy types, and review source conflicts |
 | `/krucible-verify` | Verify a business claim as `SUPPORTED`, `REFUTED`, or `UNKNOWN` with citations |
 | `/krucible-audit` | Run a what-if counterfactual check without altering baseline records |
 | `/krucible-brief` | Render a Markdown decision brief or export it to your Obsidian vault |
 | `/krucible-erp` | Configure, validate, and crawl any of the 11 supported ERP systems into `.kgraph` |
 
-## Next Steps
+## Everyday Analyst Guides
 
-- **[11 Read-Only ERP Integrations →](/analysts/erp-integrations)**
-- **[Pre-Done Decision Playbooks →](/playbooks/)**
-- **[Contextual Intelligence (:8083) Workspace →](/analysts/contextual-intelligence)**
-- **[Obsidian Decision Vault Plugin →](/analysts/obsidian)**
-- **[Read-Only Ops Channels (Slack / Discord) →](/analysts/channels)**
+- **[Excel, PDFs & Messy Tables →](/analysts/spreadsheets-and-pdfs)** — pre-enabled formula graphs, Tabula PDF tables, AUTO scanned-PDF routing, and tabular profiling
+- **[11 Read-Only ERP Integrations →](/analysts/erp-integrations)** — SAP, OData V4, Dynamics 365, NetSuite, Odoo, Salesforce, Oracle Fusion/EBS, JD Edwards, Infor Mongoose, and Acumatica
+- **[AI Providers & Local Models →](/analysts/providers-and-models)** — sign in with ChatGPT, Claude, Gemini, OpenRouter, or run Krucible's curated local models offline
+- **[Step-by-Step Playbooks →](/playbooks/)** — four hands-on operational walkthroughs
+- **[Contextual Intelligence (:8083) Workspace →](/analysts/contextual-intelligence)** — visual Graph Explorer, Fact Sheets, and ontology workspace
+- **[Obsidian Decision Vault Plugin →](/analysts/obsidian)** — verify notes inline as Markdown callouts
+- **[Read-Only Ops Channels (Slack / Discord) →](/analysts/channels)** — safe team verification without credential exposure

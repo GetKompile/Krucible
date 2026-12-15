@@ -36,7 +36,9 @@ async function copyCommand() {
   try {
     await navigator.clipboard.writeText(command.value)
     copied.value = true
-    window.setTimeout(() => { copied.value = false }, 1800)
+    window.setTimeout(() => {
+      copied.value = false
+    }, 1800)
   } catch {
     copied.value = false
   }
@@ -53,16 +55,21 @@ onMounted(async () => {
     if (!res.ok) return
     const releases = await res.json()
     if (!Array.isArray(releases)) return
+    const versionPattern = /^v?[0-9]+(?:\.[0-9]+)*(?:-[A-Za-z0-9][A-Za-z0-9._-]*)?$/
     for (const rel of releases) {
       if (!rel || rel.draft) continue
       const tag = String(rel.tag_name || '').trim()
-      if (!tag) continue
+      if (!versionPattern.test(tag)) continue
       const isPre = Boolean(rel.prerelease) || tag.includes('-')
-      if (!latestPrerelease.value) latestPrerelease.value = tag
-      if (!isPre && !latestStable.value) latestStable.value = tag
+      if (!latestPrerelease.value) {
+        latestPrerelease.value = tag
+      }
+      if (!isPre && !latestStable.value) {
+        latestStable.value = tag
+      }
     }
   } catch {
-    // Offline or API rate limit — fall back cleanly.
+    // Offline or GitHub API rate limit — omit dynamic version pill gracefully.
   }
 })
 </script>
@@ -71,20 +78,44 @@ onMounted(async () => {
   <div class="krucible-install-card">
     <div class="krucible-install-header">
       <div class="krucible-install-tabs" role="tablist" aria-label="Operating system">
-        <button type="button" class="krucible-tab-btn" :class="{ active: platform === 'unix' }" @click="platform = 'unix'">
+        <button
+          type="button"
+          class="krucible-tab-btn"
+          :class="{ active: platform === 'unix' }"
+          role="tab"
+          :aria-selected="platform === 'unix'"
+          @click="platform = 'unix'"
+        >
           macOS &amp; Linux
         </button>
-        <button type="button" class="krucible-tab-btn" :class="{ active: platform === 'windows' }" @click="platform = 'windows'">
+        <button
+          type="button"
+          class="krucible-tab-btn"
+          :class="{ active: platform === 'windows' }"
+          role="tab"
+          :aria-selected="platform === 'windows'"
+          @click="platform = 'windows'"
+        >
           Windows (PowerShell)
         </button>
       </div>
 
       <div class="krucible-channel-controls" aria-label="Release channel">
         <span>Channel:</span>
-        <button type="button" class="krucible-channel-pill" :class="{ active: channel === 'stable' }" @click="channel = 'stable'">
+        <button
+          type="button"
+          class="krucible-channel-pill"
+          :class="{ active: channel === 'stable' }"
+          @click="channel = 'stable'"
+        >
           stable
         </button>
-        <button type="button" class="krucible-channel-pill" :class="{ active: channel === 'prerelease' }" @click="channel = 'prerelease'">
+        <button
+          type="button"
+          class="krucible-channel-pill"
+          :class="{ active: channel === 'prerelease' }"
+          @click="channel = 'prerelease'"
+        >
           prerelease
         </button>
       </div>
@@ -100,13 +131,28 @@ onMounted(async () => {
 
       <div class="krucible-install-meta">
         <div>
-          <a v-if="activeVersion" class="krucible-release-badge" :href="releaseUrl" target="_blank" rel="noopener noreferrer">
-            {{ activeVersion }}
+          <a
+            v-if="activeVersion"
+            class="krucible-release-badge"
+            :href="releaseUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Latest {{ channel }}: {{ activeVersion }}
           </a>
-          <span> Installs isolated under <code>~/.krucible</code> (never touches <code>~/.kompile</code>)</span>
+          <span v-else>
+            Self-contained install into <code>~/.krucible</code> with SHA-256 verification and automatic PATH setup.
+          </span>
         </div>
-        <div>
-          <a :href="withBase('/getting-started/installation')">All install &amp; JBang options →</a>
+
+        <div class="krucible-install-sublinks">
+          <a :href="withBase('/how-it-works')">How it works</a>
+          <a :href="withBase('/playbooks/')">Playbooks</a>
+          <a :href="withBase('/analysts/erp-integrations')">11 ERPs</a>
+          <a :href="withBase('/getting-started/installation')">Install options</a>
+          <a href="https://github.com/GetKompile/krucible-harness/releases" target="_blank" rel="noopener noreferrer">
+            All releases
+          </a>
         </div>
       </div>
     </div>
