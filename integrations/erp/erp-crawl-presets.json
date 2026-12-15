@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "krucible.erp-presets.v1",
+  "note": "Read-only Kompile crawl_documents templates for all 11 supported ERP profiles. Configure credentials first via 'krucible erp auth'; never put secrets in JSON.",
+  "presets": [
+    {
+      "sourceType": "SAP_NETWEAVER",
+      "url": "https://sap.example.com/sap/opu/odata/sap/ZORDERS_SRV/",
+      "maxDocuments": 200,
+      "properties": {
+        "connectionName": "sap-reader",
+        "entitySet": "Orders",
+        "select": "OrderId,Customer,Total",
+        "filter": "Status eq 'Open'",
+        "orderBy": "OrderId",
+        "keyFields": "OrderId",
+        "sapClient": "100",
+        "maxRecords": 200,
+        "pageSize": 50,
+        "maxPages": 10
+      }
+    },
+    {
+      "sourceType": "ODATA",
+      "url": "https://erp.example.com/odata/",
+      "maxDocuments": 200,
+      "properties": {
+        "connectionName": "finance",
+        "entitySet": "Invoices",
+        "select": "InvoiceId,Vendor,Amount,Status",
+        "keyFields": "InvoiceId",
+        "maxRecords": 200,
+        "pageSize": 50,
+        "maxPages": 10
+      }
+    },
+    {
+      "sourceType": "DYNAMICS365",
+      "url": "https://org.operations.dynamics.com/data/",
+      "maxDocuments": 200,
+      "properties": {
+        "connectionName": "d365-prod",
+        "entitySet": "ReleasedProductsV2",
+        "select": "ItemNumber,ProductSearchName,PrimaryVendorAccountNumber",
+        "keyFields": "ItemNumber",
+        "maxRecords": 200,
+        "pageSize": 50,
+        "maxPages": 10
+      }
+    },
+    {
+      "sourceType": "NETSUITE",
+      "url": "https://123456.suitetalk.api.netsuite.com/services/rest/record/v1/",
+      "maxDocuments": 100,
+      "properties": {
+        "connectionName": "netsuite-ap",
+        "entitySet": "vendorBill",
+        "maxRecords": 100,
+        "pageSize": 25,
+        "maxPages": 4
+      }
+    },
+    {
+      "sourceType": "ODOO",
+      "url": "https://erp.example.com/json/2/",
+      "maxDocuments": 200,
+      "properties": {
+        "connectionName": "odoo-prod",
+        "entitySet": "product.product",
+        "select": "default_code,name,list_price,standard_price",
+        "tenant": "acme_prod",
+        "maxRecords": 200,
+        "pageSize": 50,
+        "maxPages": 10
+      }
+    },
+    {
+      "sourceType": "SALESFORCE",
+      "url": "https://myorg.my.salesforce.com/services/data/v60.0/",
+      "maxDocuments": 200,
+      "properties": {
+        "connectionName": "sfdc-ops",
+        "entitySet": "Account",
+        "select": "Name,Industry,Type",
+        "maxRecords": 200,
+        "pageSize": 50,
+        "maxPages": 10
+      }
+    },
+    {
+      "sourceType": "ORACLE_FUSION",
+      "url": "https://fa-example.fa.ocs.oraclecloud.com/fscmRestApi/resources/11.13.18.05/",
+      "maxDocuments": 200,
+      "properties": {
+        "connectionName": "fusion-ap",
+        "entitySet": "invoices",
+        "select": "InvoiceId,InvoiceNumber,Supplier,InvoiceAmount",
+        "keyFields": "InvoiceId",
+        "maxRecords": 200,
+        "pageSize": 50,
+        "maxPages": 10
+      }
+    },
+    {
+      "sourceType": "ORACLE_EBS",
+      "url": "https://ebs.example.com/webservices/rest/finance/",
+      "maxDocuments": 200,
+      "properties": {
+        "connectionName": "ebs-fin",
+        "entitySet": "RA_INTERFACE_LINES_ALL",
+        "select": "INTERFACE_LINE_ID,BATCH_SOURCE_NAME,AMOUNT",
+        "keyFields": "INTERFACE_LINE_ID",
+        "maxRecords": 200,
+        "pageSize": 50,
+        "maxPages": 10
+      }
+    },
+    {
+      "sourceType": "JD_EDWARDS",
+      "url": "https://jde.example.com/jderest/v2/dataservice/table/",
+      "maxDocuments": 200,
+      "properties": {
+        "connectionName": "jde-prod",
+        "entitySet": "F0101",
+        "keyFields": "F0101_AN8",
+        "maxRecords": 200,
+        "pageSize": 50,
+        "maxPages": 4
+      }
+    },
+    {
+      "sourceType": "INFOR_MONGOOSE",
+      "url": "https://mingle-ionapi.inforcloudsuite.com/TENANT/CSI/IDORequestService/ido/",
+      "maxDocuments": 200,
+      "properties": {
+        "connectionName": "infor-csi",
+        "entitySet": "SLItems",
+        "tenant": "CSI_PROD_CONFIG",
+        "select": "Item,Description,UM",
+        "keyFields": "Item",
+        "maxRecords": 200,
+        "pageSize": 50,
+        "maxPages": 10
+      }
+    },
+    {
+      "sourceType": "ACUMATICA",
+      "url": "https://erp.example.com/entity/Default/24.200.001/",
+      "maxDocuments": 200,
+      "properties": {
+        "connectionName": "acumatica-ap",
+        "entitySet": "Vendor",
+        "select": "VendorID,VendorName,Status",
+        "keyFields": "VendorID",
+        "maxRecords": 200,
+        "pageSize": 50,
+        "maxPages": 10
+      }
+    }
+  ]
+}

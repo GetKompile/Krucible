@@ -24,17 +24,17 @@ hero:
 
 features:
   - title: Standalone Kompile Spin + Contextual Intelligence (:8083)
-    details: Dedicated isolated install (~/.krucible) pairing Krucible's operational decision workbench, 21 bundled MCP tools, and Contextual Intelligence (:8083) with live SSE updates.
+    details: Dedicated isolated install (~/.krucible) pairing Krucible's operational decision workbench, 24 bundled MCP tools, and Contextual Intelligence (:8083) with live SSE updates.
     link: /analysts/contextual-intelligence
     linkText: Contextual Intelligence guide
+  - title: 11 Read-Only ERP Integrations
+    details: Connect SAP NetWeaver, OData V4, Dynamics 365 F&O, NetSuite, Odoo 19, Salesforce, Oracle Fusion, Oracle EBS, JD Edwards, Infor Mongoose, and Acumatica locally with fail-closed validation and zero secrets in chat.
+    link: /analysts/erp-integrations
+    linkText: 11 ERP connectors guide
   - title: Pre-Done Operational Decision Playbooks
     details: Load worked SKU Cold-Chain, AP 3-Way Match, or Tariff Waiver cases in one command — complete with real messy spreadsheets, conflicts, fuzzy types, and proof traces.
     link: /playbooks/
     linkText: Explore pre-done playbooks
-  - title: Reconcile Messy Sources & Fuzzy Types
-    details: Profile messy CSVs/JSONs, cluster duplicate SKUs and vendor aliases, inspect graded fuzzy memberships, and surface every disagreement explicitly before deciding.
-    link: /how-it-works
-    linkText: See the decision loop
   - title: Multi-Hop Proof Traces (SUPPORTED / REFUTED / UNKNOWN)
     details: Verify operational claims with walkable derivation traces showing exact source rows, fired rules, conflicting records, counterfactual what-if checks, and missing-data gaps.
     link: /reference/mcp-tools
@@ -57,7 +57,7 @@ features:
 
 ## Install & Run Krucible {#install-krucible}
 
-One self-contained install into `~/.krucible` (never modifies `~/.kompile`) — includes the Krucible decision workbench, 21 bundled MCP tools, 3 pre-done operational playbooks, zero-Angular Proof Trace panels, and the Obsidian plugin:
+One self-contained install into `~/.krucible` (never modifies `~/.kompile`) — includes the Krucible decision workbench, 24 bundled MCP tools, 11 ERP connector profiles, 3 pre-done operational playbooks, zero-Angular Proof Trace panels, and the Obsidian plugin:
 
 <InstallWidget />
 

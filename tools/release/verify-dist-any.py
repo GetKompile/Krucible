@@ -32,11 +32,13 @@ REQUIRED_ENTRIES = [
     "share/krucible/harness/.kompile/skills/krucible-verify.md",
     "share/krucible/harness/.kompile/skills/krucible-audit.md",
     "share/krucible/harness/.kompile/skills/krucible-brief.md",
+    "share/krucible/harness/.kompile/skills/krucible-erp.md",
     "share/krucible/harness/.web/index.html",
     "share/krucible/harness/.web/main.js",
     "share/krucible/harness/.web/styles.css",
     "share/krucible/integrations/obsidian/krucible-obsidian-bridge/manifest.json",
     "share/krucible/integrations/obsidian/krucible-obsidian-bridge/main.js",
+    "share/krucible/integrations/erp/erp-crawl-presets.json",
 ]
 
 

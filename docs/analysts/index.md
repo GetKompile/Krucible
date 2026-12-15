@@ -22,9 +22,11 @@ Welcome to **Krucible**. If you reconcile messy spreadsheets, vendor PDFs, ERP e
 | `/krucible-verify` | Verify a business claim as `SUPPORTED`, `REFUTED`, or `UNKNOWN` with citations |
 | `/krucible-audit` | Run a what-if counterfactual check without altering baseline records |
 | `/krucible-brief` | Render a Markdown decision brief or export it to your Obsidian vault |
+| `/krucible-erp` | Configure, validate, and crawl any of the 11 supported ERP systems into `.kgraph` |
 
 ## Next Steps
 
+- **[11 Read-Only ERP Integrations →](/analysts/erp-integrations)**
 - **[Pre-Done Decision Playbooks →](/playbooks/)**
 - **[Contextual Intelligence (:8083) Workspace →](/analysts/contextual-intelligence)**
 - **[Obsidian Decision Vault Plugin →](/analysts/obsidian)**

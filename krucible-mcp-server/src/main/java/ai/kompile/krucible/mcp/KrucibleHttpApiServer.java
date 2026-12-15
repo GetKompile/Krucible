@@ -3,6 +3,8 @@ package ai.kompile.krucible.mcp;
 import ai.kompile.krucible.domain.DecisionModels.ConflictRecord;
 import ai.kompile.krucible.domain.DecisionModels.DecisionCase;
 import ai.kompile.krucible.domain.DecisionPacks;
+import ai.kompile.krucible.domain.ErpIntegrationCatalog;
+import ai.kompile.krucible.domain.ErpIntegrationCatalog.ErpCrawlPlanRequest;
 import ai.kompile.krucible.domain.KrucibleWorkspaceService;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -120,6 +122,29 @@ public final class KrucibleHttpApiServer implements AutoCloseable {
                 String packId = path.substring("/api/krucible/packs/".length(), path.length() - "/load".length());
                 DecisionCase loaded = workspace.loadDecisionPack(packId);
                 sendJson(exchange, 200, loaded);
+                return;
+            }
+            if ("GET".equals(method) && "/api/krucible/erp/profiles".equals(path)) {
+                sendJson(exchange, 200, Map.of("profiles", ErpIntegrationCatalog.listProfiles()));
+                return;
+            }
+            if ("POST".equals(method) && "/api/krucible/erp/plan".equals(path)) {
+                JsonNode body = readJsonBody(exchange);
+                var plan = ErpIntegrationCatalog.validateAndBuildCrawlPlan(new ErpCrawlPlanRequest(
+                        body.path("sourceType").asText(""),
+                        body.path("connectionName").asText(""),
+                        body.path("serviceRoot").asText(""),
+                        body.path("entitySet").asText(""),
+                        body.path("select").asText(null),
+                        body.path("filter").asText(null),
+                        body.path("orderBy").asText(null),
+                        body.path("keyFields").asText(null),
+                        body.path("tenant").asText(null),
+                        body.path("sapClient").asText(null),
+                        body.path("maxRecords").asInt(200),
+                        body.path("pageSize").asInt(50),
+                        body.path("maxPages").asInt(10)));
+                sendJson(exchange, 200, plan);
                 return;
             }
             sendJson(exchange, 404, Map.of("error", "Not found: " + method + " " + path));

@@ -13,6 +13,7 @@ Usage: krucible [COMMAND] [OPTIONS]
 | `krucible acp --ws --port 9189` | Start ACP v1 WebSocket bridge for the Obsidian Decision Vault plugin |
 | `krucible exec "<prompt>"` | Run a single headless decision turn |
 | `krucible crawl` | Crawl `data/input_documents/krucible/` into `graph.kgraph` |
+| `krucible erp <auth\|list\|status\|remove>` | Manage owner-private local credentials for all 11 supported ERPs (`kompile auth source erp`) |
 | `krucible doctor` | Verify Java 17+, MCP server, harness assets, Kompile runtime, and Contextual Intelligence |
 | `krucible verify-artifact <jar>` | Verify JAR archive ZIP integrity |
 | `krucible version` | Print installed Krucible version |

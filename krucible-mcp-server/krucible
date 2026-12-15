@@ -245,6 +245,7 @@ Commands:
   acp [ARGS...]           Start ACP v1 WebSocket bridge (default port 9189) for Obsidian plugin
   exec "<prompt>"         Run a single headless decision turn
   crawl [ARGS...]         Crawl data/input_documents/krucible/ into graph.kgraph
+  erp <subcmd> [ARGS...]  Manage 11-ERP connections (auth|list|status|remove -> kompile auth source erp)
   doctor                  Check Java, Kompile runtime, MCP server, and harness assets
   verify-artifact <jar>   Verify JAR archive integrity
   version                 Print Krucible version
@@ -313,6 +314,27 @@ case "$CMD" in
         KOMPILE_HOME="$(resolve_kompile_home)" || { echo "error: Kompile runtime not found" >&2; exit 1; }
         cd "$KRUCIBLE_WORKSPACE"
         exec "$KOMPILE_HOME/bin/kompile" crawl "$KRUCIBLE_WORKSPACE/data/input_documents/krucible" "$@"
+        ;;
+    erp)
+        KOMPILE_HOME="$(resolve_kompile_home)" || { echo "error: Kompile runtime not found" >&2; exit 1; }
+        ERP_SUB="${1:-list}"
+        if [ "$#" -gt 0 ]; then shift; fi
+        case "$ERP_SUB" in
+            auth)
+                exec "$KOMPILE_HOME/bin/kompile" auth source erp "$@"
+                ;;
+            list|status|remove)
+                exec "$KOMPILE_HOME/bin/kompile" auth source erp "$ERP_SUB" "$@"
+                ;;
+            -h|--help|help)
+                echo "Usage: krucible erp <auth|list|status|remove> [OPTIONS]"
+                echo "Delegates to 'kompile auth source erp' for all 11 supported ERP connectors."
+                ;;
+            *)
+                echo "error: unknown erp subcommand '$ERP_SUB' (expected auth, list, status, or remove)" >&2
+                exit 2
+                ;;
+        esac
         ;;
     *)
         echo "error: unknown command '$CMD'" >&2

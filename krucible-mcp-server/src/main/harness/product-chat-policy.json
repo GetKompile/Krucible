@@ -9,6 +9,8 @@
   "nativeTools": [
     "mcp_tool_search",
     "mcp_tool_call",
+    "integrations",
+    "sources",
     "crawl_discover",
     "crawl_documents",
     "crawl_control",
@@ -62,6 +64,14 @@
       },
       {
         "path": "/api/krucible/packs/{packId}/load",
+        "methods": ["POST"]
+      },
+      {
+        "path": "/api/krucible/erp/profiles",
+        "methods": ["GET"]
+      },
+      {
+        "path": "/api/krucible/erp/plan",
         "methods": ["POST"]
       }
     ]

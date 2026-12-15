@@ -57,6 +57,7 @@ test('decision panels dist assets are built and zero-Angular', () => {
   }
   const bundle = fs.readFileSync(path.join(distDir, 'main.js'), 'utf8');
   assert.ok(bundle.includes('krucible.decision-panels.v1'));
+  assert.ok(bundle.includes('api/krucible/erp/profiles'));
   assert.ok(!bundle.includes('@angular/core'));
 });
 

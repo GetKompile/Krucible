@@ -165,4 +165,30 @@ export class KruciblePanelClient {
     if (!res.ok) throw new Error(`Conflict resolve failed (${res.status})`);
     return res.json() as Promise<ConflictRecord>;
   }
+
+  async listErpProfiles(): Promise<ErpProfile[]> {
+    const res = await this.fetchImpl(normalizeProxyUrl(this.basePrefix, 'api/krucible/erp/profiles'), {
+      headers: this.headers()
+    });
+    if (!res.ok) throw new Error(`ERP profiles request failed (${res.status})`);
+    const body = (await res.json()) as { profiles?: ErpProfile[] };
+    return body.profiles ?? [];
+  }
+}
+
+export interface ErpProfile {
+  sourceType: string;
+  displayName: string;
+  protocolSummary: string;
+  authMode: 'BASIC_ONLY' | 'BEARER_ONLY' | 'BASIC_OR_BEARER';
+  requiredRootHint: string;
+  tenantRequired: boolean;
+  tenantOptional: boolean;
+  tenantHeaderDescription: string;
+  selectRequired: boolean;
+  keyFieldsRequired: boolean;
+  filterSupported: boolean;
+  orderBySupported: boolean;
+  exampleEntitySets: string[];
+  sampleServiceRoot: string;
 }

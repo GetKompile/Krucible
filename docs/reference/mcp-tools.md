@@ -1,6 +1,6 @@
 # Bundled MCP Tools, Resources & Prompts
 
-`krucible-mcp-server` exposes **21 deterministic MCP tools**, **4 read-only MCP resources**, and **4 structured prompts** over stdio JSON-RPC 2.0 (namespaced as `mcp__krucible__*` inside Kompile) plus a companion localhost HTTP Domain API for the web Decision Panels.
+`krucible-mcp-server` exposes **24 deterministic MCP tools**, **5 read-only MCP resources**, and **5 structured prompts** over stdio JSON-RPC 2.0 (namespaced as `mcp__krucible__*` inside Kompile) plus a companion localhost HTTP Domain API for the web Decision Panels.
 
 ## Bundled Tools
 
@@ -27,11 +27,14 @@
 | **Obsidian Vault Plugin** | `obsidian_import_fact_sheet` | Imports Obsidian notes into managed Fact Sheet dir & extracts wikilinks |
 | | `obsidian_export_decision_brief` | Atomically writes callout-formatted proof traces into an Obsidian vault |
 | | `obsidian_sync_status` | Reports staged Obsidian notes in Krucible's managed retrieval root |
+| **11-ERP Integrations** | `list_erp_profiles` | Lists all 11 read-only Kompile ERP profiles, auth modes, URL suffixes, and example entities |
+| | `build_erp_auth_command` | Generates secret-free `krucible erp auth` commands (enforces Basic vs Bearer rules) |
+| | `plan_erp_crawl` | Validates vendor profile constraints fail-closed and emits exact `crawl_documents` JSON |
 
 ## MCP Resources & Prompts
 
-- **Resources:** `krucible://dashboard`, `krucible://packs`, `krucible://conflicts`, `krucible://workspace`
-- **Prompts:** `krucible-triage`, `krucible-reconcile`, `krucible-verify`, `krucible-brief`
+- **Resources:** `krucible://dashboard`, `krucible://packs`, `krucible://conflicts`, `krucible://workspace`, `krucible://erp-profiles`
+- **Prompts:** `krucible-triage`, `krucible-reconcile`, `krucible-verify`, `krucible-brief`, `krucible-erp-sync`
 
 ## Localhost HTTP Domain Proxy API (`product-chat-policy.json`)
 
@@ -40,3 +43,4 @@
 - `GET /api/krucible/cases` · `GET /api/krucible/cases/{caseId}`
 - `GET /api/krucible/conflicts` · `POST /api/krucible/conflicts/{conflictId}/resolve`
 - `GET /api/krucible/packs` · `POST /api/krucible/packs/{packId}/load`
+- `GET /api/krucible/erp/profiles` · `POST /api/krucible/erp/plan`

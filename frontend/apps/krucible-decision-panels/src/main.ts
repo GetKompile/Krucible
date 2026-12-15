@@ -4,14 +4,16 @@ import {
   PRODUCT_PROXY_PREFIX,
   verdictBadgeLabel,
   type DecisionDashboard,
-  type DecisionPackSummary
+  type DecisionPackSummary,
+  type ErpProfile
 } from '../../../packages/decision-api/src/index';
 
-type TabId = 'verdicts' | 'conflicts' | 'packs';
+type TabId = 'verdicts' | 'conflicts' | 'packs' | 'erp';
 
 let activeTab: TabId = 'verdicts';
 let dashboard: DecisionDashboard | null = null;
 let packs: DecisionPackSummary[] = [];
+let erpProfiles: ErpProfile[] = [];
 let runtimeId: string | undefined;
 
 function client(): KruciblePanelClient {
@@ -96,7 +98,7 @@ function render(): void {
         await refresh();
       });
     });
-  } else {
+  } else if (activeTab === 'packs') {
     const kw = dashboard?.knowledgeWorkspace;
     const kwHtml = kw ? `
       <section class="card">
@@ -125,6 +127,32 @@ function render(): void {
         await refresh();
       });
     });
+  } else {
+    const intro = `
+      <section class="card">
+        <h2>11 Read-Only ERP Connectors (Kompile Camel HTTP)</h2>
+        <p class="muted">Configure local owner-private credentials with <code>krucible erp auth</code>, then run <code>/krucible-erp</code> in chat or crawl directly in Contextual Intelligence (<code>:8083</code>).</p>
+      </section>
+    `;
+    const listHtml = erpProfiles.map((p) => {
+      const reqs = [
+        p.selectRequired ? 'select required' : '',
+        p.keyFieldsRequired ? 'keyFields required' : '',
+        p.tenantRequired ? 'tenant required' : (p.tenantOptional ? 'tenant optional' : '')
+      ].filter(Boolean).join(' · ') || 'standard OData/REST scope';
+      return `
+        <section class="card">
+          <div class="row">
+            <h2><code>${escapeHtml(p.sourceType)}</code> — ${escapeHtml(p.displayName)}</h2>
+            <span class="pill">${escapeHtml(p.authMode)}</span>
+          </div>
+          <p class="muted">${escapeHtml(p.protocolSummary)}</p>
+          <p class="muted"><strong>Root suffix:</strong> <code>${escapeHtml(p.requiredRootHint)}</code> · <strong>Constraints:</strong> ${escapeHtml(reqs)}</p>
+          <p class="muted"><strong>Examples:</strong> ${p.exampleEntitySets.map((e) => `<code>${escapeHtml(e)}</code>`).join(' ')}</p>
+        </section>
+      `;
+    }).join('');
+    body.innerHTML = intro + listHtml;
   }
 }
 
@@ -136,7 +164,11 @@ function updateTabButtons(): void {
 
 async function refresh(): Promise<void> {
   try {
-    [dashboard, packs] = await Promise.all([client().getDashboard(), client().listPacks()]);
+    [dashboard, packs, erpProfiles] = await Promise.all([
+      client().getDashboard(),
+      client().listPacks(),
+      client().listErpProfiles()
+    ]);
     render();
   } catch (err) {
     const body = document.getElementById('panel-body');

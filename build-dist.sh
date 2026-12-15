@@ -183,6 +183,7 @@ mkdir -p "${OUTPUT_DIR}" \
     "${STAGE_ROOT}/share/krucible/harness/.kompile/agents" \
     "${STAGE_ROOT}/share/krucible/harness/.web" \
     "${STAGE_ROOT}/share/krucible/integrations/obsidian/krucible-obsidian-bridge" \
+    "${STAGE_ROOT}/share/krucible/integrations/erp" \
     "${STAGE_ROOT}/share/krucible/integrations/mcp-clients" \
     "${STAGE_ROOT}/share/krucible/spin"
 
@@ -268,6 +269,8 @@ cp "${PANELS_DIST}/index.html" "${PANELS_DIST}/main.js" "${PANELS_DIST}/styles.c
     "${STAGE_ROOT}/share/krucible/harness/.web/"
 cp -a "${ROOT}/integrations/obsidian/krucible-obsidian-bridge/." \
     "${STAGE_ROOT}/share/krucible/integrations/obsidian/krucible-obsidian-bridge/"
+cp -a "${ROOT}/integrations/erp/." \
+    "${STAGE_ROOT}/share/krucible/integrations/erp/"
 cp -a "${ROOT}/integrations/mcp-clients/." \
     "${STAGE_ROOT}/share/krucible/integrations/mcp-clients/"
 

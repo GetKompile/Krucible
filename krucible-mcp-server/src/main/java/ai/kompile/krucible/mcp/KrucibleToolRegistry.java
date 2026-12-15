@@ -81,7 +81,9 @@ public final class KrucibleToolRegistry {
                 Map.of("uri", "krucible://conflicts", "name", "Open Source Conflicts", "mimeType", "application/json",
                         "description", "All conflicting entity attributes across ingested sources."),
                 Map.of("uri", "krucible://workspace", "name", "Krucible Knowledge Workspace", "mimeType", "application/json",
-                        "description", "Authoritative local workspace paths, knowledge-base ID, graph.kgraph path, and Contextual Intelligence (:8083) URL.")
+                        "description", "Authoritative local workspace paths, knowledge-base ID, graph.kgraph path, and Contextual Intelligence (:8083) URL."),
+                Map.of("uri", "krucible://erp-profiles", "name", "Supported Kompile ERP Profiles (11)", "mimeType", "application/json",
+                        "description", "All 11 read-only ERP profiles supported via Kompile Camel HTTP crawling (SAP NetWeaver, OData, Dynamics 365 F&O, NetSuite, Odoo 19, Salesforce, Oracle Fusion, Oracle EBS, JD Edwards, Infor Mongoose, Acumatica).")
         );
     }
 
@@ -91,6 +93,7 @@ public final class KrucibleToolRegistry {
             case "krucible://packs" -> DecisionPacks.listSummaries();
             case "krucible://conflicts" -> allConflicts(null);
             case "krucible://workspace" -> workspace.knowledgeWorkspaceInfo();
+            case "krucible://erp-profiles" -> ErpIntegrationCatalog.listProfiles();
             default -> throw new IllegalArgumentException("Unknown Krucible resource URI: " + uri);
         };
         return mapper.writerWithDefaultPrettyPrinter().writeValueAsString(payload);
@@ -101,7 +104,8 @@ public final class KrucibleToolRegistry {
                 Map.of("name", "krucible-triage", "description", "Orient on active decision cases, open conflicts, and .kgraph status before answering."),
                 Map.of("name", "krucible-reconcile", "description", "Profile messy CSV/JSON/Markdown sources, cluster aliases, and surface source conflicts."),
                 Map.of("name", "krucible-verify", "description", "Verify an operational claim as SUPPORTED, REFUTED, or UNKNOWN with a walkable proof trace."),
-                Map.of("name", "krucible-brief", "description", "Produce an auditable decision brief and optionally export it to an Obsidian vault.")
+                Map.of("name", "krucible-brief", "description", "Produce an auditable decision brief and optionally export it to an Obsidian vault."),
+                Map.of("name", "krucible-erp-sync", "description", "Validate ERP credentials/profile constraints and crawl any of the 11 Kompile ERP sources into graph.kgraph.")
         );
     }
 
@@ -112,6 +116,7 @@ public final class KrucibleToolRegistry {
             case "krucible-reconcile" -> "Profile all messy inputs with profile_tabular_source, normalize aliases with reconcile_entity_aliases, and surface every disagreement with detect_source_conflicts for " + topic + ".";
             case "krucible-verify" -> "Combine Krucible conflict state with Kompile native ask_graph_verify / ask_graph_explain tools. Record a concrete SUPPORTED, REFUTED, or UNKNOWN verdict via record_claim_verdict for " + topic + ".";
             case "krucible-brief" -> "Generate a grounded Markdown decision brief via export_decision_brief citing every source record, fired rule, conflict resolution, and missing-data gap for " + topic + ".";
+            case "krucible-erp-sync" -> "Call list_erp_profiles and plan_erp_crawl (never requesting literal secrets in chat) to build a validated crawl_documents payload for " + topic + ", then reconcile crawled records into graph.kgraph.";
             default -> throw new IllegalArgumentException("Unknown Krucible prompt: " + name);
         };
         return Map.of(
@@ -368,6 +373,72 @@ public final class KrucibleToolRegistry {
                 "Check which Obsidian notes are staged inside Krucible's managed Fact Sheet input directory.",
                 schema(Map.of(), List.of()),
                 args -> ObsidianVaultBridge.syncStatus(workspace.managedInputRoot()));
+
+        register("list_erp_profiles",
+                "List all 11 read-only ERP connectors supported by Kompile's folder-local Camel HTTP crawler (SAP_NETWEAVER, ODATA, DYNAMICS365, NETSUITE, ODOO, SALESFORCE, ORACLE_FUSION, ORACLE_EBS, JD_EDWARDS, INFOR_MONGOOSE, ACUMATICA) with auth modes, required URL suffixes, and example entity sets.",
+                schema(Map.of("sourceType", prop("string", "Optional ERP sourceType filter (e.g. ODOO, SAP_NETWEAVER, NETSUITE)")), List.of()),
+                args -> {
+                    String filter = text(args, "sourceType", null);
+                    if (filter != null) {
+                        return ErpIntegrationCatalog.findProfile(filter)
+                                .orElseThrow(() -> new IllegalArgumentException("Unsupported ERP sourceType: " + filter));
+                    }
+                    return Map.of("count", ErpIntegrationCatalog.listProfiles().size(), "profiles", ErpIntegrationCatalog.listProfiles());
+                });
+
+        register("build_erp_auth_command",
+                "Generate a safe, secret-free `krucible erp auth` / `kompile auth source erp` command for any of the 11 supported ERPs (rejects --username on Bearer-only vendors and never accepts literal secrets).",
+                schema(Map.of(
+                        "sourceType", prop("string", "ERP source type (e.g. SAP_NETWEAVER, ODATA, DYNAMICS365, NETSUITE, ODOO, SALESFORCE, ORACLE_FUSION, ORACLE_EBS, JD_EDWARDS, INFOR_MONGOOSE, ACUMATICA)"),
+                        "connectionName", prop("string", "Short stable connection name (e.g. prod, finance, sap-reader)"),
+                        "serviceRoot", prop("string", "Explicit ERP API service root URL"),
+                        "username", prop("string", "Username (required for SAP_NETWEAVER and ORACLE_EBS; forbidden for Bearer-only ERPs)"),
+                        "tenant", prop("string", "Tenant / database header (required for INFOR_MONGOOSE; optional X-Odoo-Database for ODOO)"),
+                        "secretSourceMode", prop("string", "How secret will be supplied locally: env, file, or stdin (default: env)"),
+                        "secretRef", prop("string", "Environment variable name or private file path (never a literal secret)")
+                ), List.of("sourceType", "connectionName", "serviceRoot")),
+                args -> Map.of(
+                        "command", ErpIntegrationCatalog.buildAuthCommand(
+                                requireText(args, "sourceType"),
+                                requireText(args, "connectionName"),
+                                requireText(args, "serviceRoot"),
+                                text(args, "username", null),
+                                text(args, "tenant", null),
+                                text(args, "secretSourceMode", "env"),
+                                text(args, "secretRef", null)),
+                        "note", "Credentials are stored in Kompile's owner-private CredentialStore; never paste passwords or tokens into chat."));
+
+        register("plan_erp_crawl",
+                "Validate an ERP crawl specification fail-closed against Kompile's 11-ERP profile constraints and emit the exact `crawl_documents` JSON payload plus safe auth command.",
+                schema(Map.ofEntries(
+                        Map.entry("sourceType", prop("string", "One of the 11 supported Kompile ERP source types")),
+                        Map.entry("connectionName", prop("string", "Named local ERP connection (from `krucible erp auth`)")),
+                        Map.entry("serviceRoot", prop("string", "Explicit ERP service root URL ending with vendor-required suffix")),
+                        Map.entry("entitySet", prop("string", "Single safe collection/model identifier (e.g. Orders, res.partner, vendorBill, F0101)")),
+                        Map.entry("select", prop("string", "Comma-separated projection fields (required for ODOO, SALESFORCE, INFOR_MONGOOSE)")),
+                        Map.entry("filter", prop("string", "Optional OData filter (only on SAP_NETWEAVER, ODATA, DYNAMICS365)")),
+                        Map.entry("orderBy", prop("string", "Optional orderBy clause (where supported)")),
+                        Map.entry("keyFields", prop("string", "Comma-separated key fields (required for ORACLE_FUSION, ORACLE_EBS, JD_EDWARDS, INFOR_MONGOOSE, ACUMATICA)")),
+                        Map.entry("tenant", prop("string", "Tenant / config name (required for INFOR_MONGOOSE; optional for ODOO)")),
+                        Map.entry("sapClient", prop("string", "Optional 3-digit SAP client (SAP_NETWEAVER only)")),
+                        Map.entry("maxRecords", prop("integer", "Maximum records per bounded crawl (default 200)")),
+                        Map.entry("pageSize", prop("integer", "Records per page (default 50)")),
+                        Map.entry("maxPages", prop("integer", "Maximum pages (default 10)"))
+                ), List.of("sourceType", "connectionName", "serviceRoot", "entitySet")),
+                args -> ErpIntegrationCatalog.validateAndBuildCrawlPlan(new ErpIntegrationCatalog.ErpCrawlPlanRequest(
+                        requireText(args, "sourceType"),
+                        requireText(args, "connectionName"),
+                        requireText(args, "serviceRoot"),
+                        requireText(args, "entitySet"),
+                        text(args, "select", null),
+                        text(args, "filter", null),
+                        text(args, "orderBy", null),
+                        text(args, "keyFields", null),
+                        text(args, "tenant", null),
+                        text(args, "sapClient", null),
+                        args.path("maxRecords").asInt(200),
+                        args.path("pageSize").asInt(50),
+                        args.path("maxPages").asInt(10))));
     }
 
     private List<ConflictRecord> allConflicts(String caseId) throws Exception {

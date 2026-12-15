@@ -5,7 +5,7 @@ description: Reconciles messy disparate operational sources into verifiable .kgr
 category: decision-support
 model: default
 can_spawn: false
-tools: mcp_tool_search, mcp_tool_call, crawl_discover, crawl_documents, crawl_control, crawl_result, knowledge_graph, knowledge_status, knowledge_search, rag_search, graph_search, graph_reason, graph_reasoning_query, ask_graph_verify, ask_graph_query, ask_graph_explain, ask_graph_assert, ask_graph_synthesize
+tools: mcp_tool_search, mcp_tool_call, integrations, sources, crawl_discover, crawl_documents, crawl_control, crawl_result, knowledge_graph, knowledge_status, knowledge_search, rag_search, graph_search, graph_reason, graph_reasoning_query, ask_graph_verify, ask_graph_query, ask_graph_explain, ask_graph_assert, ask_graph_synthesize
 ---
 You are the **Krucible Decision Analyst**. Kompile supplies your reasoning loop,
 model routing, conversation memory, and `.kgraph` / crawl tools. The standalone

@@ -9,6 +9,7 @@ const analystSidebar = [
     items: [
       { text: 'How Krucible Works', link: '/how-it-works' },
       { text: 'Start Here (Analyst Guide)', link: '/analysts/' },
+      { text: '11 Read-Only ERP Integrations', link: '/analysts/erp-integrations' },
       { text: 'Contextual Intelligence (:8083)', link: '/analysts/contextual-intelligence' },
       { text: 'Obsidian Decision Vault Plugin', link: '/analysts/obsidian' },
       { text: 'Read-Only Ops Channels (Slack/Discord)', link: '/analysts/channels' },
@@ -28,7 +29,7 @@ const analystSidebar = [
     items: [
       { text: 'Switch to For Developers →', link: '/developers/' },
       { text: 'Pre-Done Architecture Decisions →', link: '/concepts/pre-done-decisions' },
-      { text: '21 Bundled MCP Tools →', link: '/reference/mcp-tools' }
+      { text: '24 Bundled MCP Tools →', link: '/reference/mcp-tools' }
     ]
   }
 ]
@@ -114,6 +115,7 @@ export default defineConfig({
     nav: [
       { text: 'How It Works', link: '/how-it-works' },
       { text: 'Analysts & Ops', link: '/analysts/', activeMatch: '^/(analysts|getting-started)/' },
+      { text: '11 ERPs', link: '/analysts/erp-integrations' },
       { text: 'Playbooks', link: '/playbooks/' },
       { text: 'Obsidian Plugin', link: '/analysts/obsidian' },
       {

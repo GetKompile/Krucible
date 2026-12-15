@@ -23,6 +23,7 @@ required=(
     "share/krucible/harness/.kompile/skills/krucible-verify.md"
     "share/krucible/harness/.kompile/skills/krucible-audit.md"
     "share/krucible/harness/.kompile/skills/krucible-brief.md"
+    "share/krucible/harness/.kompile/skills/krucible-erp.md"
 )
 
 if [ -x "$DIST_ROOT/runtime/kompile/bin/kompile" ]; then

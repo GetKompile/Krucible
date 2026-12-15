@@ -50,7 +50,7 @@ class KrucibleMcpServerTest {
 
             ObjectMapper mapper = registry.mapper();
             JsonNode toolsResp = mapper.readTree(lines[1]);
-            assertEquals(21, toolsResp.path("result").path("tools").size());
+            assertEquals(24, toolsResp.path("result").path("tools").size());
 
             JsonNode loadResp = mapper.readTree(lines[2]);
             assertFalse(loadResp.path("result").path("isError").asBoolean());
@@ -79,6 +79,25 @@ class KrucibleMcpServerTest {
                     HttpResponse.BodyHandlers.ofString());
             assertEquals(200, resolve.statusCode());
             assertTrue(resolve.body().contains("\"status\":\"RESOLVED\""));
+
+            HttpResponse<String> erpProfiles = client.send(
+                    HttpRequest.newBuilder(URI.create(httpApi.baseUrl() + "/api/krucible/erp/profiles"))
+                            .header("X-Krucible-Runtime-Id", "krucible-test")
+                            .GET()
+                            .build(),
+                    HttpResponse.BodyHandlers.ofString());
+            assertEquals(200, erpProfiles.statusCode());
+            assertEquals(11, mapper.readTree(erpProfiles.body()).path("profiles").size());
+
+            HttpResponse<String> erpPlan = client.send(
+                    HttpRequest.newBuilder(URI.create(httpApi.baseUrl() + "/api/krucible/erp/plan"))
+                            .header("Content-Type", "application/json")
+                            .header("X-Krucible-Runtime-Id", "krucible-test")
+                            .POST(HttpRequest.BodyPublishers.ofString("{\"sourceType\":\"ODOO\",\"connectionName\":\"prod\",\"serviceRoot\":\"https://erp.example.com/json/2/\",\"entitySet\":\"product.product\",\"select\":\"default_code,name\"}"))
+                            .build(),
+                    HttpResponse.BodyHandlers.ofString());
+            assertEquals(200, erpPlan.statusCode());
+            assertTrue(erpPlan.body().contains("erp:odoo:prod"));
         }
     }
 }
