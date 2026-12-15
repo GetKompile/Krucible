@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "krucible.spin-profile.v1",
+  "id": "krucible-messy-data",
+  "displayName": "Krucible Messy-Data Decision Support Profile",
+  "defaultCrawlPreset": "spreadsheets-and-erp",
+  "extensions": {
+    "builtin.knowledge": { "enabled": true, "locked": false, "category": "extension", "reason": "Hybrid lexical/vector search across Fact Sheets and .kgraph" },
+    "builtin.graph": { "enabled": true, "locked": false, "category": "extension", "reason": "Knowledge graph CRUD, grounding, and ask_graph_* verification" },
+    "builtin.crawl": { "enabled": true, "locked": false, "category": "extension", "reason": "Folder-local document, spreadsheet, PDF, Obsidian, and 11-ERP crawling" },
+    "builtin.model": { "enabled": true, "locked": false, "category": "extension", "reason": "Local model inventory and opt-in model_runtime bootstrap/conversion" },
+    "builtin.pipeline": { "enabled": true, "locked": false, "category": "extension", "reason": "Structured OCR/VLM and extraction pipelines" },
+    "builtin.code": { "enabled": false, "locked": false, "category": "extension", "reason": "Disabled by default: Krucible is an operational decision harness, not a coding IDE" }
+  },
+  "loaders": {
+    "excel-formula-graph": { "enabled": true, "category": "loader", "module": "kompile-loader-excel", "extensions": ["xls", "xlsx", "xlsm", "ods"], "reason": "Sheet Markdown tables + ExcelFormulaGraphExtractor + decision table import ahead of Tika" },
+    "pdf-tables-tabula": { "enabled": true, "category": "loader", "module": "kompile-loader-pdf-tables", "extensions": ["pdf"], "reason": "Fast rule-based table extraction for digital PDFs with AUTO VLM fallback on scans" },
+    "tabular-csv-jsonl": { "enabled": true, "category": "loader", "module": "krucible-domain", "extensions": ["csv", "tsv", "json", "jsonl"], "reason": "Deterministic schema profiling, currency-drift, and duplicate SKU/ID detection" },
+    "erp-11-connectors": { "enabled": true, "category": "loader", "module": "kompile-source-erp", "extensions": [], "reason": "11 read-only Camel HTTP ERP connectors (SAP, OData, Dynamics 365 F&O, NetSuite, Odoo 19, Salesforce, Oracle Fusion/EBS, JDE, Infor, Acumatica)" },
+    "obsidian-vault": { "enabled": true, "category": "loader", "module": "krucible-domain", "extensions": ["md"], "reason": "Bidirectional Obsidian vault Fact Sheet import and callout proof-trace export" },
+    "workspace-feeds": { "enabled": true, "category": "loader", "module": "kompile-sources", "extensions": [], "reason": "Slack, Email, Google Drive, OneDrive, Notion, Jira, and Confluence connectors" },
+    "vlm-ocr-pdf": { "enabled": true, "category": "loader", "module": "kompile-ocr", "extensions": ["pdf", "png", "jpg"], "reason": "Auto-triggered only when AUTO PDF routing detects scanned/image-heavy documents" },
+    "audio-loader": { "enabled": false, "category": "loader", "module": "kompile-loader-audio", "extensions": ["mp3", "wav", "m4a"], "reason": "Disabled by default for tabular/document ops workloads; enable on demand" },
+    "reddit-crawler": { "enabled": false, "category": "loader", "module": "kompile-source-reddit", "extensions": [], "reason": "Disabled by default; opt in for market intelligence feeds" }
+  },
+  "chunking": {
+    "chunkerName": "table-aware",
+    "tableStorageMode": "BOTH",
+    "preserveMarkdownTables": true
+  },
+  "pipelineSteps": {
+    "LOADING": true,
+    "MARKDOWN_EXTRACTION": true,
+    "CHUNKING": true,
+    "LEXICAL_INDEX": true,
+    "GRAPH_EXTRACTION": true,
+    "VECTOR_INDEXING": true,
+    "ENTITY_RESOLUTION": true,
+    "ENRICHMENT": false,
+    "LEARNING": false
+  },
+  "companions": {
+    "contextual-intelligence": { "enabled": true, "port": 8083, "reason": "Visual Fact Sheets, .kgraph fuzzy types, Graph Explorer, Ontologies, and Reasoning" },
+    "local-runtime": { "enabled": true, "port": 0, "reason": "Optional local embeddings, reranking, OCR/VLM, and local LLM execution" },
+    "crawl-manager": { "enabled": false, "port": 8082, "reason": "Optional add-on for scheduled high-volume background crawl pools" },
+    "coding-tools": { "enabled": false, "port": 8084, "reason": "Belongs to Kompile Coding Workbench; disabled in Krucible" }
+  }
+}

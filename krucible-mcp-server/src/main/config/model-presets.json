@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "krucible.model-presets.v1",
+  "note": "Declarative model presets for messy operational data. Weights are NOT bundled in the portable archive; bootstrap on demand via 'kompile local-models' or 'model_runtime'.",
+  "presets": [
+    {
+      "id": "embedding-english-default",
+      "role": "embedding",
+      "modelId": "bge-base-en-v1.5",
+      "runtime": "local-runtime (SameDiff)",
+      "enabledByDefault": true,
+      "dimensions": 768,
+      "notes": "Default 768-dim English dense encoder for Fact Sheets and hybrid RAG (keep optimizerFp16=false in nd4j-environment-config.json)."
+    },
+    {
+      "id": "embedding-multilingual-catalog",
+      "role": "embedding",
+      "modelId": "bge-m3",
+      "runtime": "local-runtime (SameDiff)",
+      "enabledByDefault": false,
+      "dimensions": 1024,
+      "notes": "Multilingual 8K-context encoder for international supplier sheets, customs forms, and multi-language catalogs."
+    },
+    {
+      "id": "reranker-tabular-precision",
+      "role": "reranker",
+      "modelId": "ms-marco-MiniLM-L-6-v2",
+      "runtime": "local-runtime (SameDiff)",
+      "enabledByDefault": true,
+      "dimensions": 0,
+      "notes": "Cross-encoder reranker over BM25 + dense candidates to surface exact SKU, PO, and invoice rows."
+    },
+    {
+      "id": "ocr-vlm-scanned-docs",
+      "role": "ocr-vlm",
+      "modelId": "florence-2",
+      "runtime": "pipeline-serving (local-runtime)",
+      "enabledByDefault": true,
+      "dimensions": 0,
+      "notes": "Lazy-loaded only when AUTO PDF routing encounters scanned invoices, receipts, or image-heavy PDFs."
+    },
+    {
+      "id": "extraction-llm-hybrid",
+      "role": "extraction-llm",
+      "modelId": "chat-model-document",
+      "runtime": "Kompile active provider or kompile-local GGUF/SDZ",
+      "enabledByDefault": true,
+      "dimensions": 0,
+      "notes": "Runs ENTITIES_THEN_RELATIONS decomposed extraction so small local models stay accurate without inventing entities."
+    }
+  ]
+}

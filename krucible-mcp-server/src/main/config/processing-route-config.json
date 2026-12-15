@@ -1,0 +1,18 @@
+{
+  "pdfRoutingMode": "AUTO",
+  "fallbackEnabled": true,
+  "backends": [
+    {
+      "id": "local-vlm",
+      "type": "LOCAL_MODEL",
+      "priority": 1,
+      "maxConcurrent": 1
+    },
+    {
+      "id": "host-chat-model",
+      "type": "CHAT_MODEL",
+      "priority": 2,
+      "maxConcurrent": 4
+    }
+  ]
+}

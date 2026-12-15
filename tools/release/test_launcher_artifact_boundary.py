@@ -60,6 +60,26 @@ class KrucibleLauncherBoundaryTests(unittest.TestCase):
         self.assertIn("Krucible", proc.stdout)
         help_proc = subprocess.run(["bash", str(CLI), "--help"], capture_output=True, text=True, check=True)
         self.assertIn("Contextual Intelligence (:8083)", help_proc.stdout)
+        self.assertIn("profile", help_proc.stdout)
+        self.assertIn("models", help_proc.stdout)
+
+    def test_managed_messy_data_config_invariants(self):
+        cfg_dir = ROOT / "krucible-mcp-server/src/main/config"
+        profile = json.loads((cfg_dir / "krucible-profile.json").read_text(encoding="utf-8"))
+        self.assertFalse(profile["extensions"]["builtin.code"]["enabled"])
+        self.assertTrue(profile["loaders"]["excel-formula-graph"]["enabled"])
+        self.assertTrue(profile["loaders"]["pdf-tables-tabula"]["enabled"])
+        self.assertTrue(profile["loaders"]["erp-11-connectors"]["enabled"])
+        self.assertEqual(profile["chunking"]["chunkerName"], "table-aware")
+
+        nd4j = json.loads((cfg_dir / "nd4j-environment-config.json").read_text(encoding="utf-8"))
+        self.assertIs(nd4j["optimizerFp16"], False, "optimizerFp16 must remain false to avoid all-NaN BGE embeddings")
+
+        route = json.loads((cfg_dir / "processing-route-config.json").read_text(encoding="utf-8"))
+        self.assertEqual(route["pdfRoutingMode"], "AUTO")
+
+        ge = json.loads((cfg_dir / "graph-extraction-config.json").read_text(encoding="utf-8"))
+        self.assertEqual(ge["decomposedPassStrategy"], "ENTITIES_THEN_RELATIONS")
 
 
 if __name__ == "__main__":

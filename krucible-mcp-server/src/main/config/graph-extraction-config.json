@@ -1,0 +1,28 @@
+{
+  "decomposedPassStrategy": "ENTITIES_THEN_RELATIONS",
+  "decomposedPromptTier": "AUTO",
+  "entityTypes": [
+    "SKU",
+    "Bundle",
+    "Vendor",
+    "Invoice",
+    "PurchaseOrder",
+    "GoodsReceipt",
+    "Warehouse",
+    "Contract",
+    "TariffSchedule",
+    "ApprovalException"
+  ],
+  "relationshipTypes": [
+    "CONTAINS_SKU",
+    "SUPPLIED_BY",
+    "STORED_AT",
+    "REQUIRES_HANDLING",
+    "BILLED_ON",
+    "REFERENCES_PO",
+    "RECEIVED_ON",
+    "GOVERNED_BY",
+    "SUPERSEDES",
+    "CONFLICTS_WITH"
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "krucible.crawl-presets.v1",
+  "defaultPreset": "spreadsheets-and-erp",
+  "presets": [
+    {
+      "id": "spreadsheets-and-erp",
+      "displayName": "Spreadsheets, Catalogs & ERP Feeds (Default)",
+      "description": "Prioritizes Excel workbooks with formula dependency graphs, table-aware chunking, CSV/TSV/JSONL profiling, and Kompile's 11 read-only ERP connectors.",
+      "pipelineId": "table-aware",
+      "chunking": {
+        "chunkerName": "table-aware",
+        "chunkSize": 1200,
+        "chunkOverlap": 120,
+        "options": {
+          "preserveTables": true,
+          "extractExcelFormulas": true
+        }
+      },
+      "pdfProcessing": {
+        "processingMode": "AUTO",
+        "tableExtractionMethod": "AUTO",
+        "tableStorageMode": "BOTH",
+        "useVlm": false
+      },
+      "steps": [
+        "LOADING",
+        "MARKDOWN_EXTRACTION",
+        "CHUNKING",
+        "LEXICAL_INDEX",
+        "GRAPH_EXTRACTION",
+        "VECTOR_INDEXING",
+        "ENTITY_RESOLUTION"
+      ]
+    },
+    {
+      "id": "scanned-invoices-and-pdfs",
+      "displayName": "Scanned Invoices, Contracts & Multi-Table PDFs",
+      "description": "Runs AUTO PDF classification with Tabula table extraction and automatic VLM/OCR fallback on scanned vendor invoices, shipping manifests, and signed addenda.",
+      "pipelineId": "vlm-ocr-pdf",
+      "chunking": {
+        "chunkerName": "table-aware",
+        "chunkSize": 1000,
+        "chunkOverlap": 150,
+        "options": {
+          "preserveTables": true
+        }
+      },
+      "pdfProcessing": {
+        "processingMode": "AUTO",
+        "tableExtractionMethod": "AUTO",
+        "tableStorageMode": "BOTH",
+        "useVlm": true,
+        "vlmModelId": "florence-2"
+      },
+      "steps": [
+        "LOADING",
+        "MARKDOWN_EXTRACTION",
+        "CHUNKING",
+        "LEXICAL_INDEX",
+        "GRAPH_EXTRACTION",
+        "VECTOR_INDEXING",
+        "ENTITY_RESOLUTION"
+      ]
+    },
+    {
+      "id": "deep-reconciliation-audit",
+      "displayName": "Deep Reconciliation & Probabilistic Weight Learning",
+      "description": "Full pipeline including cross-document ENRICHMENT and KGE/PSL LEARNING for multi-hop rule-weight calibration and counterfactual audits.",
+      "pipelineId": "chat-model-document",
+      "chunking": {
+        "chunkerName": "table-aware",
+        "chunkSize": 1200,
+        "chunkOverlap": 150,
+        "options": {
+          "preserveTables": true,
+          "extractExcelFormulas": true
+        }
+      },
+      "pdfProcessing": {
+        "processingMode": "AUTO",
+        "tableExtractionMethod": "AUTO",
+        "tableStorageMode": "BOTH",
+        "useVlm": true,
+        "vlmModelId": "florence-2"
+      },
+      "steps": [
+        "LOADING",
+        "MARKDOWN_EXTRACTION",
+        "CHUNKING",
+        "LEXICAL_INDEX",
+        "GRAPH_EXTRACTION",
+        "VECTOR_INDEXING",
+        "ENTITY_RESOLUTION",
+        "ENRICHMENT",
+        "LEARNING"
+      ]
+    }
+  ]
+}

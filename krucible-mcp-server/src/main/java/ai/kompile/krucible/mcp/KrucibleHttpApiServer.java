@@ -6,6 +6,7 @@ import ai.kompile.krucible.domain.DecisionPacks;
 import ai.kompile.krucible.domain.ErpIntegrationCatalog;
 import ai.kompile.krucible.domain.ErpIntegrationCatalog.ErpCrawlPlanRequest;
 import ai.kompile.krucible.domain.KrucibleWorkspaceService;
+import ai.kompile.krucible.domain.SpinProfileCatalog;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sun.net.httpserver.HttpExchange;
@@ -145,6 +146,21 @@ public final class KrucibleHttpApiServer implements AutoCloseable {
                         body.path("pageSize").asInt(50),
                         body.path("maxPages").asInt(10)));
                 sendJson(exchange, 200, plan);
+                return;
+            }
+            if ("GET".equals(method) && "/api/krucible/profile".equals(path)) {
+                sendJson(exchange, 200, SpinProfileCatalog.loadProfile(workspace.workspaceRoot()));
+                return;
+            }
+            if ("POST".equals(method) && "/api/krucible/profile/toggle".equals(path)) {
+                JsonNode body = readJsonBody(exchange);
+                String cid = body.path("componentId").asText("");
+                if (cid.isBlank() || !body.has("enabled")) {
+                    sendJson(exchange, 400, Map.of("error", "componentId and boolean enabled are required"));
+                    return;
+                }
+                sendJson(exchange, 200, SpinProfileCatalog.setComponentEnabled(
+                        workspace.workspaceRoot(), cid, body.path("enabled").asBoolean()));
                 return;
             }
             sendJson(exchange, 404, Map.of("error", "Not found: " + method + " " + path));

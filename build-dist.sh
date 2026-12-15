@@ -185,6 +185,7 @@ mkdir -p "${OUTPUT_DIR}" \
     "${STAGE_ROOT}/share/krucible/integrations/obsidian/krucible-obsidian-bridge" \
     "${STAGE_ROOT}/share/krucible/integrations/erp" \
     "${STAGE_ROOT}/share/krucible/integrations/mcp-clients" \
+    "${STAGE_ROOT}/share/krucible/config" \
     "${STAGE_ROOT}/share/krucible/spin"
 
 KOMPILE_LIB_DIR=""
@@ -273,6 +274,8 @@ cp -a "${ROOT}/integrations/erp/." \
     "${STAGE_ROOT}/share/krucible/integrations/erp/"
 cp -a "${ROOT}/integrations/mcp-clients/." \
     "${STAGE_ROOT}/share/krucible/integrations/mcp-clients/"
+cp "${ROOT}/krucible-mcp-server/src/main/config"/*.json \
+    "${STAGE_ROOT}/share/krucible/config/"
 
 # 6. Create release archives & checksums
 MAIN_ZIP="${OUTPUT_DIR}/${BASE}.zip"

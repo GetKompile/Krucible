@@ -50,7 +50,7 @@ class KrucibleMcpServerTest {
 
             ObjectMapper mapper = registry.mapper();
             JsonNode toolsResp = mapper.readTree(lines[1]);
-            assertEquals(24, toolsResp.path("result").path("tools").size());
+            assertEquals(27, toolsResp.path("result").path("tools").size());
 
             JsonNode loadResp = mapper.readTree(lines[2]);
             assertFalse(loadResp.path("result").path("isError").asBoolean());
@@ -98,6 +98,26 @@ class KrucibleMcpServerTest {
                     HttpResponse.BodyHandlers.ofString());
             assertEquals(200, erpPlan.statusCode());
             assertTrue(erpPlan.body().contains("erp:odoo:prod"));
+
+            HttpResponse<String> profileResp = client.send(
+                    HttpRequest.newBuilder(URI.create(httpApi.baseUrl() + "/api/krucible/profile"))
+                            .header("X-Krucible-Runtime-Id", "krucible-test")
+                            .GET()
+                            .build(),
+                    HttpResponse.BodyHandlers.ofString());
+            assertEquals(200, profileResp.statusCode());
+            assertTrue(profileResp.body().contains("excel-formula-graph"));
+            assertTrue(profileResp.body().contains("spreadsheets-and-erp"));
+
+            HttpResponse<String> toggleResp = client.send(
+                    HttpRequest.newBuilder(URI.create(httpApi.baseUrl() + "/api/krucible/profile/toggle"))
+                            .header("Content-Type", "application/json")
+                            .header("X-Krucible-Runtime-Id", "krucible-test")
+                            .POST(HttpRequest.BodyPublishers.ofString("{\"componentId\":\"step.LEARNING\",\"enabled\":true}"))
+                            .build(),
+                    HttpResponse.BodyHandlers.ofString());
+            assertEquals(200, toggleResp.statusCode());
+            assertTrue(toggleResp.body().contains("\"enabled\":true"));
         }
     }
 }

@@ -83,7 +83,9 @@ public final class KrucibleToolRegistry {
                 Map.of("uri", "krucible://workspace", "name", "Krucible Knowledge Workspace", "mimeType", "application/json",
                         "description", "Authoritative local workspace paths, knowledge-base ID, graph.kgraph path, and Contextual Intelligence (:8083) URL."),
                 Map.of("uri", "krucible://erp-profiles", "name", "Supported Kompile ERP Profiles (11)", "mimeType", "application/json",
-                        "description", "All 11 read-only ERP profiles supported via Kompile Camel HTTP crawling (SAP NetWeaver, OData, Dynamics 365 F&O, NetSuite, Odoo 19, Salesforce, Oracle Fusion, Oracle EBS, JD Edwards, Infor Mongoose, Acumatica).")
+                        "description", "All 11 read-only ERP profiles supported via Kompile Camel HTTP crawling (SAP NetWeaver, OData, Dynamics 365 F&O, NetSuite, Odoo 19, Salesforce, Oracle Fusion, Oracle EBS, JD Edwards, Infor Mongoose, Acumatica)."),
+                Map.of("uri", "krucible://profile", "name", "Krucible Spin Component Profile & Messy-Data Presets", "mimeType", "application/json",
+                        "description", "Pre-enabled/disabled Kompile extensions, Excel/PDF/OCR/ERP loaders, table-aware chunking, crawl presets, and local model presets.")
         );
     }
 
@@ -94,6 +96,7 @@ public final class KrucibleToolRegistry {
             case "krucible://conflicts" -> allConflicts(null);
             case "krucible://workspace" -> workspace.knowledgeWorkspaceInfo();
             case "krucible://erp-profiles" -> ErpIntegrationCatalog.listProfiles();
+            case "krucible://profile" -> SpinProfileCatalog.loadProfile(workspace.workspaceRoot());
             default -> throw new IllegalArgumentException("Unknown Krucible resource URI: " + uri);
         };
         return mapper.writerWithDefaultPrettyPrinter().writeValueAsString(payload);
@@ -439,6 +442,32 @@ public final class KrucibleToolRegistry {
                         args.path("maxRecords").asInt(200),
                         args.path("pageSize").asInt(50),
                         args.path("maxPages").asInt(10))));
+
+        register("get_spin_profile",
+                "Inspect Krucible's active component enable/disable matrix (Kompile extensions, Excel Formula Graph, PDF Tabula/OCR, 11 ERPs, table-aware chunker, pipeline steps, and model presets).",
+                schema(Map.of(), List.of()),
+                args -> SpinProfileCatalog.loadProfile(workspace.workspaceRoot()));
+
+        register("set_component_enabled",
+                "Enable or disable an optional Krucible component, loader, or pipeline step (e.g. step.LEARNING, audio-loader, builtin.code) in the workspace profile.",
+                schema(Map.of(
+                        "componentId", prop("string", "Component ID from get_spin_profile (e.g. excel-formula-graph, step.LEARNING, builtin.code)"),
+                        "enabled", prop("boolean", "true to enable, false to disable")
+                ), List.of("componentId", "enabled")),
+                args -> SpinProfileCatalog.setComponentEnabled(
+                        workspace.workspaceRoot(),
+                        requireText(args, "componentId"),
+                        args.path("enabled").asBoolean()));
+
+        register("get_messy_data_preset",
+                "Return the exact CrawlChunkingConfig, PdfProcessingConfig, pipeline steps, and recommended model presets for a Krucible messy-data crawl profile (spreadsheets-and-erp, scanned-invoices-and-pdfs, deep-reconciliation-audit).",
+                schema(Map.of("presetId", prop("string", "Preset ID (defaults to spreadsheets-and-erp)")), List.of()),
+                args -> {
+                    String pid = text(args, "presetId", null);
+                    var preset = SpinProfileCatalog.findCrawlPreset(pid)
+                            .orElseThrow(() -> new IllegalArgumentException("Unknown messy-data preset: " + pid));
+                    return Map.of("preset", preset, "modelPresets", SpinProfileCatalog.listModelPresets());
+                });
     }
 
     private List<ConflictRecord> allConflicts(String caseId) throws Exception {

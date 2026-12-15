@@ -39,6 +39,12 @@ REQUIRED_ENTRIES = [
     "share/krucible/integrations/obsidian/krucible-obsidian-bridge/manifest.json",
     "share/krucible/integrations/obsidian/krucible-obsidian-bridge/main.js",
     "share/krucible/integrations/erp/erp-crawl-presets.json",
+    "share/krucible/config/krucible-profile.json",
+    "share/krucible/config/processing-route-config.json",
+    "share/krucible/config/graph-extraction-config.json",
+    "share/krucible/config/crawl-presets.json",
+    "share/krucible/config/model-presets.json",
+    "share/krucible/config/nd4j-environment-config.json",
 ]
 
 
@@ -109,8 +115,8 @@ def verify(archive: Path, expect_bundled_kompile: bool) -> None:
                 raise SystemExit(f"error: expected 2 JSON-RPC responses, got {len(lines)}:\n{srv.stdout}")
             tools_msg = json.loads(lines[1])
             tool_count = len(tools_msg.get("result", {}).get("tools", []))
-            if tool_count < 20:
-                raise SystemExit(f"error: expected >= 20 bundled MCP tools, got {tool_count}")
+            if tool_count < 27:
+                raise SystemExit(f"error: expected >= 27 bundled MCP tools, got {tool_count}")
 
     print(f"Verified {archive.name}: {len(names)} entries, {tool_count} bundled MCP tools OK")
 

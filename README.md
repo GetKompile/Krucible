@@ -43,7 +43,8 @@ krucible ci
 ## What Ships Inside the Krucible Spin
 
 1. **Pure-Java Decision Engine & Standalone MCP Server (`krucible-domain`, `krucible-mcp-server`)**
-   - **24 bundled MCP tools**, **5 resources**, and **5 prompts** over stdio JSON-RPC 2.0 + localhost HTTP domain API
+   - **27 bundled MCP tools**, **6 resources**, and **5 prompts** over stdio JSON-RPC 2.0 + localhost HTTP domain API
+   - **Messy-Data Spin Profile & Managed Config Bundle (`src/main/config/`)** — pre-enables Excel Formula Graph (`kompile-loader-excel`), PDF Tabula + `AUTO` VLM/OCR, `table-aware` chunking, `ENTITIES_THEN_RELATIONS` graph extraction, 11 ERPs, and declarative local model presets (`bge-base-en-v1.5`, `bge-m3`, `ms-marco-MiniLM-L-6-v2`, `florence-2`, `optimizerFp16=false`), while pre-disabling `builtin.code` and coding surfaces (`krucible profile`, `krucible models`)
    - **11-ERP Integration Catalog & Fail-Closed Validator** (`SAP_NETWEAVER`, `ODATA`, `DYNAMICS365`, `NETSUITE`, `ODOO`, `SALESFORCE`, `ORACLE_FUSION`, `ORACLE_EBS`, `JD_EDWARDS`, `INFOR_MONGOOSE`, `ACUMATICA`) paired with `krucible erp auth` (`kompile auth source erp`) and Kompile's folder-local Camel HTTP crawler
    - **Tabular Profiler** (CSV/TSV/JSON/JSONL type inference, mixed-currency detection, duplicate SKU/ID flags)
    - **Entity Alias Reconciler & Source Conflict Tracker** (fuzzy alias clustering, explicit conflict resolution with audit notes)

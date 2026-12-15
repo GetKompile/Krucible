@@ -1,0 +1,7 @@
+{
+  "optimizerFp16": false,
+  "helpersAllowed": true,
+  "enableBlas": true,
+  "debug": false,
+  "verbose": false
+}

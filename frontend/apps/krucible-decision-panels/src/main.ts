@@ -5,15 +5,17 @@ import {
   verdictBadgeLabel,
   type DecisionDashboard,
   type DecisionPackSummary,
-  type ErpProfile
+  type ErpProfile,
+  type SpinProfileSnapshot
 } from '../../../packages/decision-api/src/index';
 
-type TabId = 'verdicts' | 'conflicts' | 'packs' | 'erp';
+type TabId = 'verdicts' | 'conflicts' | 'packs' | 'erp' | 'profile';
 
 let activeTab: TabId = 'verdicts';
 let dashboard: DecisionDashboard | null = null;
 let packs: DecisionPackSummary[] = [];
 let erpProfiles: ErpProfile[] = [];
+let spinProfile: SpinProfileSnapshot | null = null;
 let runtimeId: string | undefined;
 
 function client(): KruciblePanelClient {
@@ -127,7 +129,7 @@ function render(): void {
         await refresh();
       });
     });
-  } else {
+  } else if (activeTab === 'erp') {
     const intro = `
       <section class="card">
         <h2>11 Read-Only ERP Connectors (Kompile Camel HTTP)</h2>
@@ -153,6 +155,52 @@ function render(): void {
       `;
     }).join('');
     body.innerHTML = intro + listHtml;
+  } else {
+    if (!spinProfile) {
+      body.innerHTML = `<div class="card"><h2>Loading Component Profile…</h2></div>`;
+      return;
+    }
+    const summaryHtml = `
+      <section class="card">
+        <h2>Messy-Data Spin Profile (<code>${escapeHtml(spinProfile.profileId)}</code>)</h2>
+        <p class="muted">Default preset: <code>${escapeHtml(spinProfile.defaultCrawlPreset)}</code> · Chunker: <code>${escapeHtml(spinProfile.chunkerName)}</code> · PDF routing: <code>${escapeHtml(spinProfile.pdfRoutingMode)}</code> · Graph pass: <code>${escapeHtml(spinProfile.graphPassStrategy)}</code></p>
+      </section>
+    `;
+    const compsHtml = spinProfile.components.map((c) => `
+      <section class="card">
+        <div class="row">
+          <div>
+            <strong>${escapeHtml(c.displayName)}</strong>
+            <span class="muted"> (<code>${escapeHtml(c.id)}</code> · ${escapeHtml(c.category)})</span>
+          </div>
+          <div>
+            <span class="pill ${c.enabled ? 'SUPPORTED' : 'UNKNOWN'}">${c.enabled ? 'ON' : 'OFF'}</span>
+            <button type="button" class="btn toggle-comp-btn" data-id="${escapeHtml(c.id)}" data-next="${c.enabled ? 'false' : 'true'}">${c.enabled ? 'Disable' : 'Enable'}</button>
+          </div>
+        </div>
+        <p class="muted">${escapeHtml(c.reason)}</p>
+      </section>
+    `).join('');
+    const modelsHtml = `
+      <section class="card">
+        <h2>Recommended Messy-Data Model Presets</h2>
+        ${spinProfile.modelPresets.map((m) => `
+          <div style="margin-bottom:8px;">
+            <div class="row"><strong>${escapeHtml(m.role)}</strong>: <code>${escapeHtml(m.modelId)}</code><span class="pill ${m.enabledByDefault ? 'SUPPORTED' : ''}">${m.enabledByDefault ? 'DEFAULT' : 'OPT-IN'}</span></div>
+            <div class="muted">${escapeHtml(m.runtime)} — ${escapeHtml(m.notes)}</div>
+          </div>
+        `).join('')}
+      </section>
+    `;
+    body.innerHTML = summaryHtml + compsHtml + modelsHtml;
+    body.querySelectorAll<HTMLButtonElement>('.toggle-comp-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const cid = btn.dataset.id || '';
+        const next = btn.dataset.next === 'true';
+        await client().toggleComponent(cid, next);
+        await refresh();
+      });
+    });
   }
 }
 
@@ -164,10 +212,11 @@ function updateTabButtons(): void {
 
 async function refresh(): Promise<void> {
   try {
-    [dashboard, packs, erpProfiles] = await Promise.all([
+    [dashboard, packs, erpProfiles, spinProfile] = await Promise.all([
       client().getDashboard(),
       client().listPacks(),
-      client().listErpProfiles()
+      client().listErpProfiles(),
+      client().getProfile()
     ]);
     render();
   } catch (err) {

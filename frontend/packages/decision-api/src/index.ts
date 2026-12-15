@@ -174,6 +174,63 @@ export class KruciblePanelClient {
     const body = (await res.json()) as { profiles?: ErpProfile[] };
     return body.profiles ?? [];
   }
+
+  async getProfile(): Promise<SpinProfileSnapshot> {
+    const res = await this.fetchImpl(normalizeProxyUrl(this.basePrefix, 'api/krucible/profile'), {
+      headers: this.headers()
+    });
+    if (!res.ok) throw new Error(`Profile request failed (${res.status})`);
+    return res.json() as Promise<SpinProfileSnapshot>;
+  }
+
+  async toggleComponent(componentId: string, enabled: boolean): Promise<ComponentToggle> {
+    const res = await this.fetchImpl(normalizeProxyUrl(this.basePrefix, 'api/krucible/profile/toggle'), {
+      method: 'POST',
+      headers: this.headers({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ componentId, enabled })
+    });
+    if (!res.ok) throw new Error(`Toggle request failed (${res.status})`);
+    return res.json() as Promise<ComponentToggle>;
+  }
+}
+
+export interface ComponentToggle {
+  id: string;
+  category: string;
+  displayName: string;
+  module: string;
+  enabled: boolean;
+  reason: string;
+}
+
+export interface CrawlPreset {
+  id: string;
+  displayName: string;
+  description: string;
+  pipelineId: string;
+  steps: string[];
+}
+
+export interface ModelPreset {
+  id: string;
+  role: string;
+  modelId: string;
+  runtime: string;
+  enabledByDefault: boolean;
+  dimensions: number;
+  notes: string;
+}
+
+export interface SpinProfileSnapshot {
+  schemaVersion: string;
+  profileId: string;
+  defaultCrawlPreset: string;
+  chunkerName: string;
+  pdfRoutingMode: string;
+  graphPassStrategy: string;
+  components: ComponentToggle[];
+  crawlPresets: CrawlPreset[];
+  modelPresets: ModelPreset[];
 }
 
 export interface ErpProfile {

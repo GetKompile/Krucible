@@ -1,6 +1,6 @@
 # Bundled MCP Tools, Resources & Prompts
 
-`krucible-mcp-server` exposes **24 deterministic MCP tools**, **5 read-only MCP resources**, and **5 structured prompts** over stdio JSON-RPC 2.0 (namespaced as `mcp__krucible__*` inside Kompile) plus a companion localhost HTTP Domain API for the web Decision Panels.
+`krucible-mcp-server` exposes **27 deterministic MCP tools**, **6 read-only MCP resources**, and **5 structured prompts** over stdio JSON-RPC 2.0 (namespaced as `mcp__krucible__*` inside Kompile) plus a companion localhost HTTP Domain API for the web Decision Panels.
 
 ## Bundled Tools
 
@@ -30,10 +30,13 @@
 | **11-ERP Integrations** | `list_erp_profiles` | Lists all 11 read-only Kompile ERP profiles, auth modes, URL suffixes, and example entities |
 | | `build_erp_auth_command` | Generates secret-free `krucible erp auth` commands (enforces Basic vs Bearer rules) |
 | | `plan_erp_crawl` | Validates vendor profile constraints fail-closed and emits exact `crawl_documents` JSON |
+| **Spin Profile & Presets** | `get_spin_profile` | Inspects pre-enabled/disabled extensions, Excel/PDF/OCR/ERP loaders, chunker & model presets |
+| | `set_component_enabled` | Persists a workspace enable/disable toggle (e.g. `step.LEARNING`, `audio-loader`, `builtin.code`) |
+| | `get_messy_data_preset` | Returns exact `CrawlChunkingConfig`, `PdfProcessingConfig`, steps & model presets for a crawl profile |
 
 ## MCP Resources & Prompts
 
-- **Resources:** `krucible://dashboard`, `krucible://packs`, `krucible://conflicts`, `krucible://workspace`, `krucible://erp-profiles`
+- **Resources:** `krucible://dashboard`, `krucible://packs`, `krucible://conflicts`, `krucible://workspace`, `krucible://erp-profiles`, `krucible://profile`
 - **Prompts:** `krucible-triage`, `krucible-reconcile`, `krucible-verify`, `krucible-brief`, `krucible-erp-sync`
 
 ## Localhost HTTP Domain Proxy API (`product-chat-policy.json`)
@@ -44,3 +47,4 @@
 - `GET /api/krucible/conflicts` · `POST /api/krucible/conflicts/{conflictId}/resolve`
 - `GET /api/krucible/packs` · `POST /api/krucible/packs/{packId}/load`
 - `GET /api/krucible/erp/profiles` · `POST /api/krucible/erp/plan`
+- `GET /api/krucible/profile` · `POST /api/krucible/profile/toggle`

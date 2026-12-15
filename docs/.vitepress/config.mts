@@ -28,8 +28,9 @@ const analystSidebar = [
     collapsed: true,
     items: [
       { text: 'Switch to For Developers →', link: '/developers/' },
+      { text: 'Component Profile & Loaders →', link: '/concepts/component-profile' },
       { text: 'Pre-Done Architecture Decisions →', link: '/concepts/pre-done-decisions' },
-      { text: '24 Bundled MCP Tools →', link: '/reference/mcp-tools' }
+      { text: '27 Bundled MCP Tools →', link: '/reference/mcp-tools' }
     ]
   }
 ]
@@ -49,6 +50,7 @@ const developerSidebar = [
     text: 'Architecture & Contracts',
     collapsed: false,
     items: [
+      { text: 'Component Profile & Loaders', link: '/concepts/component-profile' },
       { text: 'Pre-Done Decisions & Spin Design', link: '/concepts/pre-done-decisions' },
       { text: 'CLI & Launcher Reference', link: '/reference/cli-and-launcher' },
       { text: 'Bundled MCP Tools & API', link: '/reference/mcp-tools' }

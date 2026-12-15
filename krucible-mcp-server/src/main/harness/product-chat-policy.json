@@ -73,6 +73,14 @@
       {
         "path": "/api/krucible/erp/plan",
         "methods": ["POST"]
+      },
+      {
+        "path": "/api/krucible/profile",
+        "methods": ["GET"]
+      },
+      {
+        "path": "/api/krucible/profile/toggle",
+        "methods": ["POST"]
       }
     ]
   },

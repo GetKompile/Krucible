@@ -163,6 +163,25 @@ PY
             cp -a "$tpl/.web/." "$KRUCIBLE_WORKSPACE/.web/"
         fi
     fi
+
+    # Stage Krucible's pre-configured messy-data Kompile config files without clobbering user edits
+    local cfg_src=""
+    if [ -d "$DIST_HOME/share/krucible/config" ]; then
+        cfg_src="$DIST_HOME/share/krucible/config"
+    elif [ -d "$DIST_HOME/src/main/config" ]; then
+        cfg_src="$DIST_HOME/src/main/config"
+    fi
+    if [ -n "$cfg_src" ]; then
+        mkdir -p "$KRUCIBLE_WORKSPACE/config"
+        for f in "$cfg_src"/*.json; do
+            [ -f "$f" ] || continue
+            local base
+            base="$(basename "$f")"
+            if [ ! -f "$KRUCIBLE_WORKSPACE/config/$base" ]; then
+                cp "$f" "$KRUCIBLE_WORKSPACE/config/$base"
+            fi
+        done
+    fi
 }
 
 verify_artifact() {
@@ -246,6 +265,8 @@ Commands:
   exec "<prompt>"         Run a single headless decision turn
   crawl [ARGS...]         Crawl data/input_documents/krucible/ into graph.kgraph
   erp <subcmd> [ARGS...]  Manage 11-ERP connections (auth|list|status|remove -> kompile auth source erp)
+  profile                 Show pre-enabled/disabled Krucible components, Excel/PDF/ERP loaders & presets
+  models                  Show recommended local/hybrid messy-data model presets (embeddings, reranker, OCR)
   doctor                  Check Java, Kompile runtime, MCP server, and harness assets
   verify-artifact <jar>   Verify JAR archive integrity
   version                 Print Krucible version
@@ -335,6 +356,45 @@ case "$CMD" in
                 exit 2
                 ;;
         esac
+        ;;
+    profile)
+        provision_workspace
+        python3 - "$KRUCIBLE_WORKSPACE/config/krucible-profile.json" "$KRUCIBLE_WORKSPACE/config/krucible-component-overrides.json" <<'PY'
+import json, sys
+from pathlib import Path
+prof_path, ov_path = Path(sys.argv[1]), Path(sys.argv[2])
+prof = json.loads(prof_path.read_text(encoding="utf-8"))
+overrides = {}
+if ov_path.is_file():
+    overrides = json.loads(ov_path.read_text(encoding="utf-8")).get("components", {})
+print(f"==> {prof.get('displayName')} (default preset: {prof.get('defaultCrawlPreset')})")
+for section in ("extensions", "loaders", "companions"):
+    print(f"\n[{section}]")
+    for k, v in prof.get(section, {}).items():
+        key = f"companion.{k}" if section == "companions" else k
+        enabled = overrides.get(key, v.get("enabled", False))
+        mark = "ON " if enabled else "OFF"
+        print(f"  {mark}  {k:<28} {v.get('reason','')}")
+print("\n[pipelineSteps]")
+for step, val in prof.get("pipelineSteps", {}).items():
+    enabled = overrides.get(f"step.{step}", val)
+    print(f"  {'ON ' if enabled else 'OFF'}  {step}")
+PY
+        ;;
+    models)
+        provision_workspace
+        python3 - "$KRUCIBLE_WORKSPACE/config/model-presets.json" <<'PY'
+import json, sys
+from pathlib import Path
+data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+print("==> Krucible Recommended Messy-Data Model Presets")
+print(f"    {data.get('note','')}\n")
+for p in data.get("presets", []):
+    mark = "DEFAULT" if p.get("enabledByDefault") else "OPT-IN "
+    print(f"  [{mark}] {p['role']:<15} {p['modelId']:<24} ({p['runtime']})")
+    print(f"            {p['notes']}")
+print("\nInstall local models with: kompile install local-runtime && kompile local-models list")
+PY
         ;;
     *)
         echo "error: unknown command '$CMD'" >&2
