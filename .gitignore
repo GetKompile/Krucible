@@ -1,0 +1,44 @@
+target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### IDEs ###
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+
+### OS ###
+.DS_Store
+Thumbs.db
+
+### Node / Frontend / Docs ###
+node_modules/
+frontend/packages/*/dist/
+frontend/apps/*/dist/
+dist/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+
+### Local runtime & tooling state (never commit) ###
+.kompile/
+!krucible-mcp-server/src/main/harness/.kompile/
+!krucible-mcp-server/src/main/harness/.kompile/**
+/data/
+/krucible-mcp-server/data/
+/config/
+/kompile.project.json
+__pycache__/
+*.pyc
+*.log
+*.wal*
+*.kgraph
+.env
+.env.*
+*.gguf
+*.safetensors
+*.onnx

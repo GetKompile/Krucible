@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Krucible Decision &amp; Proof Trace Workbench</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="krucible-shell">
+    <header class="krucible-header">
+      <div>
+        <div class="krucible-eyebrow">KRUCIBLE DECISION WORKBENCH</div>
+        <h1 id="case-title">Loading workspace…</h1>
+      </div>
+      <div class="krucible-header-actions">
+        <span id="status-pill" class="pill">CONNECTING</span>
+        <button id="refresh-btn" type="button" class="btn">Refresh</button>
+      </div>
+    </header>
+
+    <nav class="krucible-tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="verdicts">Verdicts &amp; Proof Traces</button>
+      <button type="button" class="tab" data-tab="conflicts">Conflicts &amp; Fuzzy Types</button>
+      <button type="button" class="tab" data-tab="packs">Playbooks &amp; .kgraph</button>
+    </nav>
+
+    <main id="panel-body" class="krucible-body"></main>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

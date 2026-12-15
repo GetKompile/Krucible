@@ -1,0 +1,322 @@
+#!/usr/bin/env bash
+# Krucible — dedicated local-first decision support harness runtime.
+#
+# Keeps the Kompile reasoning harness and Krucible's operational MCP server in
+# separate processes, isolated under ~/.krucible (never modifying ~/.kompile).
+set -euo pipefail
+
+PRODUCT_ID="${KRUCIBLE_PRODUCT_ID:-krucible}"
+PRODUCT_NAME="${KRUCIBLE_PRODUCT_NAME:-Krucible}"
+PRODUCT_ROLE="${KRUCIBLE_ROLE:-krucible-analyst}"
+KRUCIBLE_HOME="${KRUCIBLE_HOME:-$HOME/.krucible}"
+KRUCIBLE_WORKSPACE="${KRUCIBLE_WORKSPACE:-$KRUCIBLE_HOME/kompile-harness}"
+KRUCIBLE_CI_PORT="${KRUCIBLE_CI_PORT:-8083}"
+
+SCRIPT_SOURCE="${BASH_SOURCE[0]}"
+while [ -L "$SCRIPT_SOURCE" ]; do
+    LINK_DIR="$(cd -P "$(dirname "$SCRIPT_SOURCE")" && pwd)"
+    SCRIPT_SOURCE="$(readlink "$SCRIPT_SOURCE")"
+    [[ "$SCRIPT_SOURCE" != /* ]] && SCRIPT_SOURCE="$LINK_DIR/$SCRIPT_SOURCE"
+done
+SCRIPT_DIR="$(cd -P "$(dirname "$SCRIPT_SOURCE")" && pwd)"
+
+resolve_dist_home() {
+    if [ -n "${KRUCIBLE_DIST_HOME:-}" ] && [ -d "$KRUCIBLE_DIST_HOME" ]; then
+        printf '%s' "$KRUCIBLE_DIST_HOME"
+        return 0
+    fi
+    if [ -f "$SCRIPT_DIR/../share/krucible/VERSION" ]; then
+        (cd "$SCRIPT_DIR/.." && pwd)
+        return 0
+    fi
+    if [ -d "$SCRIPT_DIR/src/main/harness" ]; then
+        printf '%s' "$SCRIPT_DIR"
+        return 0
+    fi
+    (cd "$SCRIPT_DIR/.." && pwd)
+}
+
+DIST_HOME="$(resolve_dist_home)"
+export KRUCIBLE_DIST_HOME="$DIST_HOME"
+export KRUCIBLE_HOME
+export KRUCIBLE_WORKSPACE
+
+resolve_harness_template_dir() {
+    if [ -d "$DIST_HOME/share/krucible/harness" ]; then
+        printf '%s' "$DIST_HOME/share/krucible/harness"
+    elif [ -d "$DIST_HOME/src/main/harness" ]; then
+        printf '%s' "$DIST_HOME/src/main/harness"
+    else
+        return 1
+    fi
+}
+
+resolve_kompile_home() {
+    if [ -n "${KOMPILE_INSTALL_DIR:-}" ] && [ -x "$KOMPILE_INSTALL_DIR/bin/kompile" ]; then
+        printf '%s' "$KOMPILE_INSTALL_DIR"
+        return 0
+    fi
+    if [ -x "$DIST_HOME/runtime/kompile/bin/kompile" ]; then
+        printf '%s' "$DIST_HOME/runtime/kompile"
+        return 0
+    fi
+    if [ -x "$HOME/.kompile/bin/kompile" ]; then
+        printf '%s' "$HOME/.kompile"
+        return 0
+    fi
+    return 1
+}
+
+resolve_server_exec() {
+    if [ -x "$DIST_HOME/libexec/krucible-server" ]; then
+        printf '%s' "$DIST_HOME/libexec/krucible-server"
+    elif [ -x "$DIST_HOME/start-mcp-server.sh" ]; then
+        printf '%s' "$DIST_HOME/start-mcp-server.sh"
+    else
+        echo "error: krucible-server launcher not found under $DIST_HOME" >&2
+        return 1
+    fi
+}
+
+resolve_version() {
+    if [ -f "$DIST_HOME/share/krucible/VERSION" ]; then
+        tr -d '\r\n' < "$DIST_HOME/share/krucible/VERSION"
+    else
+        printf '0.1.0-SNAPSHOT'
+    fi
+}
+
+provision_workspace() {
+    local tpl
+    tpl="$(resolve_harness_template_dir)"
+    mkdir -p \
+        "$KRUCIBLE_WORKSPACE/.kompile/roles" \
+        "$KRUCIBLE_WORKSPACE/.kompile/skills" \
+        "$KRUCIBLE_WORKSPACE/.kompile/agents" \
+        "$KRUCIBLE_WORKSPACE/data/input_documents/krucible" \
+        "$KRUCIBLE_WORKSPACE/data/krucible"
+
+    local self_cmd="$SCRIPT_DIR/krucible"
+    cat > "$KRUCIBLE_WORKSPACE/.mcp.json" <<EOF
+{
+  "mcpServers": {
+    "krucible": {
+      "command": "${self_cmd}",
+      "required": true,
+      "env": {
+        "KRUCIBLE_KOMPILE_HARNESS_CHILD": "true",
+        "KRUCIBLE_WORKSPACE": "${KRUCIBLE_WORKSPACE}",
+        "KRUCIBLE_DIST_HOME": "${DIST_HOME}"
+      },
+      "args": [
+        "server",
+        "--transport",
+        "stdio",
+        "--port",
+        "0"
+      ]
+    }
+  },
+  "kompile.dashboard": {
+    "server": "krucible",
+    "tool": "mcp__krucible__get_decision_dashboard",
+    "readOnly": true,
+    "arguments": {},
+    "refreshAfterTools": [
+      "mcp__krucible__load_decision_pack",
+      "mcp__krucible__create_decision_case",
+      "mcp__krucible__detect_source_conflicts",
+      "mcp__krucible__resolve_conflict",
+      "mcp__krucible__record_claim_verdict",
+      "mcp__krucible__simulate_counterfactual",
+      "mcp__krucible__obsidian_import_fact_sheet"
+    ]
+  }
+}
+EOF
+
+    if [ "${KRUCIBLE_HARNESS_SYNC:-1}" != "0" ]; then
+        cp "$tpl/AGENTS.md" "$KRUCIBLE_WORKSPACE/AGENTS.md"
+        cp "$tpl/.kompile/roles/krucible-analyst.md" "$KRUCIBLE_WORKSPACE/.kompile/roles/krucible-analyst.md"
+        cp "$tpl/.kompile/agents/krucible-ops-channel.md" "$KRUCIBLE_WORKSPACE/.kompile/agents/krucible-ops-channel.md"
+        cp "$tpl/.kompile/skills"/krucible-*.md "$KRUCIBLE_WORKSPACE/.kompile/skills/"
+        if [ -f "$tpl/product-chat-policy.json" ]; then
+            cp "$tpl/product-chat-policy.json" "$KRUCIBLE_WORKSPACE/product-chat-policy.json"
+        fi
+        if [ -f "$tpl/product-mcp.json" ]; then
+            local java_bin="${KRUCIBLE_JAVA:-${JAVA_HOME:+$JAVA_HOME/bin/java}}"
+            java_bin="${java_bin:-$(command -v java || echo java)}"
+            python3 - "$tpl/product-mcp.json" "$KRUCIBLE_WORKSPACE/product-mcp.json" "$java_bin" "$KRUCIBLE_WORKSPACE" "$DIST_HOME" <<'PY'
+import sys
+from pathlib import Path
+src, dst, java_bin, rt_dir, dist_home = sys.argv[1:6]
+text = Path(src).read_text(encoding="utf-8")
+text = (text
+        .replace("${KRUCIBLE_JAVA}", java_bin)
+        .replace("${KRUCIBLE_RUNTIME_DIR}", rt_dir)
+        .replace("${KRUCIBLE_DIST_HOME}", dist_home))
+Path(dst).write_text(text, encoding="utf-8")
+PY
+        fi
+        if [ -d "$tpl/.web" ]; then
+            mkdir -p "$KRUCIBLE_WORKSPACE/.web"
+            cp -a "$tpl/.web/." "$KRUCIBLE_WORKSPACE/.web/"
+        fi
+    fi
+}
+
+verify_artifact() {
+    local target="${1:?verify-artifact requires a JAR path}"
+    python3 - "$target" <<'PY'
+import sys, zipfile
+from pathlib import Path
+
+path = Path(sys.argv[1])
+if not path.is_file():
+    raise SystemExit(f"error: artifact not found: {path}")
+try:
+    with zipfile.ZipFile(path) as zf:
+        names = zf.namelist()
+        if not names:
+            raise SystemExit(f"error: empty JAR archive: {path}")
+        if "META-INF/MANIFEST.MF" not in names:
+            raise SystemExit(f"error: missing META-INF/MANIFEST.MF in {path}")
+        bad = zf.testzip()
+        if bad is not None:
+            raise SystemExit(f"error: corrupt ZIP entry {bad} in {path}")
+except zipfile.BadZipFile as exc:
+    raise SystemExit(f"error: invalid JAR {path}: {exc}")
+print(f"verified: {path.name} ({len(names)} entries)")
+PY
+}
+
+run_doctor() {
+    local version kompile_home server_exec tpl java_bin
+    version="$(resolve_version)"
+    echo "==> ${PRODUCT_NAME} Harness Doctor (v${version})"
+    echo "  dist home:  ${DIST_HOME}"
+    echo "  home:       ${KRUCIBLE_HOME}"
+    echo "  workspace:  ${KRUCIBLE_WORKSPACE}"
+
+    java_bin="${KRUCIBLE_JAVA:-${JAVA_HOME:+$JAVA_HOME/bin/java}}"
+    java_bin="${java_bin:-$(command -v java || true)}"
+    if [ -z "$java_bin" ]; then
+        echo "  [FAIL] Java 17+ not found on PATH" >&2
+        return 1
+    fi
+    echo "  [OK]   java: $java_bin"
+
+    server_exec="$(resolve_server_exec)"
+    echo "  [OK]   mcp server: $server_exec"
+
+    tpl="$(resolve_harness_template_dir)"
+    for rel in AGENTS.md .mcp.json product-chat-policy.json product-mcp.json \
+               .kompile/roles/krucible-analyst.md .kompile/agents/krucible-ops-channel.md; do
+        if [ ! -f "$tpl/$rel" ]; then
+            echo "  [FAIL] missing harness asset: $tpl/$rel" >&2
+            return 1
+        fi
+    done
+    echo "  [OK]   harness assets: $tpl"
+
+    if kompile_home="$(resolve_kompile_home)"; then
+        echo "  [OK]   kompile runtime: $kompile_home"
+        if [ -x "$kompile_home/bin/kompile-contextual-intelligence" ] || [ -f "$kompile_home/lib/kompile-contextual-intelligence.jar" ]; then
+            echo "  [OK]   contextual-intelligence (:8083): installed"
+        else
+            echo "  [INFO] contextual-intelligence (:8083): optional companion not yet installed (run: kompile install contextual-intelligence)"
+        fi
+    else
+        echo "  [WARN] Kompile runtime not found (install Kompile or use self-contained krucible-harness-any archive)"
+    fi
+}
+
+usage() {
+    cat <<USAGE
+${PRODUCT_NAME} Harness — Local-First Decision Support for Messy Data (v$(resolve_version))
+
+Usage: krucible [COMMAND] [OPTIONS]
+
+Commands:
+  chat [ARGS...]          Start interactive terminal decision analyst session (default)
+  web [ARGS...]           Start Krucible managed browser chat + Decision & Proof Trace panels
+  ci | studio [ARGS...]   Launch Contextual Intelligence (:8083) against Krucible's workspace
+  server [ARGS...]        Run standalone Krucible MCP server (stdio or localhost HTTP)
+  acp [ARGS...]           Start ACP v1 WebSocket bridge (default port 9189) for Obsidian plugin
+  exec "<prompt>"         Run a single headless decision turn
+  crawl [ARGS...]         Crawl data/input_documents/krucible/ into graph.kgraph
+  doctor                  Check Java, Kompile runtime, MCP server, and harness assets
+  verify-artifact <jar>   Verify JAR archive integrity
+  version                 Print Krucible version
+  help                    Show this help message
+USAGE
+}
+
+CMD="${1:-chat}"
+if [ "$#" -gt 0 ]; then
+    shift
+fi
+
+case "$CMD" in
+    -h|--help|help)
+        usage
+        ;;
+    version|--version)
+        echo "${PRODUCT_NAME} $(resolve_version)"
+        ;;
+    verify-artifact)
+        verify_artifact "$@"
+        ;;
+    doctor)
+        run_doctor
+        ;;
+    server)
+        exec "$(resolve_server_exec)" "$@"
+        ;;
+    chat)
+        provision_workspace
+        KOMPILE_HOME="$(resolve_kompile_home)" || { echo "error: Kompile runtime not found" >&2; exit 1; }
+        cd "$KRUCIBLE_WORKSPACE"
+        exec "$KOMPILE_HOME/bin/kompile" chat --role "$PRODUCT_ROLE" "$@"
+        ;;
+    web)
+        provision_workspace
+        KOMPILE_HOME="$(resolve_kompile_home)" || { echo "error: Kompile runtime not found" >&2; exit 1; }
+        cd "$KRUCIBLE_WORKSPACE"
+        export KOMPILE_CHAT_PRODUCT_PROFILE="$KRUCIBLE_WORKSPACE/product-chat-policy.json"
+        exec "$KOMPILE_HOME/bin/kompile" chat --web --role "$PRODUCT_ROLE" "$@"
+        ;;
+    ci|studio|contextual-intelligence)
+        provision_workspace
+        KOMPILE_HOME="$(resolve_kompile_home)" || { echo "error: Kompile runtime not found" >&2; exit 1; }
+        if [ -x "$KOMPILE_HOME/bin/kompile-contextual-intelligence" ]; then
+            cd "$KRUCIBLE_WORKSPACE"
+            exec "$KOMPILE_HOME/bin/kompile-contextual-intelligence" --server.port="$KRUCIBLE_CI_PORT" "$@"
+        fi
+        cd "$KRUCIBLE_WORKSPACE"
+        exec "$KOMPILE_HOME/bin/kompile" web --app contextual-intelligence "$@"
+        ;;
+    acp)
+        provision_workspace
+        KOMPILE_HOME="$(resolve_kompile_home)" || { echo "error: Kompile runtime not found" >&2; exit 1; }
+        cd "$KRUCIBLE_WORKSPACE"
+        exec "$KOMPILE_HOME/bin/kompile" acp --role "$PRODUCT_ROLE" "$@"
+        ;;
+    exec)
+        provision_workspace
+        KOMPILE_HOME="$(resolve_kompile_home)" || { echo "error: Kompile runtime not found" >&2; exit 1; }
+        cd "$KRUCIBLE_WORKSPACE"
+        exec "$KOMPILE_HOME/bin/kompile" chat --role "$PRODUCT_ROLE" --prompt "$@"
+        ;;
+    crawl)
+        provision_workspace
+        KOMPILE_HOME="$(resolve_kompile_home)" || { echo "error: Kompile runtime not found" >&2; exit 1; }
+        cd "$KRUCIBLE_WORKSPACE"
+        exec "$KOMPILE_HOME/bin/kompile" crawl "$KRUCIBLE_WORKSPACE/data/input_documents/krucible" "$@"
+        ;;
+    *)
+        echo "error: unknown command '$CMD'" >&2
+        usage >&2
+        exit 2
+        ;;
+esac

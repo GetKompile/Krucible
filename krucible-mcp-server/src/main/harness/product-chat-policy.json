@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "kompile.product-chat-policy.v1",
+  "id": "krucible-decision",
+  "title": "Krucible",
+  "role": "krucible-analyst",
+  "roleFile": ".kompile/roles/krucible-analyst.md",
+  "mcpConfigFile": "product-mcp.json",
+  "assetsDirectory": ".web",
+  "nativeTools": [
+    "mcp_tool_search",
+    "mcp_tool_call",
+    "crawl_discover",
+    "crawl_documents",
+    "crawl_control",
+    "crawl_result",
+    "knowledge_graph",
+    "knowledge_status",
+    "knowledge_search",
+    "rag_search",
+    "graph_search",
+    "graph_reason",
+    "graph_reasoning_query",
+    "ask_graph_verify",
+    "ask_graph_query",
+    "ask_graph_explain",
+    "ask_graph_assert",
+    "ask_graph_synthesize"
+  ],
+  "mcpServers": ["krucible"],
+  "readCapabilities": {
+    "connection": "mcp__krucible__get_krucible_connection",
+    "dashboard": "mcp__krucible__get_decision_dashboard",
+    "knowledge": "mcp__krucible__krucible_knowledge_workspace"
+  },
+  "domainProxy": {
+    "runtimeHeader": "X-Krucible-Runtime-Id",
+    "connectionSchema": "krucible.connection.v1",
+    "routes": [
+      {
+        "path": "/api/krucible/dashboard",
+        "methods": ["GET"]
+      },
+      {
+        "path": "/api/krucible/cases",
+        "methods": ["GET"]
+      },
+      {
+        "path": "/api/krucible/cases/{caseId}",
+        "methods": ["GET"]
+      },
+      {
+        "path": "/api/krucible/conflicts",
+        "methods": ["GET"]
+      },
+      {
+        "path": "/api/krucible/conflicts/{conflictId}/resolve",
+        "methods": ["POST"]
+      },
+      {
+        "path": "/api/krucible/packs",
+        "methods": ["GET"]
+      },
+      {
+        "path": "/api/krucible/packs/{packId}/load",
+        "methods": ["POST"]
+      }
+    ]
+  },
+  "ui": {
+    "subtitle": "local-first decision support",
+    "panelProtocol": "krucible.decision-panels.v1",
+    "panelTitle": "Krucible Decision & Proof Trace Workbench",
+    "sessionLabel": "decision session",
+    "approvalsLabel": "source ingestion & graph approvals",
+    "scopeFields": [
+      { "key": "caseId", "label": "Decision Case ID", "type": "string" },
+      { "key": "factSheet", "label": "Fact Sheet", "type": "string" }
+    ]
+  },
+  "idleTimeoutSeconds": 1800,
+  "turnTimeoutSeconds": 300
+}

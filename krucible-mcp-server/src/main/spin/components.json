@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "krucible",
+  "displayName": "Krucible",
+  "command": "krucible",
+  "runtimeComponents": [
+    "kompile-cli", "kompile-agent", "kompile-model", "kompile-app-cli",
+    "kompile-component", "kompile-chat-harness", "kompile-contextual-intelligence",
+    "kompile-crawl-manager", "kompile-local-runtime"
+  ],
+  "runtimeRoots": ["bin", "lib", "libexec", "runtime", "share", "conf", "jbang-catalog.json", ".dist-info.json", ".variant", ".version"],
+  "productRoots": ["bin", "lib", "libexec", "share"],
+  "productRequired": [
+    "bin/krucible",
+    "lib/krucible-mcp-server.jar",
+    "libexec/krucible-server",
+    "share/krucible/VERSION",
+    "share/krucible/harness/product-chat-policy.json",
+    "share/krucible/harness/product-mcp.json",
+    "share/krucible/harness/.mcp.json",
+    "share/krucible/harness/AGENTS.md",
+    "share/krucible/harness/.kompile/roles/krucible-analyst.md",
+    "share/krucible/harness/.kompile/agents/krucible-ops-channel.md",
+    "share/krucible/harness/.kompile/skills/krucible-ingest.md",
+    "share/krucible/harness/.kompile/skills/krucible-reconcile.md",
+    "share/krucible/harness/.kompile/skills/krucible-verify.md",
+    "share/krucible/harness/.kompile/skills/krucible-audit.md",
+    "share/krucible/harness/.kompile/skills/krucible-brief.md",
+    "share/krucible/harness/.web/index.html",
+    "share/krucible/harness/.web/main.js"
+  ],
+  "entrypoint": "components/krucible/bin/krucible"
+}

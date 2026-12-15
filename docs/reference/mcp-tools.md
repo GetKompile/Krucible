@@ -1,0 +1,42 @@
+# Bundled MCP Tools, Resources & Prompts
+
+`krucible-mcp-server` exposes **21 deterministic MCP tools**, **4 read-only MCP resources**, and **4 structured prompts** over stdio JSON-RPC 2.0 (namespaced as `mcp__krucible__*` inside Kompile) plus a companion localhost HTTP Domain API for the web Decision Panels.
+
+## Bundled Tools
+
+| Category | Tool | Purpose |
+| --- | --- | --- |
+| **Workspace & Dashboard** | `get_decision_dashboard` | Pinned read-only summary of active case, conflicts, verdicts, and `.kgraph` state |
+| | `get_krucible_connection` | Returns `krucible.connection.v1` (`apiBaseUrl`, `runtimeId`, `:8083` URL) |
+| | `krucible_knowledge_workspace` | Canonical paths for managed Fact Sheets, KB ID, and `graph.kgraph` |
+| | `list_krucible_tools` | Keyword filter across bundled Krucible tools |
+| **Pre-Done Playbooks** | `list_decision_packs` | Lists built-in operational decision packs |
+| | `load_decision_pack` | Materializes real CSV/Markdown fixtures and activates seeded case |
+| **Cases & Verdicts** | `create_decision_case` | Creates and activates a new Fact Sheet decision case |
+| | `list_decision_cases` | Lists all cases in the workspace |
+| | `get_decision_case` | Reads full case including verdicts, traces, conflicts, and fuzzy types |
+| | `record_claim_verdict` | Persists a `SUPPORTED`, `REFUTED`, or `UNKNOWN` verdict with gaps |
+| | `simulate_counterfactual` | Tests a what-if operational assumption without mutating baseline facts |
+| | `export_decision_brief` | Renders auditable Markdown brief with proof traces & conflict tables |
+| **Messy Data & Conflicts** | `profile_tabular_source` | Profiles CSV/TSV/JSON/JSONL types, nulls, duplicate IDs, currency drift |
+| | `reconcile_entity_aliases` | Clusters messy SKU/vendor aliases with deterministic similarity scoring |
+| | `detect_source_conflicts` | Surfaces conflicting attribute assertions across disparate sources |
+| | `list_conflicts` | Lists conflicts filtered by `caseId` and/or `OPEN`/`RESOLVED` status |
+| | `resolve_conflict` | Records canonical value & human audit justification |
+| | `inspect_fuzzy_types` | Lists entities with crisp types + graded fuzzy membership scores |
+| **Obsidian Vault Plugin** | `obsidian_import_fact_sheet` | Imports Obsidian notes into managed Fact Sheet dir & extracts wikilinks |
+| | `obsidian_export_decision_brief` | Atomically writes callout-formatted proof traces into an Obsidian vault |
+| | `obsidian_sync_status` | Reports staged Obsidian notes in Krucible's managed retrieval root |
+
+## MCP Resources & Prompts
+
+- **Resources:** `krucible://dashboard`, `krucible://packs`, `krucible://conflicts`, `krucible://workspace`
+- **Prompts:** `krucible-triage`, `krucible-reconcile`, `krucible-verify`, `krucible-brief`
+
+## Localhost HTTP Domain Proxy API (`product-chat-policy.json`)
+
+- `GET /api/krucible/health`
+- `GET /api/krucible/dashboard`
+- `GET /api/krucible/cases` · `GET /api/krucible/cases/{caseId}`
+- `GET /api/krucible/conflicts` · `POST /api/krucible/conflicts/{conflictId}/resolve`
+- `GET /api/krucible/packs` · `POST /api/krucible/packs/{packId}/load`

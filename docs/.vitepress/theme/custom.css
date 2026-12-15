@@ -1,0 +1,260 @@
+/*
+ * Krucible Harness VitePress Theme
+ * Aligned with the Kompile Harness Ecosystem (Kompile · Krucible · Elthoria)
+ * with Krucible's signature forge-amber & slate identity.
+ */
+
+:root {
+  --krucible-forge: #EA580C;
+  --krucible-ember: #C2410C;
+  --krucible-slate: #0F172A;
+  --krucible-beige: #F4F1EA;
+
+  --vp-font-family-base: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --vp-font-family-display: 'Lexend', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --vp-c-brand-1: #EA580C;
+  --vp-c-brand-2: #C2410C;
+  --vp-c-brand-3: #9A3412;
+  --vp-c-brand-soft: rgba(234, 88, 12, 0.12);
+
+  --vp-c-bg: #FFFFFF;
+  --vp-c-bg-alt: #F8F6F1;
+  --vp-c-bg-elv: #FFFFFF;
+  --vp-c-bg-soft: #F4F1EA;
+
+  --vp-c-text-1: #0F172A;
+  --vp-c-text-2: rgba(15, 23, 42, 0.78);
+  --vp-c-text-3: rgba(15, 23, 42, 0.56);
+
+  --vp-c-border: #E2DFD7;
+  --vp-c-divider: #E7E4DC;
+  --vp-c-gutter: #E7E4DC;
+
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #FFFFFF;
+  --vp-button-brand-bg: #C2410C;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #FFFFFF;
+  --vp-button-brand-hover-bg: #EA580C;
+  --vp-button-brand-active-bg: #9A3412;
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #9A3412 0%, #EA580C 55%, #F97316 100%);
+  --vp-home-hero-image-background-image: radial-gradient(circle at center, rgba(234, 88, 12, 0.22) 0%, rgba(15, 23, 42, 0.05) 60%, transparent 72%);
+  --vp-home-hero-image-filter: blur(44px);
+}
+
+.dark {
+  --vp-c-brand-1: #FB923C;
+  --vp-c-brand-2: #F97316;
+  --vp-c-brand-3: #EA580C;
+  --vp-c-brand-soft: rgba(249, 115, 22, 0.16);
+
+  --vp-c-bg: #0F172A;
+  --vp-c-bg-alt: #0B1120;
+  --vp-c-bg-elv: #162033;
+  --vp-c-bg-soft: #1E293B;
+
+  --vp-c-text-1: #F8FAFC;
+  --vp-c-text-2: rgba(248, 250, 252, 0.78);
+  --vp-c-text-3: rgba(248, 250, 252, 0.56);
+
+  --vp-c-border: #1E293B;
+  --vp-c-divider: #1E293B;
+  --vp-c-gutter: #0B1120;
+
+  --vp-button-brand-bg: #EA580C;
+  --vp-button-brand-hover-bg: #F97316;
+  --vp-home-hero-name-background: linear-gradient(120deg, #FDBA74 0%, #F97316 55%, #EA580C 100%);
+}
+
+h1, h2, h3, .VPHero .name, .VPHero .text, .VPNavBarTitle .title {
+  font-family: var(--vp-font-family-display);
+  letter-spacing: -0.015em;
+}
+
+.VPHero .VPImage {
+  border-radius: 18px;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.22);
+}
+
+.VPNavBarTitle .logo {
+  border-radius: 6px;
+}
+
+.krucible-install-card {
+  margin: 24px 0 32px;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 14px;
+  background: var(--vp-c-bg-elv);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.krucible-install-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--vp-c-bg-alt);
+  border-bottom: 1px solid var(--vp-c-border);
+}
+
+.krucible-install-tabs, .krucible-channel-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.krucible-tab-btn, .krucible-channel-pill {
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--vp-c-text-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.krucible-tab-btn.active, .krucible-channel-pill.active {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+}
+
+.krucible-install-body {
+  padding: 14px 16px;
+}
+
+.krucible-cmd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #0B1120;
+  color: #F8FAFC;
+  overflow-x: auto;
+}
+
+.krucible-cmd-row code {
+  background: transparent !important;
+  color: #F8FAFC !important;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.krucible-copy-btn {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #1E293B;
+  color: #F8FAFC;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.krucible-copy-btn:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+.krucible-install-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--vp-c-text-2);
+}
+
+.krucible-release-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.krucible-cta-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 12px;
+}
+
+.krucible-cta-star, .krucible-cta-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.krucible-cta-star {
+  border: 1px solid var(--vp-c-border);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+}
+
+.krucible-cta-download {
+  border: 1px solid transparent;
+  background: var(--vp-button-brand-bg);
+  color: #FFFFFF;
+}
+
+.krucible-cta-download:hover {
+  background: var(--vp-button-brand-hover-bg);
+}
+
+.krucible-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.krucible-modal-card {
+  width: min(640px, 100%);
+  background: var(--vp-c-bg-elv);
+  border: 1px solid var(--vp-c-border);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.krucible-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.krucible-modal-header h2 { margin: 0; font-size: 18px; }
+.krucible-modal-close {
+  border: none; background: transparent; color: var(--vp-c-text-2);
+  font-size: 24px; cursor: pointer; line-height: 1;
+}
+.krucible-modal-cmd-block { margin: 10px 0; }
+.krucible-modal-cmd-label { font-size: 12px; font-weight: 600; color: var(--vp-c-text-2); margin-bottom: 4px; }
+.krucible-modal-footer {
+  display: flex; gap: 14px; flex-wrap: wrap; margin-top: 14px; font-size: 13px;
+}

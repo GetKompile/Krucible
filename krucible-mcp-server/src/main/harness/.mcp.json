@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "krucible": {
+      "command": "krucible",
+      "required": true,
+      "env": {
+        "KRUCIBLE_KOMPILE_HARNESS_CHILD": "true"
+      },
+      "args": [
+        "server",
+        "--transport",
+        "stdio",
+        "--port",
+        "0"
+      ]
+    }
+  },
+  "kompile.dashboard": {
+    "server": "krucible",
+    "tool": "mcp__krucible__get_decision_dashboard",
+    "readOnly": true,
+    "arguments": {},
+    "refreshAfterTools": [
+      "mcp__krucible__load_decision_pack",
+      "mcp__krucible__create_decision_case",
+      "mcp__krucible__detect_source_conflicts",
+      "mcp__krucible__resolve_conflict",
+      "mcp__krucible__record_claim_verdict",
+      "mcp__krucible__simulate_counterfactual",
+      "mcp__krucible__obsidian_import_fact_sheet"
+    ]
+  }
+}

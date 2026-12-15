@@ -1,0 +1,50 @@
+{
+  "description": "JBang catalog for Krucible Harness — run Krucible decision support web chat, terminal analyst, Contextual Intelligence (:8083), and MCP server on any OS/architecture with automatic Java 17+ provisioning.",
+  "catalogs": {},
+  "aliases": {
+    "krucible": {
+      "script-ref": "jbang/Krucible.java",
+      "description": "Krucible Harness CLI — launch decision web workbench, terminal analyst, Contextual Intelligence (:8083), MCP server, and diagnostics",
+      "java": "17+",
+      "java-options": [
+        "-Dfile.encoding=UTF-8"
+      ]
+    },
+    "krucible-web": {
+      "script-ref": "jbang/Krucible.java",
+      "description": "Krucible browser decision workbench — Kompile web harness with zero-Angular Proof Trace, Conflict & Fuzzy-Type panels",
+      "java": "17+",
+      "java-options": [
+        "-Dfile.encoding=UTF-8"
+      ],
+      "arguments": ["web"]
+    },
+    "krucible-chat": {
+      "script-ref": "jbang/Krucible.java",
+      "description": "Krucible interactive terminal decision analyst",
+      "java": "17+",
+      "java-options": [
+        "-Dfile.encoding=UTF-8"
+      ],
+      "arguments": ["chat"]
+    },
+    "krucible-ci": {
+      "script-ref": "jbang/Krucible.java",
+      "description": "Launch Contextual Intelligence (:8083) against Krucible's workspace",
+      "java": "17+",
+      "java-options": [
+        "-Dfile.encoding=UTF-8"
+      ],
+      "arguments": ["ci"]
+    },
+    "krucible-server": {
+      "script-ref": "jbang/Krucible.java",
+      "description": "Krucible standalone MCP server (stdio or localhost HTTP)",
+      "java": "17+",
+      "java-options": [
+        "-Dfile.encoding=UTF-8"
+      ],
+      "arguments": ["server"]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# CLI & Launcher Reference
+
+```text
+Usage: krucible [COMMAND] [OPTIONS]
+```
+
+| Command | Description |
+| --- | --- |
+| `krucible` / `krucible chat` | Launch interactive terminal analyst in `~/.krucible/kompile-harness` with `krucible-analyst` role |
+| `krucible web [--web-port 9183] [--open-browser]` | Launch Kompile product web chat with `product-chat-policy.json` and zero-Angular Decision Workbench panels |
+| `krucible ci` (alias: `studio`) | Launch Contextual Intelligence (`:8083`) pointed at Krucible's workspace |
+| `krucible server [--transport stdio\|http] [--port 0]` | Run standalone `krucible-mcp-server` directly |
+| `krucible acp --ws --port 9189` | Start ACP v1 WebSocket bridge for the Obsidian Decision Vault plugin |
+| `krucible exec "<prompt>"` | Run a single headless decision turn |
+| `krucible crawl` | Crawl `data/input_documents/krucible/` into `graph.kgraph` |
+| `krucible doctor` | Verify Java 17+, MCP server, harness assets, Kompile runtime, and Contextual Intelligence |
+| `krucible verify-artifact <jar>` | Verify JAR archive ZIP integrity |
+| `krucible version` | Print installed Krucible version |
+
+## Environment Variables
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `KRUCIBLE_HOME` | `~/.krucible` | Dedicated Krucible home directory |
+| `KRUCIBLE_WORKSPACE` | `~/.krucible/kompile-harness` | Managed workspace & single knowledge identity |
+| `KRUCIBLE_CI_PORT` | `8083` | Port used by `krucible ci` |
+| `KRUCIBLE_HARNESS_SYNC` | `1` | Set to `0` to keep custom local edits to `.kompile/roles` & skills |
+| `KOMPILE_INSTALL_DIR` | Bundled or `~/.kompile` | Override which Kompile runtime `krucible` delegates to |

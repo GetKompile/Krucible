@@ -1,0 +1,37 @@
+{
+  "mcpServers": {
+    "krucible": {
+      "command": "${KRUCIBLE_JAVA}",
+      "cwd": "${KRUCIBLE_RUNTIME_DIR}",
+      "required": true,
+      "env": {
+        "KRUCIBLE_KOMPILE_HARNESS_CHILD": "true",
+        "KRUCIBLE_PRODUCT_BOOTSTRAP": "true"
+      },
+      "args": [
+        "-Dfile.encoding=UTF-8",
+        "-Djava.awt.headless=true",
+        "-Duser.dir=${KRUCIBLE_RUNTIME_DIR}",
+        "-cp",
+        "${KRUCIBLE_DIST_HOME}/lib/krucible-mcp-server.jar:${KRUCIBLE_DIST_HOME}/lib/deps/*",
+        "ai.kompile.krucible.mcp.KrucibleMcpServerApplication",
+        "--mcp.server.transport=stdio"
+      ]
+    }
+  },
+  "kompile.dashboard": {
+    "server": "krucible",
+    "tool": "mcp__krucible__get_decision_dashboard",
+    "readOnly": true,
+    "arguments": {},
+    "refreshAfterTools": [
+      "mcp__krucible__load_decision_pack",
+      "mcp__krucible__create_decision_case",
+      "mcp__krucible__detect_source_conflicts",
+      "mcp__krucible__resolve_conflict",
+      "mcp__krucible__record_claim_verdict",
+      "mcp__krucible__simulate_counterfactual",
+      "mcp__krucible__obsidian_import_fact_sheet"
+    ]
+  }
+}

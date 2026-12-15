@@ -1,0 +1,8 @@
+{
+  "name": "@krucible/decision-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Typed domain contracts and proxy HTTP client for Krucible decision panels.",
+  "main": "dist/index.cjs",
+  "module": "dist/index.mjs"
+}

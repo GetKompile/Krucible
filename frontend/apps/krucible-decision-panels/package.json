@@ -1,0 +1,6 @@
+{
+  "name": "@krucible/krucible-decision-panels",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zero-Angular managed iframe Decision Brief, Proof Trace, Conflict & Fuzzy-Type workbench panels for Krucible web chat."
+}

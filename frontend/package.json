@@ -1,0 +1,20 @@
+{
+  "name": "krucible-harness-frontend",
+  "private": true,
+  "description": "Zero-Angular TypeScript SDK and managed web Decision & Proof Trace panels for Krucible Harness.",
+  "workspaces": [
+    "packages/decision-api",
+    "apps/krucible-decision-panels"
+  ],
+  "scripts": {
+    "build": "node tools/build-all.cjs",
+    "test": "node tools/build-all.cjs && node --test test/*.spec.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=18.18"
+  }
+}
