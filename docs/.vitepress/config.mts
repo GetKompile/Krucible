@@ -7,6 +7,7 @@ const analystSidebar = [
     text: 'For Analysts & Ops Teams',
     collapsed: false,
     items: [
+      { text: '← Home', link: '/' },
       { text: 'How Krucible Works', link: '/how-it-works' },
       { text: 'Start Here (Analyst Guide)', link: '/analysts/' },
       { text: 'Excel, PDFs & Messy Tables', link: '/analysts/spreadsheets-and-pdfs' },
@@ -15,7 +16,7 @@ const analystSidebar = [
       { text: 'Contextual Intelligence (:8083)', link: '/analysts/contextual-intelligence' },
       { text: 'Obsidian Decision Vault Plugin', link: '/analysts/obsidian' },
       { text: 'Read-Only Ops Channels (Slack/Discord)', link: '/analysts/channels' },
-      { text: 'Quick Start & Smoke Test', link: '/getting-started/' }
+      { text: 'Quick Start & First Check', link: '/getting-started/' }
     ]
   },
   {
@@ -98,7 +99,7 @@ export default defineConfig({
   lang: 'en-US',
   title: 'Krucible',
   description:
-    'Local-first decision support harness for messy operational data — forge spreadsheets, PDFs, 11 ERPs, and workspace feeds into verifiable .kgraph decision agents with proof traces.',
+    'Audit-ready decision support for analysts and operations teams — reconcile conflicting Excel workbooks, scanned PDFs, emails, and live ERP exports with exact cell, row, and page citations.',
   base,
   cleanUrls: true,
   lastUpdated: true,
@@ -114,13 +115,13 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}krucible-favicon.svg` }],
     ['meta', { name: 'theme-color', content: '#EA580C' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'Krucible — Local-First Decision Support for Messy Data' }],
+    ['meta', { property: 'og:title', content: 'Krucible — Audit-Ready Decision Support for Messy Operational Data' }],
     [
       'meta',
       {
         property: 'og:description',
         content:
-          'Forge disparate spreadsheets, scanned PDFs, 11 ERPs, and workspace feeds into verifiable .kgraph decision agents with walkable proof traces.'
+          'Turn conflicting spreadsheets, scanned PDFs, emails, and 11 live ERPs into clear, citation-backed decisions — right on your own machine.'
       }
     ],
     ['meta', { property: 'og:image', content: `https://getkompile.github.io${base}images/logo/krucible-logo.jpg` }],
@@ -148,6 +149,7 @@ export default defineConfig({
     },
 
     nav: [
+      { text: 'Home', link: '/' },
       { text: 'How It Works', link: '/how-it-works' },
       { text: 'Analyst Guide', link: '/analysts/', activeMatch: '^/(analysts|getting-started)/' },
       { text: 'Excel & PDFs', link: '/analysts/spreadsheets-and-pdfs' },

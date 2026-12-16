@@ -1,32 +1,32 @@
 # 11 Read-Only ERP Integrations
 
-Krucible connects directly to all **11 read-only ERP profiles** powered by Kompile's folder-local Camel HTTP 4.4.0 crawler — pulling live SKU masters, purchase orders, AP/AR invoices, suppliers, and inventory snapshots straight into your `.kgraph` without cloud warehouses, SAP RFC/BAPI plugins, or vendor SDKs.
+Krucible connects directly to **11 enterprise ERP platforms** in strict **read-only mode** — letting you pull live SKU masters, purchase orders, AP/AR invoices, suppliers, goods receipts, and inventory snapshots straight into your local workspace without cloud warehouse migrations, IT middleware projects, or vendor SDK installs.
 
-## Supported ERP Profiles
+## Supported ERP Systems & Typical Records
 
-| Profile (`sourceType`) | Auth Mode | Required Service-Root Suffix | Key Constraints | Example Collections |
+| ERP System (`sourceType`) | Sign-In Method | Service URL Ending | Notes & Requirements | Common Records Analysts Pull |
 | --- | --- | --- | --- | --- |
-| `SAP_NETWEAVER` | Basic | `/sap/opu/odata/sap/<service>/` | Optional 3-digit `sapClient`; OData V2 `filter`/`select`/`orderBy` | `Orders`, `A_PurchaseOrder`, `A_SupplierInvoice` |
-| `ODATA` | Basic or Bearer | `/odata/` | Standard OData V4 (`value` / `@odata.nextLink`) | `Orders`, `Invoices`, `Products`, `Vendors` |
-| `DYNAMICS365` | Bearer | `/data/` | Finance & Operations OData V4 (**not** Dataverse) | `CustomersV3`, `VendorsV2`, `ReleasedProductsV2` |
-| `NETSUITE` | Bearer | `/services/rest/record/v1/` | Per-record detail GETs; no `filter`/`select`/`orderBy` | `customer`, `vendor`, `purchaseOrder`, `vendorBill` |
-| `ODOO` | Bearer | `/json/2/` | Odoo **19** JSON-2; `select` required; optional `--tenant` (`X-Odoo-Database`) | `res.partner`, `product.product`, `account.move` |
-| `SALESFORCE` | Bearer | `/services/data/v<ver>/` | Generated read-only SOQL; `select` required; `Id` auto-projected | `Account`, `Order`, `Product2`, `Contract` |
-| `ORACLE_FUSION` | Basic or Bearer | `/fscmRestApi/resources/<ver>/` | `keyFields` required; `onlyData=true` with `limit`/`offset` | `invoices`, `purchaseOrders`, `suppliers` |
-| `ORACLE_EBS` | Basic | `/webservices/rest/<alias>/` | EBS 12.2 ISG interface table/view; `keyFields` required | `RA_INTERFACE_LINES_ALL`, `AP_INVOICES_INTERFACE` |
-| `JD_EDWARDS` | Basic or AIS JWT | `/jderest/v2/dataservice/table/` | AIS v2 bounded table sample; row-alias `keyFields` required | `F0101`, `F4101`, `F4301`, `F0411` |
-| `INFOR_MONGOOSE` | Bearer (ION) | `/IDORequestService/ido/` | `tenant` (`X-Infor-MongooseConfig`), `select`, and `keyFields` required | `SLItems`, `SLVendors`, `SLPos`, `UserNames` |
-| `ACUMATICA` | Bearer | `/entity/<endpoint>/<ver>/` | Contract-based REST; business `keyFields` required | `Customer`, `Vendor`, `StockItem`, `Bill` |
+| **SAP NetWeaver** (`SAP_NETWEAVER`) | Basic | `/sap/opu/odata/sap/<service>/` | Optional 3-digit `sapClient`; supports filtering & sorting | `Orders`, `A_PurchaseOrder`, `A_SupplierInvoice` |
+| **Standard OData V4** (`ODATA`) | Basic or Bearer | `/odata/` | Works with standard OData V4 feeds | `Orders`, `Invoices`, `Products`, `Vendors` |
+| **Dynamics 365 F&O** (`DYNAMICS365`) | Bearer | `/data/` | Finance & Operations OData V4 (**not** Dataverse) | `CustomersV3`, `VendorsV2`, `ReleasedProductsV2` |
+| **NetSuite** (`NETSUITE`) | Bearer | `/services/rest/record/v1/` | Fetches full record details per item | `customer`, `vendor`, `purchaseOrder`, `vendorBill` |
+| **Odoo 19** (`ODOO`) | Bearer | `/json/2/` | Specify fields to pull (`select`); optional `--tenant` database | `res.partner`, `product.product`, `account.move` |
+| **Salesforce** (`SALESFORCE`) | Bearer | `/services/data/v<ver>/` | Read-only queries; specify fields (`select`) | `Account`, `Order`, `Product2`, `Contract` |
+| **Oracle Fusion** (`ORACLE_FUSION`) | Basic or Bearer | `/fscmRestApi/resources/<ver>/` | Requires business key fields (`keyFields`) | `invoices`, `purchaseOrders`, `suppliers` |
+| **Oracle EBS 12.2** (`ORACLE_EBS`) | Basic | `/webservices/rest/<alias>/` | Interface tables/views; requires `keyFields` | `RA_INTERFACE_LINES_ALL`, `AP_INVOICES_INTERFACE` |
+| **JD Edwards** (`JD_EDWARDS`) | Basic or AIS JWT | `/jderest/v2/dataservice/table/` | Bounded table sample; requires `keyFields` | `F0101`, `F4101`, `F4301`, `F0411` |
+| **Infor Mongoose** (`INFOR_MONGOOSE`) | Bearer (ION) | `/IDORequestService/ido/` | Requires `tenant`, `select`, and `keyFields` | `SLItems`, `SLVendors`, `SLPos`, `UserNames` |
+| **Acumatica** (`ACUMATICA`) | Bearer | `/entity/<endpoint>/<ver>/` | Contract-based REST; requires `keyFields` | `Customer`, `Vendor`, `StockItem`, `Bill` |
 
-## 1. Save Owner-Private Credentials Locally (`krucible erp auth`)
+## 1. Save Your Read-Only ERP Login Privately (`krucible erp auth`)
 
-Secrets are stored in Kompile's owner-private local `CredentialStore` and bound to normalized `sourceType`, `serviceRoot`, `tenant`, and auth mode. Never paste passwords or tokens into chat or JSON files.
+Credentials are encrypted locally on your own machine and referenced only by a friendly connection name. Passwords and API tokens never appear in chat, briefs, or logs.
 
 ```bash
-# Interactive wizard
+# Guided interactive setup
 krucible erp auth
 
-# Non-interactive examples (env var, private file, or stdin)
+# Examples (reading the secret from an environment variable or private file)
 krucible erp auth --name odoo-prod --source-type ODOO \
   --service-root https://erp.example.com/json/2/ \
   --tenant acme_prod --secret-from-env ODOO_API_KEY
@@ -35,38 +35,25 @@ krucible erp auth --name sap-reader --source-type SAP_NETWEAVER \
   --service-root https://sap.example.com/sap/opu/odata/sap/ZORDERS_SRV/ \
   --username reporting --secret-file /private/path/sap-password
 
-# Inspect or remove saved connections
+# View, check, or remove saved connections
 krucible erp list
 krucible erp status --source-type ODOO --name odoo-prod
 krucible erp remove --source-type ODOO --name odoo-prod --yes
 ```
 
-*(You can also configure and test ERP connections visually in Contextual Intelligence `:8083` → `/#/fact-sheets` → **Sources → Connector**.)*
+*(Prefer a visual screen? You can also configure and test ERP connections in Contextual Intelligence `:8083` → `/#/fact-sheets` → **Sources → Connector**.)*
 
-## 2. Validate & Crawl Into `.kgraph` (`/krucible-erp`)
+## 2. Preview & Pull Records Into Your Workspace (`/krucible-erp`)
 
-Inside `krucible chat` or `krucible web`, use the built-in **`/krucible-erp`** skill or call `plan_erp_crawl` directly. Krucible validates vendor-specific constraints fail-closed (for example rejecting `--username` on Bearer-only vendors or missing `keyFields` on Oracle/Acumatica/JDE/Infor) and emits the exact `crawl_documents` envelope:
+Inside `krucible web` or `krucible chat`, run **`/krucible-erp`** and describe what you need in plain English:
 
-```json
-{
-  "documents": [{
-    "sourceType": "ODOO",
-    "url": "https://erp.example.com/json/2/",
-    "maxDocuments": 200,
-    "properties": {
-      "connectionName": "odoo-prod",
-      "serviceRoot": "https://erp.example.com/json/2/",
-      "entitySet": "product.product",
-      "select": "default_code,name,list_price,standard_price",
-      "tenant": "acme_prod",
-      "maxRecords": 200,
-      "pageSize": 50,
-      "maxPages": 10
-    }
-  }]
-}
-```
+> *"Plan a read-only pull from connection `odoo-prod` for up to 200 products (`default_code`, `name`, `list_price`, `standard_price`) so I can cross-check them against our Q4 supplier price workbook."*
 
-Crawled ERP records land as Markdown documents with stable per-record provenance inside `graph.kgraph`, ready to reconcile against supplier PDFs, spreadsheets, emails, and Obsidian notes with full `SUPPORTED` / `REFUTED` / `UNKNOWN` proof traces.
+Before fetching anything, Krucible checks that your connection settings, required fields, and record limits are valid so you never accidentally pull an unbounded table or run into mid-sync errors.
 
-Ready-to-adapt templates for all 11 ERPs ship in [`integrations/erp/erp-crawl-presets.json`](https://github.com/GetKompile/Krucible/blob/main/integrations/erp/erp-crawl-presets.json) and inside your installed `~/.krucible` distribution under `share/krucible/integrations/erp/`.
+Every pulled ERP record lands in your local workspace with its original ERP record ID preserved — ready to reconcile directly against local Excel workbooks, vendor PDFs, emails, and Obsidian notes with full **`SUPPORTED`**, **`REFUTED`**, or **`UNKNOWN`** citations.
+
+Ready-to-adapt starter templates for all 11 ERPs ship in [`integrations/erp/erp-crawl-presets.json`](https://github.com/GetKompile/Krucible/blob/main/integrations/erp/erp-crawl-presets.json) and inside your local `~/.krucible` installation under `share/krucible/integrations/erp/`.
+
+- **Walkthrough:** [Playbook 4: Live Read-Only ERP Reconciliation →](/playbooks/erp-live-reconciliation)
+- **Technical reference:** [27 Bundled MCP Tools & HTTP API →](/reference/mcp-tools)

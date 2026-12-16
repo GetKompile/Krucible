@@ -1,38 +1,38 @@
-# Quick Start & Smoke Test
+# Quick Start & First Check
 
 ## 1. Install Krucible
 
 <InstallWidget />
 
-## 2. Verify Your Install
+## 2. Confirm Your Setup
 
 ```bash
 krucible doctor
 ```
 
-Expected output confirms your isolated `~/.krucible` home, bundled decision server, Kompile runtime, pre-enabled messy-data component profile, and all analyst roles & slash skills.
+This checks your private `~/.krucible` workspace, spreadsheet/PDF loaders, AI presets, and built-in analyst slash commands.
 
-You can also inspect Krucible's pre-enabled messy-data components and model presets directly:
+You can also inspect your active file loaders and AI model presets anytime:
 
 ```bash
 krucible profile
 krucible models
 ```
 
-## 3. Launch & Run Your First Verified Decision
+## 3. Open the Workbench & Run Your First Case
 
 ```bash
-# Browser Decision Workbench (Kompile Web Chat + Proof Trace, Conflict, ERP & Component panels)
+# Open the browser Decision Workbench (chat + Proof Traces, Conflicts, ERP & Settings panels)
 krucible web --web-port 9183 --open-browser
 
-# Or terminal analyst
+# Or work directly in the terminal
 krucible chat
 
-# Or Contextual Intelligence (:8083) visual graph & Fact Sheets workspace
+# Or open the visual Contextual Intelligence (:8083) graph & sources workspace
 krucible ci
 ```
 
-Load the bundled `sku-cold-chain-fulfillment` playbook from the right-hand panel or chat prompt to walk through conflict resolution, fuzzy type inspection, counterfactual checks, and Obsidian export end to end.
+Open the **Playbooks & `.kgraph`** tab on the right-hand panel and click **Load Playbook** on **SKU Catalog & Cold-Chain Fulfillment Reconciliation** to walk through discrepancy review, source citations, a safe "what-if" check, and exporting a brief in under 3 minutes.
 
 ## Next Steps
 

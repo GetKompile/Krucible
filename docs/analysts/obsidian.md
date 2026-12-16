@@ -1,13 +1,13 @@
 # Obsidian Decision Vault Plugin (`krucible-obsidian-bridge`)
 
-Keep your operational research notes, supplier bulletins, and verified decision briefs right inside **Obsidian** — connected live to your local Krucible Harness over **ACP v1** and backed by atomic vault sync MCP tools.
+Many analysts already keep vendor notes, supplier updates, contract clauses, and weekly ops reviews in **Obsidian**. With the **Krucible Obsidian Decision Vault** plugin, you can verify claims right inside your notes — inserting cited **`SUPPORTED`**, **`REFUTED`**, or **`UNKNOWN`** callouts without copy-pasting between apps.
 
 ## 1. Download & Install the Plugin
 
-- **Pre-packaged ZIP:** [`krucible-obsidian-bridge.zip`](https://getkompile.github.io/Krucible/obsidian/krucible-obsidian-bridge.zip) ([`manifest.json`](https://getkompile.github.io/Krucible/obsidian/manifest.json) · [SHA-256](https://getkompile.github.io/Krucible/obsidian/krucible-obsidian-bridge.zip.sha256))
-- **From your local `~/.krucible` install:** copy `~/.krucible/components/krucible/current/share/krucible/integrations/obsidian/krucible-obsidian-bridge/`
+- **Download packaged ZIP:** [`krucible-obsidian-bridge.zip`](https://getkompile.github.io/Krucible/obsidian/krucible-obsidian-bridge.zip) ([`manifest.json`](https://getkompile.github.io/Krucible/obsidian/manifest.json) · [SHA-256](https://getkompile.github.io/Krucible/obsidian/krucible-obsidian-bridge.zip.sha256))
+- **Or copy from your local install:** `~/.krucible/components/krucible/current/share/krucible/integrations/obsidian/krucible-obsidian-bridge/`
 
-Extract the `krucible-obsidian-bridge/` directory into:
+Unzip the `krucible-obsidian-bridge/` folder into:
 
 ```text
 <your-obsidian-vault>/.obsidian/plugins/krucible-obsidian-bridge/
@@ -15,27 +15,29 @@ Extract the `krucible-obsidian-bridge/` directory into:
 
 Then enable **Krucible Decision Vault Bridge** under **Obsidian → Settings → Community Plugins**.
 
-## 2. Start Local Krucible ACP Bridge
+## 2. Connect Obsidian to Your Local Krucible Workspace
+
+Start the local bridge from your terminal:
 
 ```bash
 krucible acp --ws --port 9189
 ```
 
-Paste the printed WebSocket Connect URL (`ws://127.0.0.1:9189/acp?token=...`) into **Settings → Krucible Decision Vault Bridge**.
+Copy the printed local WebSocket URL (`ws://127.0.0.1:9189/acp?token=...`) into **Obsidian → Settings → Krucible Decision Vault Bridge**. All verification traffic stays strictly on `127.0.0.1` on your machine.
 
-## 3. Commands Inside Obsidian
+## 3. What You Can Do Inside Obsidian
 
-| Command | What it does |
+| Command | How analysts use it |
 | --- | --- |
-| **Verify selected claim in Krucible** | Sends highlighted claim + active note context to Krucible and inserts a `> [!check] SUPPORTED`, `> [!failure] REFUTED`, or `> [!question] UNKNOWN` proof-trace callout inline |
-| **Send current note to Krucible Fact Sheet** | Stages the active Markdown note and profiles embedded tables |
-| **Open Contextual Intelligence (`:8083`)** | Opens the visual `.kgraph` and Fact Sheets workspace in your browser |
-| **Check Krucible ACP bridge status** | Displays active ACP WebSocket and `:8083` URLs |
+| **Verify selected claim in Krucible** | Highlight any sentence in a weekly review or vendor memo and insert a formatted `> [!check] SUPPORTED`, `> [!failure] REFUTED`, or `> [!question] UNKNOWN` callout with exact source citations and open conflicts |
+| **Send current note to Krucible Fact Sheet** | Push an analyst note — including any embedded Markdown tables — directly into your active Krucible case |
+| **Open Contextual Intelligence (`:8083`)** | Jump straight to the visual graph and discrepancy workspace in your browser |
+| **Check Krucible ACP bridge status** | Confirm your local connection and visual workspace URLs |
 
-## 4. Bidirectional Vault Sync via MCP
+## 4. Keep Your Vault & Decision Briefs in Sync
 
-From `krucible chat` or `krucible web`, you can also sync entire folders without opening Obsidian:
+You can also sync folders directly from `krucible web` or `krucible chat` without leaving Krucible:
 
-- `obsidian_import_fact_sheet` — imports Markdown notes into `data/input_documents/krucible/obsidian/` and extracts `[[wikilinks]]`.
-- `obsidian_export_decision_brief` — atomically writes a decision case's verdicts, derivation traces, conflict table, and fuzzy types into `<vault>/Krucible Decisions/<caseId>.md` with YAML frontmatter.
-- `obsidian_sync_status` — lists all staged Obsidian notes in Krucible's managed retrieval root.
+- **Import working notes:** Pull a folder of Obsidian notes (including `[[wikilinks]]` and Markdown tables) into your Krucible workspace with `/krucible-ingest`.
+- **Save decision briefs back to Obsidian:** Run `/krucible-brief` to write verdicts, citation traces, conflict summaries, and risk flags cleanly into `<your-vault>/Krucible Decisions/<case-name>.md`.
+- **Technical MCP tool details:** See [27 Bundled MCP Tools](/reference/mcp-tools) for `obsidian_import_fact_sheet`, `obsidian_export_decision_brief`, and `obsidian_sync_status`.

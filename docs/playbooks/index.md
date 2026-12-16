@@ -1,34 +1,25 @@
-# Step-by-Step Decision Playbooks
+# Step-by-Step Analyst Playbooks
 
-Krucible ships **three runnable operational decision packs** right inside `krucible-mcp-server` plus a **fourth live ERP reconciliation walkthrough**. Loading any bundled pack materializes real messy CSV and Markdown fixtures under `data/input_documents/krucible/packs/<id>/` and populates an active decision case with entities, graded fuzzy types, source conflicts, and walkable proof traces.
+Krucible comes with **three ready-to-run sample cases** built right into the workbench, plus a **fourth walkthrough for live ERP reconciliation**. Loading any sample case places realistic messy spreadsheets, invoices, contracts, and supplier notes into your workspace so you can practice reconciling conflicts, inspecting citations, and testing "what-if" scenarios in minutes.
 
-| # | Playbook | Domain | Verdict Highlight | Walkthrough |
+| # | Playbook | Team / Role | Outcome Demonstrated | Walkthrough |
 | --- | --- | --- | --- | --- |
-| **1** | **SKU Catalog & Cold-Chain Fulfillment** (`sku-cold-chain-fulfillment`) | Supply Chain & Catalog Ops | `SUPPORTED` (96%) — active fulfillment & cold-chain compliance risk + warehouse counterfactual | [Open Walkthrough 1 →](/playbooks/sku-cold-chain) |
-| **2** | **AP Invoice, PO & ERP 3-Way Match** (`ap-invoice-three-way-match`) | Finance & Accounts Payable | `REFUTED` (98%) — alias drift, +10.94% price variance, 8 damaged units, auto-approval blocked | [Open Walkthrough 2 →](/playbooks/invoice-three-way-match) |
-| **3** | **Vendor Tariff & Waiver Audit** (`vendor-tariff-contract-audit`) | Procurement & Trade Compliance | `UNKNOWN` (52%) — refuses to guess without VP Procurement countersignature under MSA §7.4 | [Open Walkthrough 3 →](/playbooks/tariff-contract-audit) |
-| **4** | **Live Read-Only ERP Reconciliation** (`erp-live-reconciliation`) | Cross-System ERP + Spreadsheets | Connects any of the 11 read-only ERP profiles to local Excel/PDF records in one `.kgraph` | [Open Walkthrough 4 →](/playbooks/erp-live-reconciliation) |
+| **1** | **SKU Catalog & Cold-Chain Fulfillment** (`sku-cold-chain-fulfillment`) | Supply Chain & Fulfillment Analysts | **`SUPPORTED` (96%)** — catches a hidden cold-chain compliance risk across 4 files and tests a warehouse move | [Open Walkthrough 1 →](/playbooks/sku-cold-chain) |
+| **2** | **AP Invoice, PO & ERP 3-Way Match** (`ap-invoice-three-way-match`) | Finance & Accounts Payable Analysts | **`REFUTED` (98%)** — matches vendor name variations, catches a +10.94% price jump and 8 damaged units, and blocks bad payment | [Open Walkthrough 2 →](/playbooks/invoice-three-way-match) |
+| **3** | **Vendor Tariff & Waiver Audit** (`vendor-tariff-contract-audit`) | Procurement & Trade Compliance Analysts | **`UNKNOWN` (52%)** — refuses to approve an unverified email waiver without required VP Procurement sign-off | [Open Walkthrough 3 →](/playbooks/tariff-contract-audit) |
+| **4** | **Live Read-Only ERP Reconciliation** (`erp-live-reconciliation`) | Operations & ERP Analysts | Pulls live POs, invoices, and receipts from any of 11 ERPs and cross-checks them against local Excel workbooks and PDFs | [Open Walkthrough 4 →](/playbooks/erp-live-reconciliation) |
 
 ---
 
-## Loading Any Bundled Playbook
+## How to Load Any Sample Case
 
-- **Browser Decision Workbench (`krucible web --web-port 9183 --open-browser`):** Open the **Playbooks & `.kgraph`** tab and click **Load Playbook**.
-- **Terminal Chat (`krucible chat`):** Ask naturally — e.g. *"Load the `sku-cold-chain-fulfillment` playbook and walk me through the open conflict."*
-- **External MCP Client (Claude Code, Codex, OpenCode, Cursor):**
+- **In the Browser Workbench (`krucible web --web-port 9183 --open-browser`):** Open the **Playbooks & `.kgraph`** tab on the right-hand panel and click **Load Playbook**.
+- **In Terminal Chat (`krucible chat`):** Ask in plain English — for example: *"Load the `sku-cold-chain-fulfillment` playbook and walk me through the open discrepancy."*
+- **From another AI tool over MCP:** Call `load_decision_pack` with the playbook ID (see [27 Bundled MCP Tools](/reference/mcp-tools)).
 
-```json
-{
-  "tool": "mcp__krucible__load_decision_pack",
-  "arguments": {
-    "packId": "sku-cold-chain-fulfillment"
-  }
-}
-```
+## What These Playbooks Show You
 
-## What Every Playbook Demonstrates
-
-1. **Messy multi-source intake:** Conflicting CSVs, vendor bulletins, purchase orders, emails, and ERP exports rather than clean toy JSON.
-2. **Explicit conflict gating:** Source disagreements stay visible in the Conflict Register until an analyst resolves them with an audit rationale.
-3. **Three-valued verdicts:** Playbooks 1, 2, and 3 deliberately cover all three verdicts — **`SUPPORTED`**, **`REFUTED`**, and **`UNKNOWN`** — so you can see how Krucible proves positive risk, blocks bad approvals, and refuses to guess when evidence is missing.
-4. **Safe counterfactuals & export:** Test operational mitigations without mutating baseline facts, then export a cited Markdown Decision Brief or Obsidian callout.
+1. **Realistic, messy inputs:** Conflicting CSV exports, supplier bulletins, purchase orders, emails, and ERP records — not pre-cleaned demo tables.
+2. **Side-by-side discrepancy review:** Conflicting figures stay visible until an analyst picks the authoritative source and leaves an audit rationale.
+3. **All three verdict states in action:** Playbooks 1, 2, and 3 deliberately demonstrate **`SUPPORTED`**, **`REFUTED`**, and **`UNKNOWN`** — showing how Krucible proves real operational risk, blocks invalid approvals, and holds back when required paperwork is missing.
+4. **Safe "what-if" checks & deliverables:** Test corrective options without altering your baseline case, then export a sign-off-ready Markdown Decision Brief or Obsidian note.

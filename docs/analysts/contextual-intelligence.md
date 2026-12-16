@@ -1,24 +1,18 @@
-# Pairing Krucible with Contextual Intelligence (`:8083`)
+# Visual Workspace: Contextual Intelligence (`:8083`)
 
-Krucible is designed around a single folder-scoped workspace (`~/.krucible/kompile-harness`) whose knowledge graph lives at:
-
-```text
-~/.krucible/kompile-harness/data/crawls/kompile-harness-knowledge/graph.kgraph
-```
-
-Launch **Contextual Intelligence (`:8083`)** directly against that workspace with one command:
+When you want to visually explore how vendors, SKUs, warehouses, invoices, and contracts connect — or manage file uploads and live connectors in a dedicated browser UI — launch **Contextual Intelligence (`:8083`)** directly against your Krucible workspace:
 
 ```bash
 krucible ci
 ```
 
-*(If Contextual Intelligence is not yet installed in your Kompile runtime, run `kompile install local-runtime` and `kompile install contextual-intelligence` once.)*
+*(First time opening the visual workspace? Install the optional add-on once with `kompile install local-runtime` and `kompile install contextual-intelligence`.)*
 
-## What Contextual Intelligence (`:8083`) Adds Visually
+## What You Can Do Visually in Contextual Intelligence
 
-- **Fact Sheets & Live Connectors (`/#/fact-sheets`):** Upload PDFs/scans/spreadsheets, paste notes, or connect Slack, Drive, Email, Jira, Confluence, and 11 ERPs with built-in connection tests.
-- **`.kgraph` & Fuzzy Types (`/#/kgraph`):** Inspect Visual, Ontology, Logic, and Artifacts tabs, filter for **Fuzzy / Multi-Type** or **Conflicted** entities, and switch active `.kgraph` archives across all pages.
-- **Graph Explorer (`/#/explore`) & GraphRAG QA (`/#/ask`):** Visually trace multi-hop edges back to exact source excerpts.
-- **Ontologies (`/#/ontology`), Reasoning (`/#/reasoning`) & Audit (`/#/audit`):** Merge duplicate entities, check OWL conformance, inspect entailment traces, and assert operational rules directly in tables.
+- **Manage Sources & Live Connectors (`/#/fact-sheets`):** Upload spreadsheets, PDFs, and scanned documents, paste ad-hoc notes, or connect Slack, Google Drive, Email, Jira, Confluence, and 11 ERPs with one-click connection tests.
+- **Filter Discrepancies & Risk Categories (`/#/kgraph`):** Switch between Visual, Ontology, Logic, and Artifacts views, filter specifically for **Conflicted** or **Borderline / Multi-Type** records, and open saved `.kgraph` snapshots across investigations.
+- **Trace Connections & Ask Grounded Questions (`/#/explore` & `/#/ask`):** Click from any order, bundle, or vendor straight through linked documents to the exact source excerpt, and ask multi-file questions with supporting and contradicting evidence shown inline.
+- **Review Business Rules & Audit Scenarios (`/#/ontology`, `/#/reasoning`, `/#/audit`):** Merge duplicate entities visually, inspect which policy rules fired on a verdict, and test operational "what-if" checks in plain tables.
 
-See the upstream **[Contextual Intelligence Walkthrough ↗](https://getkompile.github.io/kompile/getting-started/contextual-intelligence-walkthrough)** for a full visual tour.
+Want a full visual tour? See the **[Contextual Intelligence Walkthrough ↗](https://getkompile.github.io/kompile/getting-started/contextual-intelligence-walkthrough)**.

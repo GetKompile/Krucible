@@ -1,23 +1,28 @@
-# How Krucible Works (Typical Decision Loop)
+# How Krucible Works (Typical Analyst Workflow)
 
-Every Krucible investigation follows four concrete, auditable stages so neither you nor your AI models ever guess from raw document fragments:
+Every Krucible investigation follows four clear, auditable stages so you never have to trust an unverified summary or manually cross-check every cell by hand:
 
-## 1. Stage & Profile Messy Sources (`/krucible-ingest`)
-- Drop spreadsheets (CSV/TSV), JSON/JSONL feeds, PDFs, email notes, or an Obsidian folder into `data/input_documents/krucible/` (or load a [pre-done playbook](/playbooks/)).
-- Krucible profiles tabular schemas first (`profile_tabular_source`), immediately flagging mixed currencies, whitespace drift, missing values, and duplicate SKU/invoice identifiers before crawling.
-- For visual source connectors (Slack, Drive, Email, Jira, Confluence, 11 ERPs), open **Contextual Intelligence (`:8083`)** with `krucible ci`.
+## 1. Gather & Health-Check Your Files (`/krucible-ingest`, `/krucible-erp`)
+- Drop Excel workbooks (`.xlsx`, `.xls`, `.xlsm`), CSV exports, vendor PDFs, emails, or an Obsidian folder into `data/input_documents/krucible/` — or open one of the [ready-to-run playbooks](/playbooks/).
+- Before building the evidence base, Krucible checks your spreadsheets and exports automatically, flagging mixed currencies, inconsistent formatting, blank fields, and duplicate SKU or invoice numbers up front.
+- Need live data from your ERP or team tools? Pull read-only snapshots from any of [11 supported ERP systems](/analysts/erp-integrations), or open **Contextual Intelligence (`:8083`)** with `krucible ci` to connect Slack, Google Drive, Email, Jira, or Confluence visually.
 
-## 2. Reconcile Aliases, Conflicts & Fuzzy Types (`/krucible-reconcile`)
-- Cluster messy names like `"APEX IND. SUPP. LLC"` vs `"Apex Industrial Supply Inc"` or `"SKU-4410"` vs `"Cab Sauv 750ml"` (`reconcile_entity_aliases`).
-- Surface every source disagreement in the conflict table (`detect_source_conflicts` / `list_conflicts`) — e.g. `legacy-storefront-2024.csv` saying `StandardShip` while `supplier-handling-sheet.md` says `2-8C ColdChain`.
-- Inspect crisp types alongside graded fuzzy memberships (`ColdChainEligible: 0.88`) instead of forcing ambiguous records into rigid buckets.
-- Resolve conflicts explicitly with an audit note (`resolve_conflict`) or visually in the browser Decision Panel.
+## 2. Reconcile Names, Discrepancies & Risk Flags (`/krucible-reconcile`)
+- Automatically match inconsistent names across systems — such as `"APEX IND. SUPP. LLC"` vs `"Apex Industrial Supply Inc"` or `"SKU-4410"` vs `"Cab Sauv 750ml"` — so related records don't split into duplicates.
+- Review every disagreement side by side in the **Conflicts & Fuzzy Types** panel — for example, `legacy-storefront-2024.csv` listing `StandardShip` while the supplier's Q4 bulletin requires `2-8C ColdChain`.
+- See clear categories alongside graded risk scores (such as `ColdChainEligible: 88%` or `FulfillmentAtRisk: 96%`) so borderline cases stand out instead of getting hidden in rigid yes/no buckets.
+- Mark which source is authoritative and add a short rationale — your decision is saved in the audit trail while the superseded figure stays visible for reference.
 
-## 3. Verify Claims & Run Counterfactuals (`/krucible-verify`, `/krucible-audit`)
-- Pair hybrid search (`knowledge_search`, `graph_search`) with formal multi-hop verification (`ask_graph_verify`, `ask_graph_explain`, `graph_reason`).
-- Every operational claim resolves to **`SUPPORTED`**, **`REFUTED`**, or **`UNKNOWN`** with exact source citations, fired rules, and missing-data gaps.
-- Test operational "what-if" mitigations safely with `simulate_counterfactual` (e.g., *"What if SKU-4410 stock moves from AmbientOnly WH-NE-02 to ColdChainReady WH-MW-04?"*) without mutating baseline facts.
+## 3. Verify Claims & Run Safe "What-If" Checks (`/krucible-verify`, `/krucible-audit`)
+- Ask direct operational questions across all linked files — combining fast keyword/semantic search with step-by-step verification across multiple documents.
+- Every claim resolves to **`SUPPORTED`**, **`REFUTED`**, or **`UNKNOWN`** with exact file, sheet, row, or page citations, the business rules that applied, and a concrete list of any missing approvals or documents.
+- Test corrective options safely before acting — for example, *"What happens to `HolidayBox-12` if we move `SKU-4410` stock from ambient warehouse `WH-NE-02` to cold-chain warehouse `WH-MW-04`?"* — without modifying your baseline data.
 
-## 4. Ship Briefs, Sync Obsidian & Serve External Agents (`/krucible-brief`)
-- Export an auditable Markdown Decision Brief (`export_decision_brief`) or write it straight into your Obsidian vault as callout Markdown (`obsidian_export_decision_brief`).
-- Expose the verified workspace to Claude Code, Codex, OpenCode, or allowlisted Slack/Discord channels over MCP and read-only channel agents.
+## 4. Share Decision Briefs, Sync Obsidian & Answer Team Questions (`/krucible-brief`)
+- Export a clean, citation-backed Markdown **Decision Brief** ready for finance, procurement, or operations leadership — or save it directly into your [Obsidian vault](/analysts/obsidian) as formatted verification callouts.
+- Let teammates ask routine verification questions in allowlisted [Slack or Discord ops channels](/analysts/channels) in strict read-only mode, or share the portable `.kgraph` workspace with other teams and external AI tools.
+
+---
+
+- **Try it hands-on:** [Start Here: Analyst Guide →](/analysts/) · [Step-by-Step Playbooks →](/playbooks/)
+- **Looking for the underlying MCP tools and JSON contracts?** See [Verification & Proof Traces Deep Dive](/concepts/verification-and-proof-traces) and [27 Bundled MCP Tools](/reference/mcp-tools).

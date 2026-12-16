@@ -1,13 +1,13 @@
 ---
 layout: home
-title: Krucible | Local-First Decision Support for Messy Data
+title: Krucible | Audit-Ready Decision Support for Messy Operational Data
 titleTemplate: false
-description: Forge disparate spreadsheets, PDFs, 11 ERPs, and workspace feeds into verifiable .kgraph decision agents with proof traces. Replaces fragile RAG and cloud-locked enterprise platforms.
+description: Turn conflicting spreadsheets, scanned PDFs, emails, and live ERP exports into audit-ready answers where every conclusion cites the exact cell, row, or page — right on your own machine.
 
 hero:
   name: Krucible
-  text: Local-First Decision Support for Messy Data
-  tagline: A dedicated operational decision harness where analysts and AI agents turn messy spreadsheets, scanned PDFs, 11 ERP systems, and workspace feeds into reconciled .kgraph models and walkable proof traces — in one self-contained install.
+  text: Audit-Ready Answers From Messy Operational Data
+  tagline: Reconcile conflicting Excel workbooks, scanned invoices, supplier emails, and live ERP data into clear, citation-backed decisions — without cleaning files by hand or moving data into a cloud warehouse.
   image:
     src: /images/logo/krucible-logo.jpg
     alt: Krucible Logo
@@ -16,7 +16,7 @@ hero:
       text: How It Works
       link: /how-it-works
     - theme: alt
-      text: Pre-Done Playbooks
+      text: Try a Real Case
       link: /playbooks/
     - theme: alt
       text: 11 ERP Connectors
@@ -29,129 +29,129 @@ hero:
       link: /developers/
 
 features:
-  - title: Pre-Enabled Excel, PDF & Messy-Table Loaders
-    details: Ships tuned out of the box for operational data — Excel Formula Graph, Tabula PDF tables, AUTO scanned-document routing, table-aware chunking, and CSV/JSONL schema profiling — with coding-only tools pre-disabled.
+  - title: Works With Real Excel Workbooks & Scanned PDFs
+    details: Drop multi-tab spreadsheets with formulas, scanned vendor invoices, tariff schedules, and messy CSV exports straight in. Krucible keeps cells, tables, and formulas intact and flags mixed currencies or duplicate IDs before analysis begins.
     link: /analysts/spreadsheets-and-pdfs
     linkText: Spreadsheets & PDFs guide
-  - title: 11 Read-Only ERP Integrations
-    details: Connect SAP NetWeaver, OData V4, Dynamics 365 F&O, NetSuite, Odoo 19, Salesforce, Oracle Fusion, Oracle EBS, JD Edwards, Infor Mongoose, and Acumatica locally with fail-closed validation and zero secrets in chat.
+  - title: Direct Read-Only Connections to 11 ERPs
+    details: Pull live purchase orders, invoices, goods receipts, suppliers, and inventory from SAP, NetSuite, Dynamics 365, Oracle Fusion/EBS, Odoo, Salesforce, JD Edwards, Infor, Acumatica, or OData — strictly read-only, with credentials kept private on your machine.
     link: /analysts/erp-integrations
     linkText: 11 ERP connectors guide
-  - title: Pre-Done Operational Decision Playbooks
-    details: Load worked SKU Cold-Chain, AP 3-Way Match, or Tariff Waiver cases in one click — complete with real messy spreadsheets, alias drift, source conflicts, fuzzy types, and walkable proof traces.
+  - title: Audit-Ready Verdicts That Refuse to Guess
+    details: Every business question resolves to SUPPORTED, REFUTED, or UNKNOWN with exact cell, row, and page citations. When a required sign-off or credit memo is missing, Krucible tells you what is missing instead of making up an answer.
+    link: /concepts/verification-and-proof-traces
+    linkText: How verdicts & proof traces work
+  - title: Side-by-Side Discrepancy Review & What-If Checks
+    details: Automatically match inconsistent vendor or SKU names across files, review conflicting figures side by side with an audit trail, and test "what-if" scenarios (like moving stock or adjusting an invoice) before committing to a change.
     link: /playbooks/
     linkText: Explore step-by-step playbooks
-  - title: Multi-Hop Proof Traces (SUPPORTED / REFUTED / UNKNOWN)
-    details: Verify operational claims across spreadsheets, PDFs, and ERPs with derivation traces citing exact source rows, fired rules, conflicting records, counterfactual what-if checks, and missing-data gaps.
-    link: /concepts/verification-and-proof-traces
-    linkText: Verification & proof traces
-  - title: Obsidian Decision Vault Plugin & Ops Channels
-    details: Connect Obsidian directly over ACP v1 to verify selections inline as callout proof traces, sync Markdown notes to Fact Sheets, or expose read-only verification to allowlisted Slack & Discord channels.
+  - title: Verify Notes in Obsidian & Answer Ops Questions in Chat
+    details: Highlight any claim in your Obsidian working notes to insert a cited verification callout, or let teammates ask routine shipment and invoice questions in Slack or Discord without exposing source files or ERP logins.
     link: /analysts/obsidian
-    linkText: Obsidian plugin & ops channels
-  - title: Agent-Native Runtime (27 MCP Tools + Contextual Intelligence)
-    details: Work in Krucible's built-in browser workbench, terminal, or Contextual Intelligence (:8083) with local models or any frontier AI provider — or plug Krucible into Claude Code, Codex, OpenCode, or custom agents over MCP.
-    link: /developers/
-    linkText: Developer & MCP docs
+    linkText: Obsidian & ops channels
+  - title: Visual Workspace, Private Local AI, or Your Existing Models
+    details: Work in a clean browser workspace, explore connected records visually, and use ChatGPT, Claude, Gemini, or built-in local models that keep sensitive financial and supplier data completely offline on your own hardware.
+    link: /analysts/providers-and-models
+    linkText: AI providers & local models
 ---
 
 <InstallWidget />
 
 <div class="vp-doc" style="max-width: 820px; margin: 0 auto 48px;">
 
-## Why a dedicated decision harness (not just RAG or cloud BI)
+## Why analysts use Krucible instead of generic AI chat or cloud BI
 
-Ordinary document chat grabs a handful of similar paragraphs and asks a model to guess — so conflicting supplier spreadsheets disappear into prose, scanned invoice tables lose their columns, and multi-hop operational rules silently break. Closed enterprise decision platforms solve the modeling side only by locking your data inside a cloud warehouse behind sales-led contracts.
+Generic AI chat tools flatten spreadsheets into plain text, lose column headers on scanned invoices, and guess when two files disagree — leaving you to double-check every number by hand anyway. Traditional enterprise decision platforms solve the modeling problem only after months of warehouse migrations and IT projects.
 
-**Krucible is a local-first decision support harness built for messy operational data:**
+**Krucible is a local-first workbench built for the messy reality on an analyst's desk:**
 
-| Pillar of the harness | What Krucible runs deterministically | What your analysts & AI agents experience |
+| What breaks today | What Krucible does automatically | What you walk away with |
 | --- | --- | --- |
-| **1. Messy-Data Intake & Loaders** | Pre-enabled **Excel Formula Graph** (`.xlsx`/`.xls`/`.xlsm`), **Tabula** structured PDF tables, **AUTO** scanned-PDF routing, `table-aware` chunking, and tabular schema profiling | Drop real workbooks, vendor bulletins, and ERP exports without writing glue scripts — formulas, cells, and scanned tables stay structured |
-| **2. Entity Reconciliation & Fuzzy Types** | Alias clustering (`APEX IND. SUPP. LLC` ↔ `Apex Industrial Supply Inc`), explicit source conflict tables, and graded fuzzy ontologies (`ColdChainEligible: 0.88`) | Disagreements surface side-by-side with exact source citations instead of getting silently averaged or overwritten |
-| **3. Multi-Hop Proof Traces & Counterfactuals** | Formal `SUPPORTED` / `REFUTED` / `UNKNOWN` verdicts, step-by-step derivation traces, missing-data gap detection, and isolated "what-if" counterfactual simulations | Every answer shows *which rows and rules proved it* — and refuses to guess when a required signature or receipt is missing |
-| **4. Bring-Your-Own ERP, Vault & Agent** | 27 bundled MCP tools, 11 read-only ERP profiles, Contextual Intelligence (`:8083`), Obsidian ACP v1 plugin, read-only Slack/Discord channels, and local or cloud AI providers | Run on your own laptop or VPC, switch models anytime, and serve verified facts to external agents over MCP |
+| **Messy files require hours of cleanup** | Reads multi-tab Excel workbooks (formulas and sheet coordinates intact), extracts multi-column PDF tables, OCRs scanned documents, and flags mixed currencies, blank fields, and duplicate IDs up front | Drop real vendor exports, invoices, and bulletins straight in without writing scripts or reformatting spreadsheets first |
+| **Names don't match & files contradict each other** | Groups vendor and SKU spelling variations (`APEX IND. SUPP. LLC` ↔ `Apex Industrial Supply Inc`), puts conflicting numbers side by side, and scores borderline risk cases transparently | Every discrepancy stays visible until you choose the authoritative record and leave an audit note — nothing gets silently overwritten |
+| **AI answers can't survive a review meeting** | Evaluates questions across all linked files into **`SUPPORTED`**, **`REFUTED`**, or **`UNKNOWN`**, cites every source row and policy clause, lists missing approvals, and supports safe "what-if" checks | Answers you can defend to Finance, Legal, or Ops leadership — and an honest `UNKNOWN` hold when a required sign-off is missing |
+| **Live data is trapped in ERPs & notes** | Connects read-only to 11 ERP systems, pairs with a visual graph workspace (`:8083`), verifies claims inside Obsidian, answers questions in Slack/Discord, and runs with cloud or offline local models | Everything stays on your laptop or private server in portable `.kgraph` files — no cloud warehouse migration required |
 
 ---
 
-## How Krucible works: what a typical decision loop looks like
+## How an investigation works from start to finish
 
-Every investigation — whether a 5-minute invoice check or a cross-warehouse fulfillment audit — follows the same grounded, auditable rhythm:
+Whether you are clearing a disputed invoice in five minutes or auditing seasonal fulfillment risk across four warehouses, every review follows the same four-step analyst workflow:
 
 ```text
-  1. Stage & Profile          2. Reconcile & Verify (repeat per claim)
+  1. Gather Your Files        2. Reconcile & Verify (per question)
   ┌──────────────────────┐    ┌───────────────────────────────────────────┐
   │ krucible web         │    │ /krucible-reconcile · /krucible-verify    │
-  │ /krucible-ingest     ├───►│   → Cluster aliases & flag conflicts      │
-  │ /krucible-erp        │    │   → Check crisp + fuzzy types (.kgraph)   │
-  └──────────────────────┘    │   → Return SUPPORTED / REFUTED / UNKNOWN  │
+  │ /krucible-ingest     ├───►│   → Match vendor & SKU name variations    │
+  │ /krucible-erp        │    │   → Review conflicting numbers side-by-side│
+  └──────────────────────┘    │   → Get SUPPORTED / REFUTED / UNKNOWN     │
                               └───────────────┬───────────────▲───────────┘
                                               │               │
                       ┌───────────────────────▼─────┐   ┌─────┴─────────────────────┐
-                      │ 3. What-If Counterfactual   │   │ 4. Ship Decision Brief    │
+                      │ 3. Test "What-If" Options   │   │ 4. Share Decision Brief   │
                       │ /krucible-audit             │   │ /krucible-brief           │
-                      │ Test mitigations safely     │   │ Export Markdown, Obsidian │
-                      │ without mutating baseline   │   │ callout, or .kgraph       │
+                      │ Check fixes safely without  │   │ Export cited Markdown,    │
+                      │ changing your baseline data │   │ Obsidian note, or .kgraph │
                       └─────────────────────────────┘   └───────────────────────────┘
 ```
 
-- **Stage messy inputs first (`/krucible-ingest`, `/krucible-erp`):** Profile CSV/Excel files, crawl scanned PDFs with `AUTO` routing, sync an Obsidian folder, or pull read-only records from any of the 11 supported ERP connectors.
-- **Reconcile disagreements explicitly (`/krucible-reconcile`):** Inspect alias clusters, open conflicts, and fuzzy type scores in the browser **Conflicts & Fuzzy Types** panel before trusting any summary.
-- **Verify & simulate safely (`/krucible-verify`, `/krucible-audit`):** Ask concrete operational questions and inspect the full proof trace — then run isolated *"what-if?"* checks without altering baseline records.
-- **Ship auditable briefs (`/krucible-brief`):** Export a cited Markdown brief, push inline callouts to your **Obsidian vault**, or share read-only answers in allowlisted Slack/Discord channels.
+- **1. Gather your files (`/krucible-ingest`, `/krucible-erp`):** Drop Excel workbooks, CSVs, scanned PDFs, emails, or notes into your workspace — or pull a read-only snapshot from any of 11 ERP systems. Krucible flags formatting and currency issues before analysis starts.
+- **2. Reconcile discrepancies (`/krucible-reconcile`):** Review matched vendor/SKU names, inspect conflicting values side by side, and mark which source is authoritative with a short note for the audit trail.
+- **3. Verify claims & test "what-if" options (`/krucible-verify`, `/krucible-audit`):** Ask concrete business questions, inspect the cited evidence chain, and test corrective options (like relocating stock or crediting damaged units) without changing your underlying records.
+- **4. Export an audit-ready brief (`/krucible-brief`):** Produce a clean Markdown decision brief with full citations, save it directly into **Obsidian**, or let teammates query verified findings in read-only Slack/Discord channels.
 
-- **Full step-by-step loop:** [How Krucible Works](/how-it-works) · [Analyst Guide](/analysts/) · [Pre-Done Playbooks](/playbooks/)
+- **Full step-by-step loop:** [How Krucible Works](/how-it-works) · [Analyst Guide](/analysts/) · [Step-by-Step Playbooks](/playbooks/)
 
 ---
 
-## How Krucible organizes messy operational evidence (at a glance)
+## How Krucible keeps evidence organized and auditable
 
-Instead of dumping spreadsheets, PDFs, emails, and ERP exports into one flat vector bucket, Krucible separates intake, reconciliation, verification, and presentation into five clear layers:
+Instead of tossing spreadsheets, PDFs, emails, and ERP exports into one unstructured pile, Krucible separates your investigation into five clear workspace layers:
 
-| Workspace layer | What lives here | Why it helps ops & analyst teams |
+| Workspace layer | What it keeps track of | Why it matters in a review |
 | --- | --- | --- |
-| **1. Messy-Data Intake** *(Loaders & Profiler)* | Excel formula graphs, Tabula & scanned PDF tables, CSV/JSONL profiles, and 11 read-only ERP feeds | Catches mixed currencies, whitespace drift, broken headers, and scanned tables *before* facts enter the graph |
-| **2. Fact Sheets & Entity Graph** *(Portable `.kgraph`)* | Reconciled entities, normalized aliases, source citations, and typed operational relations | Keeps every fact tied to its exact file, sheet, row, or ERP record across sessions and model switches |
-| **3. Conflict Register & Fuzzy Types** | Open source disagreements (`StandardShip` vs `2-8C ColdChain`) and graded scores (`FulfillmentAtRisk: 0.96`) | Forces explicit analyst resolution with an audit note instead of letting an AI silently pick a side |
-| **4. Proof Traces & Counterfactuals** | `SUPPORTED` / `REFUTED` / `UNKNOWN` derivations, missing-data gaps, and isolated mitigation tests | Proves *why* a decision holds — and clearly says `UNKNOWN` when evidence is incomplete |
-| **5. Pre-Enabled Profile & Models** | Curated messy-data component toggles (`builtin.code` off; Excel/PDF/ERP on) and local/cloud model presets | Works out of the box for messy ops data without manual setup; inspect or toggle anytime via `krucible profile` |
+| **1. Smart File Intake** | Multi-tab Excel formulas, structured PDF tables, scanned documents, CSV health checks, and read-only ERP snapshots | Catches mixed currencies, duplicate IDs, and unreadable scans *before* bad data skews your numbers |
+| **2. Linked Evidence Base** *(Portable `.kgraph`)* | Canonical vendors, SKUs, orders, invoices, contracts, and the exact relationships linking them | Every fact stays tied to its exact workbook, sheet, row, PDF page, or ERP record — even if you switch AI models |
+| **3. Discrepancy & Risk Register** | Side-by-side source disagreements (e.g., `StandardShip` vs `2-8C ColdChain`) and graded risk flags (e.g., `FulfillmentAtRisk: 96%`) | Surfaces edge cases and conflicts explicitly so an analyst signs off on the call instead of letting AI guess |
+| **4. Citations & What-If Sandbox** | `SUPPORTED` / `REFUTED` / `UNKNOWN` verdicts, step-by-step source citations, missing-approval lists, and isolated scenario tests | Shows *why* a decision holds, calls out missing paperwork, and lets you test fixes safely |
+| **5. Ready-to-Work Analyst Setup** | Operational loaders pre-enabled out of the box, software-coding clutter turned off, and your choice of cloud or offline local AI | Ready for analyst work in minutes without manual tuning; inspect or adjust anytime via `krucible profile` |
 
-- **Plain-English guide:** [Excel, PDFs & Messy Tables](/analysts/spreadsheets-and-pdfs) · [AI Providers & Local Models](/analysts/providers-and-models)
-- **Under-the-hood engineering:** [Component Profile & Loaders](/concepts/component-profile) · [Verification & Proof Traces](/concepts/verification-and-proof-traces)
+- **Analyst guides:** [Excel, PDFs & Messy Tables](/analysts/spreadsheets-and-pdfs) · [AI Providers & Local Models](/analysts/providers-and-models)
+- **Technical deep dives:** [Component Profile & Loaders](/concepts/component-profile) · [Verification & Proof Traces](/concepts/verification-and-proof-traces)
 
 ---
 
-## Real-world operational moments Krucible handles for you
+## Real analyst use cases Krucible handles out of the box
 
-### 1. Cold-chain SKU fulfillment & warehouse mismatch
-> *"Is `HolidayBox-12` actually safe to ship next week? The legacy storefront CSV says `SKU-4410` is `StandardShip`, but AlpineFoods sent a Q4 cold-chain bulletin and our northeast warehouse is ambient-only."*
+### 1. Supply Chain & Fulfillment: Catching Cold-Chain Compliance Risk Before Shipping
+> *"Our holiday bundle `HolidayBox-12` ships next week. The legacy storefront export still lists `SKU-4410` as standard shipping, but our supplier just sent a Q4 cold-chain notice and all current stock sits in an ambient warehouse. Is it actually safe to ship?"*
 
-Load the bundled `sku-cold-chain-fulfillment` playbook (or drop your own CSVs and supplier notes). Krucible flags the `StandardShip` vs `2-8C ColdChain` conflict, assigns `FulfillmentAtRisk: 0.96`, proves the `SUPPORTED` risk trace across four files, and lets you test *"What if `SKU-4410` moves to `WH-MW-04`?"* before touching inventory. — **[Playbook 1: SKU Cold-Chain Fulfillment](/playbooks/sku-cold-chain)**
+Drop your catalog CSV, supplier bulletin, warehouse inventory sheet, and port-delay email into Krucible (or try the built-in case in one click). Krucible flags the `StandardShip` vs `2-8C ColdChain` conflict, traces the risk across all four files to a **`SUPPORTED` (96%)** compliance hold, and lets you run a safe *"What if we transfer stock to our cold-chain warehouse?"* check before moving a single pallet. — **[Playbook 1: SKU Cold-Chain Fulfillment](/playbooks/sku-cold-chain)**
 
-### 2. Accounts Payable 3-way match across invoices, POs & ERP receipts
-> *"Can we auto-approve `INV-8841` from `APEX IND. SUPP. LLC` for `$7,100.00`? Check `PO-4402` and `GR-9012`."*
+### 2. Finance & Accounts Payable: Automated 3-Way Match Across Invoices, POs & Receipts
+> *"Should AP release payment on invoice `INV-8841` from `APEX IND. SUPP. LLC` for `$7,100.00`, or does it disagree with `PO-4402` and receiving report `GR-9012`?"*
 
-Krucible reconciles `APEX IND. SUPP. LLC` ↔ `Apex Industrial Supply Inc`, catches both the `$142.00` vs `$128.00` unit-price jump (+10.94%) and the `50` billed vs `42` undamaged units received, returns **`REFUTED` (98%)**, and pinpoints the exact missing vendor credit memo or amended PO. — **[Playbook 2: AP Invoice 3-Way Match](/playbooks/invoice-three-way-match)**
+Krucible recognizes that `APEX IND. SUPP. LLC` and `Apex Industrial Supply Inc` are the same supplier, catches both the `$142.00` vs `$128.00` unit-price overage (+10.94%) and the `50` billed vs `42` undamaged units received, blocks auto-approval with **`REFUTED` (98%)**, and drafts a dispute summary listing the exact credit memo or amended PO required to release payment. — **[Playbook 2: AP Invoice 3-Way Match](/playbooks/invoice-three-way-match)**
 
-### 3. Refusing to guess when a contract waiver lacks sign-off
-> *"The account manager emailed a 5% tariff cap for `ORD-7719`, but the revised tariff schedule shows 18% and MSA Section 7.4 requires VP Procurement countersignature above 10%."*
+### 3. Procurement & Trade Compliance: Holding Approvals When Sign-Off Is Missing
+> *"The account manager emailed a 5% tariff cap for order `ORD-7719`, but the revised tariff schedule is 18% and our Master Supplier Agreement requires VP Procurement countersignature for anything over 10%. Can we approve this?"*
 
-Instead of hallucinating approval, Krucible surfaces the `18.0%` vs `5.0%` conflict, returns **`UNKNOWN` (52%)**, and lists the missing VP Procurement countersigned addendum as an explicit gap blocking release. — **[Playbook 3: Vendor Tariff & Waiver Audit](/playbooks/tariff-contract-audit)**
+Instead of guessing yes from an informal email, Krucible surfaces the `18.0%` vs `5.0%` conflict against MSA Section 7.4, returns **`UNKNOWN` (52%)**, and lists the exact missing document — a VP Procurement countersigned addendum — needed before procurement can clear the order. — **[Playbook 3: Vendor Tariff & Waiver Audit](/playbooks/tariff-contract-audit)**
 
-### 4. Reconciling live read-only ERP feeds against local spreadsheets
-> *"Pull open purchase orders and goods receipts from SAP NetWeaver or NetSuite, join them against our vendor Excel workbooks, and flag every price or delivery variance."*
+### 4. Operations & ERP Analysts: Cross-Checking Live ERP Data Against Local Spreadsheets
+> *"Pull open purchase orders and goods receipts from SAP or NetSuite, reconcile them against our suppliers' Excel price lists and scanned invoices, and show every price or quantity mismatch."*
 
-Configure owner-private credentials once via `krucible erp auth` (zero secrets ever enter chat or logs), plan a bounded read-only crawl across any of 11 ERP systems, and cross-check ERP records directly against local workbooks and PDFs in one `.kgraph` workspace. — **[Playbook 4: Live Read-Only ERP Reconciliation](/playbooks/erp-live-reconciliation)** · **[11 ERP Integrations](/analysts/erp-integrations)**
+Save a read-only ERP login privately on your own machine (it never appears in chat or shared logs), pull a bounded snapshot from any of 11 ERP systems, and cross-check live ERP records directly against local workbooks and PDFs in a single workspace. — **[Playbook 4: Live Read-Only ERP Reconciliation](/playbooks/erp-live-reconciliation)** · **[11 ERP Integrations](/analysts/erp-integrations)**
 
-### 5. Verifying operational notes inline inside Obsidian
-> *"Highlight a claim in my weekly ops review note in Obsidian and drop a cited `SUPPORTED` / `REFUTED` / `UNKNOWN` callout right below it."*
+### 5. Research & Ops Leads: Fact-Checking Working Notes Directly Inside Obsidian
+> *"While writing my weekly operations review in Obsidian, I want to highlight a claim and drop a cited verification block right underneath it — showing whether the data supports it and which files disagree."*
 
-Install the bundled **Krucible Obsidian Decision Vault** plugin (downloadable straight from this site). Select any claim in Obsidian, run **Verify Selection with Krucible**, and insert a formatted Markdown callout with verdict, confidence, source rows, and open conflicts over local ACP v1. — **[Obsidian Decision Vault Plugin](/analysts/obsidian)**
+Install the bundled **Krucible Obsidian Decision Vault** plugin. Highlight any claim in your note, run **Verify selected claim in Krucible**, and insert a clean Markdown callout showing the verdict (`SUPPORTED` / `REFUTED` / `UNKNOWN`), confidence, source citations, and open discrepancies. — **[Obsidian Decision Vault Plugin](/analysts/obsidian)**
 
-### 6. Safe read-only verification in Slack & Discord ops channels
-> *"Let fulfillment managers ask `#ops-triage` whether a shipment is blocked — without giving a chat bot shell access, file write access, or ERP credentials."*
+### 6. Operations Teams: Self-Service Q&A in Slack & Discord Without Risk
+> *"Let warehouse and finance managers ask `#ops-triage` why an invoice is on hold or whether a bundle is cleared to ship — without giving a chat bot access to edit files or touch ERP credentials."*
 
-Krucible's pre-built `krucible-ops-channel` policy restricts channel agents to read-only verification tools and allowlisted channels, returning cited verdicts and open conflict IDs while keeping raw credentials and write tools locked down. — **[Read-Only Ops Channels](/analysts/channels)**
+Connect Krucible's read-only ops channel mode to allowlisted Slack or Discord channels. Teammates get instant, citation-backed answers and conflict summaries while raw source files, ERP credentials, and approval changes stay strictly locked inside the analyst's workspace. — **[Read-Only Ops Channels](/analysts/channels)**
 
 ---
 
@@ -159,43 +159,43 @@ Krucible's pre-built `krucible-ops-channel` policy restricts channel agents to r
 
 | Category | Examples | What They Do | How Krucible Differs |
 | --- | --- | --- | --- |
-| **Decision Intelligence Platforms** | Quantexa, Aera Technology, RelationalAI, Palantir AIP, Tellius | Enterprise semantic models, operational ontologies, and decision agents over cloud warehouses. | Closed-source, sales-led, cloud-locked. Krucible is **Apache-2.0, local-first, and portable** (`.kgraph` files on your own hardware or VPC). |
-| **Agentic Document Parsers** | Reducto, Extend, LlamaParse | Extract tables, PDFs, and scans into Markdown or typed JSON via cloud APIs. | Stop at extraction. Krucible carries data through **entity reconciliation, fuzzy types, conflict gates, multi-hop reasoning, and proof traces**. |
-| **AI-Native MDM & Knowledge Graphs** | Tamr, Senzing, Stardog | Deduplicate enterprise records into golden records or semantic graph layers. | Heavy enterprise rollouts. Krucible ships as a **downloadable agent harness** with pre-done playbooks, 11 ERP connectors, Obsidian integration, and MCP tools. |
-| **Coding & Personal Harnesses** | Claude Code, Codex, OpenCode, Hermes, Kompile | Software engineering loops, repo editing, and personal task automation. | Built for code and chat, not reconciling messy multi-source ops data. Krucible plugs into them over **MCP** whenever they need verified operational facts. |
+| **Enterprise Decision Platforms** | Quantexa, Aera Technology, RelationalAI, Palantir AIP, Tellius | Build semantic models and decision workflows on top of centralized cloud data warehouses. | Closed-source, sales-led, and require major IT/warehouse projects. Krucible is **Apache-2.0, local-first, and ready in minutes** on your own laptop or private server. |
+| **Document Parsing APIs** | Reducto, Extend, LlamaParse | Convert PDFs and tables into Markdown or JSON via cloud APIs. | Stop once text is extracted. Krucible goes all the way through **name matching, side-by-side conflict review, multi-file verification, what-if checks, and cited briefs**. |
+| **Enterprise MDM & Knowledge Graphs** | Tamr, Senzing, Stardog | Deduplicate enterprise records into master data hubs or graph databases. | Built for heavy enterprise IT rollouts. Krucible gives **analysts and ops teams** a ready-to-use workbench with real playbooks, 11 read-only ERP connectors, and Obsidian/chat integration. |
+| **AI Coding & Chat Assistants** | Claude Code, Codex, OpenCode, Hermes, Kompile | Software engineering, code review, and general chat workflows. | Built for code and conversation, not auditing messy multi-source ops data. Krucible plugs into them whenever they need verified operational facts. |
 
 ---
 
-## Three focused harnesses on one shared open-source foundation
+## Three focused tools on one shared open-source foundation
 
-| Harness | Focus | Repository & Surface |
+| Product | Built For | Repository & Workspace |
 | --- | --- | --- |
-| **[Kompile](https://getkompile.github.io/kompile/)** | **Coding-agent workbench** for developers running Claude Code, Codex, OpenCode, Hermes, and local models across peers. | `GetKompile/kompile` · CLI, Web Harness (`:8081`), Coding Tools (`:8084`) |
-| **Krucible** *(this site)* | **Decision support harness** for reconciling messy disparate data sources into verifiable `.kgraph` models and proof traces. | `GetKompile/Krucible` · Decision Workbench, Contextual Intelligence (`:8083`), Obsidian Plugin |
-| **[Elthoria](https://elthoria-ai.github.io/elthoria-harness/)** | **Interactive world and game harness** built on the same isolated Kompile spin architecture. | `elthoria-ai/elthoria-harness` · TTRPG Engine, Tactical/Hex Boards, Foundry VTT Plugin |
+| **[Kompile](https://getkompile.github.io/kompile/)** | **Software engineers** running Claude Code, Codex, OpenCode, Hermes, and local coding models across machines. | `GetKompile/kompile` · CLI, Web Harness (`:8081`), Coding Tools (`:8084`) |
+| **Krucible** *(this site)* | **Analysts & operations teams** turning messy spreadsheets, PDFs, emails, and ERP exports into audit-ready decisions with citations. | `GetKompile/Krucible` · Decision Workbench, Contextual Intelligence (`:8083`), Obsidian Plugin |
+| **[Elthoria](https://elthoria-ai.github.io/elthoria-harness/)** | **Tabletop GMs & players** running living-world campaigns with deterministic rules and visual boards. | `elthoria-ai/elthoria-harness` · TTRPG Engine, Tactical/Hex Boards, Foundry VTT Plugin |
 
 ---
 
-## Next steps for Analysts & Ops Teams
+## Where to start (Analysts & Ops Teams)
 
-1. **[Start Here: Analyst Guide](/analysts/)** — 3-minute launch and the six everyday `/krucible-*` slash skills.
-2. **[Excel, PDFs & Messy Tables](/analysts/spreadsheets-and-pdfs)** — how Krucible's pre-enabled formula graph, Tabula, AUTO scanned-PDF routing, and tabular profiler handle ugly operational files.
-3. **[11 Read-Only ERP Integrations](/analysts/erp-integrations)** — connect SAP, OData V4, Dynamics 365, NetSuite, Odoo, Salesforce, Oracle Fusion/EBS, JD Edwards, Infor Mongoose, and Acumatica safely.
-4. **[AI Providers & Local Models](/analysts/providers-and-models)** — sign in with ChatGPT, Claude, Gemini, OpenRouter, or run Krucible's pre-wired local retrieval and document models offline.
-5. **[Contextual Intelligence (:8083)](/analysts/contextual-intelligence)** — explore Fact Sheets, interactive graphs, ontologies, and visual crawl pipelines in the browser.
-6. **[Obsidian Decision Vault Plugin](/analysts/obsidian)** — download the packaged plugin and verify operational notes inline with proof-trace callouts.
-7. **[Step-by-Step Playbooks](/playbooks/)** — four hands-on walkthroughs covering Cold-Chain Fulfillment, AP 3-Way Match, Tariff Waiver Audits, and Live ERP Reconciliation.
+1. **[Start Here: Analyst Guide](/analysts/)** — launch the workbench in 3 minutes and run your first verified decision brief.
+2. **[Excel, PDFs & Messy Tables](/analysts/spreadsheets-and-pdfs)** — see how Krucible handles multi-tab formulas, scanned invoices, and inconsistent CSV exports.
+3. **[11 Read-Only ERP Integrations](/analysts/erp-integrations)** — pull live POs, invoices, inventory, and vendor records safely from SAP, NetSuite, Dynamics 365, Oracle, Odoo, Salesforce, and more.
+4. **[AI Providers & Local Models](/analysts/providers-and-models)** — sign in with ChatGPT, Claude, Gemini, or OpenRouter, or keep sensitive data completely offline with built-in local models.
+5. **[Contextual Intelligence (:8083)](/analysts/contextual-intelligence)** — visually browse linked records, review discrepancies, and explore source citations in your browser.
+6. **[Obsidian Decision Vault Plugin](/analysts/obsidian)** — download the plugin to fact-check working notes inline with cited callouts.
+7. **[Step-by-Step Playbooks](/playbooks/)** — walk through four realistic cases: Cold-Chain Fulfillment, AP 3-Way Match, Tariff Waiver Audit, and Live ERP Reconciliation.
 
 ---
 
-## Building, hosting, or integrating with Krucible?
+## Engineering, hosting, or integrating with Krucible?
 
-The site leads with operational decision support for analysts and ops teams, with a dedicated **[For Developers](/developers/)** track covering:
+The main guide above is written for analysts and operations teams. Visit the dedicated **[For Developers](/developers/)** track for technical architecture and integration references:
 
-- **[Developer Overview & Architecture](/developers/)** — standalone `krucible-domain` & `krucible-mcp-server` module map, Kompile spin packaging, and zero-Angular TypeScript SDK + web panels
-- **[Component Profile & Messy-Data Loaders](/concepts/component-profile)** — managed config files (`krucible-profile.json`, `processing-route-config.json`, `graph-extraction-config.json`, `crawl-presets.json`, `model-presets.json`) and live component toggling
-- **[Verification & Proof Traces Deep Dive](/concepts/verification-and-proof-traces)** — `SUPPORTED`/`REFUTED`/`UNKNOWN` verdict semantics, alias normalization, conflict gating, and counterfactual isolation
-- **[27 Bundled MCP Tools & HTTP API](/reference/mcp-tools)** — complete stdio JSON-RPC 2.0 tool contracts, 6 resources, 5 prompts, and localhost domain proxy routes
-- **[CLI, Launcher & Upstream Kompile](/reference/cli-and-launcher)** — `krucible` subcommands, headless automation, installation options, and **[Upstream Kompile Docs ↗](https://getkompile.github.io/kompile/)**
+- **[Developer Overview & Architecture](/developers/)** — standalone module layout (`krucible-domain`, `krucible-mcp-server`), spin packaging, and web panels
+- **[Component Profile & Messy-Data Loaders](/concepts/component-profile)** — managed configuration files (`krucible-profile.json`, `processing-route-config.json`, `graph-extraction-config.json`, `crawl-presets.json`, `model-presets.json`)
+- **[Verification & Proof Traces Deep Dive](/concepts/verification-and-proof-traces)** — verdict semantics, alias normalization, conflict gating, and counterfactual isolation
+- **[27 Bundled MCP Tools & HTTP API](/reference/mcp-tools)** — stdio JSON-RPC 2.0 tool contracts, resources, prompts, and localhost routes
+- **[CLI, Launcher & Upstream Kompile](/reference/cli-and-launcher)** — CLI subcommands, headless automation, installation options, and **[Upstream Kompile Docs ↗](https://getkompile.github.io/kompile/)**
 
 </div>
