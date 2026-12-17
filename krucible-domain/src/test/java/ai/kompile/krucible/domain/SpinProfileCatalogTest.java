@@ -43,13 +43,26 @@ class SpinProfileCatalogTest {
     }
 
     @Test
-    void exposesThreeMessyDataCrawlPresetsAndFiveModelPresets() {
+    void exposesThreeMessyDataCrawlPresetsAndFiveDynamicModelSlots(@TempDir Path tmp) throws Exception {
         assertEquals(3, SpinProfileCatalog.listCrawlPresets().size());
         assertEquals(5, SpinProfileCatalog.listModelPresets().size());
+        assertTrue(SpinProfileCatalog.listModelPresets().stream().allMatch(m -> m.dimensions() == null),
+                "Model dimensions must be derived dynamically from model metadata, not hardcoded");
+
+        var updated = SpinProfileCatalog.selectModelSlot(tmp, "embeddingEnglish", "BAAI/bge-small-en-v1.5");
+        assertEquals("BAAI/bge-small-en-v1.5", updated.get("embeddingEnglish"));
+        assertTrue(java.nio.file.Files.isRegularFile(tmp.resolve("config/model-selections.json")));
 
         CrawlPreset def = SpinProfileCatalog.findCrawlPreset(null).orElseThrow();
         assertEquals("spreadsheets-and-erp", def.id());
         assertEquals("table-aware", def.pipelineId());
+        @SuppressWarnings("unchecked")
+        java.util.Map<String, Object> opts = (java.util.Map<String, Object>) def.chunking().get("options");
+        assertEquals(Boolean.TRUE, opts.get("preserveHeadings"));
+        assertEquals(Boolean.TRUE, opts.get("preserveTableHeaders"));
+        assertEquals(Boolean.TRUE, opts.get("newlineAlignedOverlap"));
+        assertEquals(Boolean.TRUE, opts.get("preserveRawTextForTables"));
+        assertEquals(Boolean.TRUE, opts.get("deterministicTableGraphExtraction"));
 
         CrawlPreset deep = SpinProfileCatalog.findCrawlPreset("deep-reconciliation-audit").orElseThrow();
         assertTrue(deep.steps().contains("LEARNING"));

@@ -1,51 +1,50 @@
 {
-  "schemaVersion": "krucible.model-presets.v1",
-  "note": "Declarative model presets for messy operational data. Weights are NOT bundled in the portable archive; bootstrap on demand via 'kompile local-models' or 'model_runtime'.",
-  "presets": [
-    {
-      "id": "embedding-english-default",
+  "schemaVersion": "kompile.model-presets.v1",
+  "note": "Declarative model slots for messy operational data. Weights are NOT bundled in the portable archive; install on demand via 'krucible models install' (shared cache by default) or 'model_library' / 'model_runtime'. Dimensions and footprints are resolved dynamically from real model metadata.",
+  "slots": {
+    "embeddingEnglish": {
+      "default": "BAAI/bge-base-en-v1.5",
+      "options": ["BAAI/bge-small-en-v1.5", "BAAI/bge-base-en-v1.5", "BAAI/bge-large-en-v1.5"],
       "role": "embedding",
-      "modelId": "bge-base-en-v1.5",
-      "runtime": "local-runtime (SameDiff)",
-      "enabledByDefault": true,
-      "dimensions": 768,
-      "notes": "Default 768-dim English dense encoder for Fact Sheets and hybrid RAG (keep optimizerFp16=false in nd4j-environment-config.json)."
+      "runtime": "local-runtime",
+      "bootstrapByDefault": true,
+      "flexible": true,
+      "notes": "Default English dense encoder for Fact Sheets, spreadsheets, and hybrid RAG (keep optimizerFp16=false in nd4j-environment-config.json)."
     },
-    {
-      "id": "embedding-multilingual-catalog",
+    "embeddingMultilingual": {
+      "default": "BAAI/bge-m3",
+      "options": ["BAAI/bge-m3", "intfloat/multilingual-e5-small", "none"],
       "role": "embedding",
-      "modelId": "bge-m3",
-      "runtime": "local-runtime (SameDiff)",
-      "enabledByDefault": false,
-      "dimensions": 1024,
-      "notes": "Multilingual 8K-context encoder for international supplier sheets, customs forms, and multi-language catalogs."
+      "runtime": "local-runtime",
+      "bootstrapByDefault": false,
+      "flexible": true,
+      "notes": "Optional multilingual encoder for international supplier sheets, customs forms, and multi-language catalogs."
     },
-    {
-      "id": "reranker-tabular-precision",
+    "reranker": {
+      "default": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "options": ["cross-encoder/ms-marco-MiniLM-L-6-v2", "cross-encoder/ms-marco-MiniLM-L-12-v2", "none"],
       "role": "reranker",
-      "modelId": "ms-marco-MiniLM-L-6-v2",
-      "runtime": "local-runtime (SameDiff)",
-      "enabledByDefault": true,
-      "dimensions": 0,
+      "runtime": "local-runtime",
+      "bootstrapByDefault": true,
+      "flexible": true,
       "notes": "Cross-encoder reranker over BM25 + dense candidates to surface exact SKU, PO, and invoice rows."
     },
-    {
-      "id": "ocr-vlm-scanned-docs",
-      "role": "ocr-vlm",
-      "modelId": "florence-2",
-      "runtime": "pipeline-serving (local-runtime)",
-      "enabledByDefault": true,
-      "dimensions": 0,
+    "visionOcr": {
+      "default": "active-multimodal-chat",
+      "options": ["active-multimodal-chat", "ds4sd/SmolDocling-256M-preview", "microsoft/Florence-2-base", "microsoft/Florence-2-large"],
+      "role": "vision-ocr",
+      "runtime": "provider",
+      "bootstrapByDefault": false,
+      "flexible": true,
       "notes": "Lazy-loaded only when AUTO PDF routing encounters scanned invoices, receipts, or image-heavy PDFs."
     },
-    {
-      "id": "extraction-llm-hybrid",
-      "role": "extraction-llm",
-      "modelId": "chat-model-document",
-      "runtime": "Kompile active provider or kompile-local GGUF/SDZ",
-      "enabledByDefault": true,
-      "dimensions": 0,
-      "notes": "Runs ENTITIES_THEN_RELATIONS decomposed extraction so small local models stay accurate without inventing entities."
+    "chatLlm": {
+      "default": "active-provider-or-kompile-local",
+      "role": "llm",
+      "runtime": "provider",
+      "bootstrapByDefault": false,
+      "flexible": true,
+      "notes": "Runs ENTITIES_THEN_RELATIONS decomposed extraction with your active provider or any local GGUF/SameDiff model."
     }
-  ]
+  }
 }

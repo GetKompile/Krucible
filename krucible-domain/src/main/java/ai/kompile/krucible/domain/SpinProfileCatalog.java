@@ -50,7 +50,7 @@ public final class SpinProfileCatalog {
             String modelId,
             String runtime,
             boolean enabledByDefault,
-            int dimensions,
+            Integer dimensions,
             String notes
     ) {}
 
@@ -72,7 +72,7 @@ public final class SpinProfileCatalog {
                 new ComponentToggle("builtin.knowledge", "extension", "Hybrid Knowledge Search", "kompile-cli", true,
                         "Hybrid lexical/vector search across Fact Sheets and .kgraph"),
                 new ComponentToggle("builtin.graph", "extension", "Knowledge Graph & Reasoning", "kompile-cli", true,
-                        "Knowledge graph CRUD, grounding, and ask_graph_* verification"),
+                        "Knowledge graph CRUD, 2-hop hub-isolated semantic PPR, graph_aggregate, and ask_graph_* verification"),
                 new ComponentToggle("builtin.crawl", "extension", "Folder-Local Document & ERP Crawl", "kompile-cli", true,
                         "Local document, spreadsheet, PDF, Obsidian, and 11-ERP crawling"),
                 new ComponentToggle("builtin.model", "extension", "Local Model Runtime", "kompile-cli", true,
@@ -125,20 +125,33 @@ public final class SpinProfileCatalog {
                 new CrawlPreset(
                         "spreadsheets-and-erp",
                         "Spreadsheets, Catalogs & ERP Feeds (Default)",
-                        "Prioritizes Excel workbooks with formula dependency graphs, table-aware chunking, CSV/TSV/JSONL profiling, and Kompile's 11 read-only ERP connectors.",
+                        "Prioritizes Excel workbooks with formula dependency graphs, header-preserving table chunking, deterministic raw-text table-to-graph extraction, CSV/TSV/JSONL profiling, and Kompile's 11 read-only ERP connectors.",
                         "table-aware",
                         Map.of("chunkerName", "table-aware", "chunkSize", 1200, "chunkOverlap", 120,
-                                "options", Map.of("preserveTables", true, "extractExcelFormulas", true)),
+                                "options", Map.of(
+                                        "preserveTables", true,
+                                        "preserveHeadings", true,
+                                        "preserveTableHeaders", true,
+                                        "newlineAlignedOverlap", true,
+                                        "preserveRawTextForTables", true,
+                                        "deterministicTableGraphExtraction", true,
+                                        "extractExcelFormulas", true)),
                         Map.of("processingMode", "AUTO", "tableExtractionMethod", "AUTO", "tableStorageMode", "BOTH", "useVlm", false),
                         List.of("LOADING", "MARKDOWN_EXTRACTION", "CHUNKING", "LEXICAL_INDEX", "GRAPH_EXTRACTION", "VECTOR_INDEXING", "ENTITY_RESOLUTION")
                 ),
                 new CrawlPreset(
                         "scanned-invoices-and-pdfs",
                         "Scanned Invoices, Contracts & Multi-Table PDFs",
-                        "Runs AUTO PDF classification with Tabula table extraction and automatic VLM/OCR fallback on scanned vendor invoices, shipping manifests, and signed addenda.",
+                        "Runs AUTO PDF classification with Tabula table extraction, header-preserving chunking, and automatic VLM/OCR fallback on scanned vendor invoices, shipping manifests, and signed addenda.",
                         "vlm-ocr-pdf",
                         Map.of("chunkerName", "table-aware", "chunkSize", 1000, "chunkOverlap", 150,
-                                "options", Map.of("preserveTables", true)),
+                                "options", Map.of(
+                                        "preserveTables", true,
+                                        "preserveHeadings", true,
+                                        "preserveTableHeaders", true,
+                                        "newlineAlignedOverlap", true,
+                                        "preserveRawTextForTables", true,
+                                        "deterministicTableGraphExtraction", true)),
                         Map.of("processingMode", "AUTO", "tableExtractionMethod", "AUTO", "tableStorageMode", "BOTH",
                                 "useVlm", true, "vlmModelId", "florence-2"),
                         List.of("LOADING", "MARKDOWN_EXTRACTION", "CHUNKING", "LEXICAL_INDEX", "GRAPH_EXTRACTION", "VECTOR_INDEXING", "ENTITY_RESOLUTION")
@@ -146,10 +159,17 @@ public final class SpinProfileCatalog {
                 new CrawlPreset(
                         "deep-reconciliation-audit",
                         "Deep Reconciliation & Probabilistic Weight Learning",
-                        "Full pipeline including cross-document ENRICHMENT and KGE/PSL LEARNING for multi-hop rule-weight calibration and counterfactual audits.",
+                        "Full pipeline including header-preserving table chunking, deterministic table-to-graph extraction, cross-document ENRICHMENT, and KGE/PSL LEARNING for multi-hop rule-weight calibration and counterfactual audits.",
                         "chat-model-document",
                         Map.of("chunkerName", "table-aware", "chunkSize", 1200, "chunkOverlap", 150,
-                                "options", Map.of("preserveTables", true, "extractExcelFormulas", true)),
+                                "options", Map.of(
+                                        "preserveTables", true,
+                                        "preserveHeadings", true,
+                                        "preserveTableHeaders", true,
+                                        "newlineAlignedOverlap", true,
+                                        "preserveRawTextForTables", true,
+                                        "deterministicTableGraphExtraction", true,
+                                        "extractExcelFormulas", true)),
                         Map.of("processingMode", "AUTO", "tableExtractionMethod", "AUTO", "tableStorageMode", "BOTH",
                                 "useVlm", true, "vlmModelId", "florence-2"),
                         List.of("LOADING", "MARKDOWN_EXTRACTION", "CHUNKING", "LEXICAL_INDEX", "GRAPH_EXTRACTION",
@@ -167,17 +187,55 @@ public final class SpinProfileCatalog {
     }
 
     public static List<ModelPreset> listModelPresets() {
+        return listModelPresets(null);
+    }
+
+    /**
+     * Load Krucible's declarative model slots from {@code <workspace>/config/model-presets.json}
+     * (falling back to lightweight slot pointers when unprovisioned). Dimensions and footprints
+     * are never hardcoded here; they are resolved dynamically from model metadata by upstream
+     * {@code kompile local-models}.
+     */
+    @SuppressWarnings("unchecked")
+    public static List<ModelPreset> listModelPresets(Path workspaceRoot) {
+        if (workspaceRoot != null) {
+            Path presetFile = workspaceRoot.toAbsolutePath().normalize()
+                    .resolve("config").resolve("model-presets.json");
+            if (Files.isRegularFile(presetFile)) {
+                try {
+                    Map<String, Object> doc = MAPPER.readValue(presetFile.toFile(), Map.class);
+                    if (doc.get("slots") instanceof Map<?, ?> slotsMap) {
+                        List<ModelPreset> loaded = new ArrayList<>();
+                        for (Map.Entry<?, ?> entry : slotsMap.entrySet()) {
+                            String slot = String.valueOf(entry.getKey());
+                            if (!(entry.getValue() instanceof Map<?, ?> slotObj)) continue;
+                            String def = slotObj.get("default") == null ? "" : String.valueOf(slotObj.get("default"));
+                            String role = slotObj.get("role") == null ? slot : String.valueOf(slotObj.get("role"));
+                            String runtime = slotObj.get("runtime") == null ? "local-runtime" : String.valueOf(slotObj.get("runtime"));
+                            boolean byDefault = Boolean.TRUE.equals(slotObj.get("bootstrapByDefault"));
+                            String notes = slotObj.get("notes") == null ? "" : String.valueOf(slotObj.get("notes"));
+                            loaded.add(new ModelPreset(slot, role, def, runtime, byDefault, null, notes));
+                        }
+                        if (!loaded.isEmpty()) {
+                            return List.copyOf(loaded);
+                        }
+                    }
+                } catch (IOException ignored) {
+                    // Fall back to default slot pointers below.
+                }
+            }
+        }
         return List.of(
-                new ModelPreset("embedding-english-default", "embedding", "bge-base-en-v1.5", "local-runtime (SameDiff)", true, 768,
-                        "Default 768-dim English dense encoder for Fact Sheets and hybrid RAG (optimizerFp16=false)."),
-                new ModelPreset("embedding-multilingual-catalog", "embedding", "bge-m3", "local-runtime (SameDiff)", false, 1024,
-                        "Multilingual 8K-context encoder for international supplier sheets and multi-language catalogs."),
-                new ModelPreset("reranker-tabular-precision", "reranker", "ms-marco-MiniLM-L-6-v2", "local-runtime (SameDiff)", true, 0,
+                new ModelPreset("embeddingEnglish", "embedding", "BAAI/bge-base-en-v1.5", "local-runtime", true, null,
+                        "Default English dense encoder for Fact Sheets and hybrid RAG (optimizerFp16=false)."),
+                new ModelPreset("embeddingMultilingual", "embedding", "BAAI/bge-m3", "local-runtime", false, null,
+                        "Optional multilingual encoder for international supplier sheets and multi-language catalogs."),
+                new ModelPreset("reranker", "reranker", "cross-encoder/ms-marco-MiniLM-L-6-v2", "local-runtime", true, null,
                         "Cross-encoder reranker over BM25 + dense candidates to surface exact SKU, PO, and invoice rows."),
-                new ModelPreset("ocr-vlm-scanned-docs", "ocr-vlm", "florence-2", "pipeline-serving (local-runtime)", true, 0,
-                        "Lazy-loaded only when AUTO PDF routing encounters scanned invoices, receipts, or image-heavy PDFs."),
-                new ModelPreset("extraction-llm-hybrid", "extraction-llm", "chat-model-document", "Kompile active provider or kompile-local GGUF/SDZ", true, 0,
-                        "Runs ENTITIES_THEN_RELATIONS decomposed extraction so small local models stay accurate.")
+                new ModelPreset("visionOcr", "vision-ocr", "active-multimodal-chat", "provider", false, null,
+                        "Swappable Vision/OCR slot (active multimodal provider, ds4sd/SmolDocling-256M-preview, or microsoft/Florence-2-base)."),
+                new ModelPreset("chatLlm", "llm", "active-provider-or-kompile-local", "provider", false, null,
+                        "Runs ENTITIES_THEN_RELATIONS decomposed extraction with active provider or local GGUF/SameDiff model.")
         );
     }
 
@@ -197,8 +255,38 @@ public final class SpinProfileCatalog {
                 "ENTITIES_THEN_RELATIONS",
                 List.copyOf(merged),
                 listCrawlPresets(),
-                listModelPresets()
+                listModelPresets(workspaceRoot)
         );
+    }
+
+    /** Persist a swappable model slot override into shared {@code config/model-selections.json}. */
+    @SuppressWarnings("unchecked")
+    public static Map<String, String> selectModelSlot(Path workspaceRoot, String slot, String modelRef) throws IOException {
+        if (slot == null || slot.isBlank() || modelRef == null || modelRef.isBlank()) {
+            throw new IllegalArgumentException("slot and modelRef are required");
+        }
+        Path file = workspaceRoot.toAbsolutePath().normalize().resolve("config").resolve("model-selections.json");
+        Map<String, String> selections = new LinkedHashMap<>();
+        if (Files.isRegularFile(file)) {
+            Map<String, Object> raw = MAPPER.readValue(file.toFile(), Map.class);
+            Object nested = raw.get("selections");
+            Map<?, ?> src = nested instanceof Map<?, ?> m ? m : raw;
+            for (Map.Entry<?, ?> e : src.entrySet()) {
+                if (e.getKey() != null && e.getValue() instanceof String s && !s.isBlank()) {
+                    selections.put(String.valueOf(e.getKey()), s.trim());
+                }
+            }
+        }
+        selections.put(slot.trim(), modelRef.trim());
+        Files.createDirectories(file.getParent());
+        Map<String, Object> envelope = new LinkedHashMap<>();
+        envelope.put("schemaVersion", "kompile.model-selections.v1");
+        envelope.put("updatedAt", java.time.Instant.now().toString());
+        envelope.put("selections", selections);
+        Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
+        Files.writeString(tmp, MAPPER.writeValueAsString(envelope) + "\n", StandardCharsets.UTF_8);
+        Files.move(tmp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+        return Map.copyOf(selections);
     }
 
     public static ComponentToggle setComponentEnabled(Path workspaceRoot, String componentId, boolean enabled) throws IOException {
