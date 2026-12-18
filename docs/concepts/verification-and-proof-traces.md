@@ -54,4 +54,30 @@ Fuzzy memberships let analysts rank borderline risk cases and feed continuous si
 - Reconciled graphs compile to portable **`.kgraph`** artifacts compatible with Kompile Contextual Intelligence (`:8083`) and downstream MCP clients.
 - Decision briefs export as cited Markdown or inline **Obsidian callouts** (`> [!success]`, `> [!danger]`, `> [!warning]`).
 
-- **Related:** [27 Bundled MCP Tools & HTTP API →](/reference/mcp-tools) · [Component Profile & Loaders →](/concepts/component-profile)
+---
+
+## 6. Empirical Benchmarks (118 Live Suites on Claude Opus) {#empirical-benchmarks}
+
+Upstream Kompile's graph, tabular-projection, memory, and verification engine — the exact `.kgraph` and retrieval stack powering Krucible — was evaluated head-to-head on **Claude Opus 5.5 (`--effort low`)** across **118 live benchmarks** (**112 RAG/Graph/OfficeQA suites**, `1,380+` live cases + **6 full-dataset AI Agent Memory suites**, `2,566` live cases — **0 runtime errors**):
+
+| Benchmark | Cases | Opus Raw (`no-kb`) | Chunk RAG (`rag`) | Semantic `graph-rag` / `symbolic-kb` | Agentic Graph Tools (`kompile-kb-agent`) | `oracle-docs` | Key Gain |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| **Multi-Domain Grounding** *(Score / Abstain / Fab)* | 20 | `0.100` *(16.7% / 8.3%)* | — | **`0.863`** *(**100% / 0.0%**)* | — | — | **`+76.3 pp`** vs. raw (`0.0%` fabrication) |
+| **RoG-CWQ & RoG-WebQSP** *(Freebase KGQA, `2K+` entities)* | 32 | `0.000` | `0.675` / `0.442` | — | **`0.738`** / **`0.547`** *(live `graph_search`)* | `0.568` / `0.453` | **`+17.0 pp`** / **`+9.4 pp` ABOVE oracle** (`5/27/0` W/T/L) |
+| **MuSiQue & MuSiQue-Hard v2** *(2–4 hop F1)* | 16 | `0.000` / `0.208` | `0.425` / `0.625` | **`0.675`** / `0.625` | **`0.883`** / **`0.750`** *(`3hop 1.000`)* | `0.883` / `0.750` | **`+45.8 pp`** vs. RAG / **`+50.0 pp`** 3-hop |
+| **BizBench SEC-NUM & FinQA** *(SEC tables, Acc@1%)* | 28 | `0.000` / `0.167` | **`0.938`** / `0.917` | — | **`0.875`** / **`1.000`** | `0.750` / `0.833` | **`+18.8 pp`** / **`+16.7 pp` ABOVE oracle** |
+| **WikiTableQuestions & ChartQA** *(Tables, Acc@1%)* | 28 | `0.167` / `0.063` | `0.917` / **`0.813`** | — | **`1.000`** / **`0.750`** *(live `graph_aggregate`)* | `0.917` / `0.750` | **`+8.3 pp`** / **`+6.3 pp` ABOVE oracle** |
+| **ProofWriter D5, FOLIO & LogiQA** *(Deductive logic)* | 46 | `0.000` / `0.067` / `0.375` | **`1.000`** / **`0.867`** / **`0.938`** | — | **`1.000`** / **`0.867`** / — | `1.000` / `0.867` / `0.813` | **`0` losses vs. oracle** (`LogiQA +12.5 pp` above oracle) |
+| **LegalBench CUAD / MAUD & LEDGAR** *(Contracts)* | 48 | `0.083–0.417` | **`1.000`** *(4 suites)* | — | — | `0.833–1.000` | **`MAUD +16.7 pp` ABOVE oracle** |
+| **RAGBench 8-Domain Mean** *(96 enterprise cases)* | 96 | `0.427` | **`0.802`** | — | — | `0.781` | **`+37.5 pp`** vs. raw *(`+2.1 pp` vs. oracle)* |
+| **LongMemEval-S & LoCoMo** *(Full-dataset memory)* | 2,486 | `0.0%` | — | — | **`88.6%`** / **`91.8%`** *(`$0` timeline)* | — | `99.4%` / `99.1%` session recall; `BEAM 100K 78.8%` (`$0`), `BEAM 10M 61.7%` (Haiku Observer) |
+
+> [!NOTE]
+> **Benchmark Scope Disclaimer (`2026-12-17`):** Measured on a single frontier backbone (**Claude Opus 5.5 `--effort low`** + **Claude Haiku** semantic extractor) across stratified `N = 4–20` RAG/Graph slices (`1,380+` live cases) and full-dataset `LongMemEval-S` / `LoCoMo` memory runs (`0` runtime errors). Public benchmarks do not guarantee identical accuracy on private catalogs or other models — validate on a sample of your own files before locking production presets.
+
+- **Deterministic table-to-graph projection (`LocalTableGraphExtractor` + `TableMemberOntologyBridge` + `graph_aggregate`):** Converts Markdown, CSV/TSV, HTML, and fixed-width ASCII tables into typed `TABLE`/`TABLE_ROW` entities at zero LLM crawl cost (scaling cleanly to `16,553` entities on full 600 KB 10-K filings in `DocFinQA`), enabling exact deterministic `COUNT`/`SUM`/`AVG` rollups (`12/12 = 1.000` on `WikiTableQuestions`).
+- **Symbolic abstention & poison resistance:** Achieved **`100%` abstention (12/12)** and **`0.000` fabrication** on missing-evidence traps, plus **`0/16` poisoned answers** on `RGB Counterfactual` (`0.942`).
+- **Operational mode recommendations & full 11-domain findings:** **[Operational Recommendations & Benchmarks by Domain →](/concepts/benchmarks-by-domain#operational-recommendations)**
+- **Full 118-suite scoreboard & 25 production fixes:** **[Kompile Graph & Grounded RAG Benchmarks ↗](https://getkompile.github.io/kompile/concepts/graph-benchmarks#practical-recommendations)**
+
+- **Related:** [Empirical Benchmarks by Domain →](/concepts/benchmarks-by-domain) · [28 Bundled MCP Tools & HTTP API →](/reference/mcp-tools) · [Component Profile & Loaders →](/concepts/component-profile)
