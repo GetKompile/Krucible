@@ -35,6 +35,15 @@ const releaseUrl = computed(() =>
 async function copyCommand() {
   try {
     await navigator.clipboard.writeText(command.value)
+    if (typeof window !== 'undefined' && (window as any).posthog?.capture) {
+      ;(window as any).posthog.capture('install_cmd_copied', {
+        site: 'krucible_docs',
+        product: 'krucible',
+        platform: platform.value,
+        channel: channel.value,
+        surface: 'install_widget'
+      })
+    }
     copied.value = true
     window.setTimeout(() => {
       copied.value = false
@@ -141,18 +150,16 @@ onMounted(async () => {
             Latest {{ channel }}: {{ activeVersion }}
           </a>
           <span v-else>
-            Self-contained install into <code>~/.krucible</code> with SHA-256 verification and automatic PATH setup.
+            Installs cleanly into a private <code>~/.krucible</code> folder on your own computer.
           </span>
         </div>
 
         <div class="krucible-install-sublinks">
+          <a :href="withBase('/analysts/key-concepts')">Key concepts</a>
           <a :href="withBase('/how-it-works')">How it works</a>
           <a :href="withBase('/playbooks/')">Playbooks</a>
           <a :href="withBase('/analysts/erp-integrations')">11 ERPs</a>
-          <a :href="withBase('/getting-started/installation')">Install options</a>
-          <a href="https://github.com/GetKompile/Krucible/releases" target="_blank" rel="noopener noreferrer">
-            All releases
-          </a>
+          <a :href="withBase('/developers/')">For developers</a>
         </div>
       </div>
     </div>

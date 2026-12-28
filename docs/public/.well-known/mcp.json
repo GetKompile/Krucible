@@ -1,0 +1,15 @@
+{
+  "name": "krucible",
+  "version": "0.1.0",
+  "description": "Local-first decision support MCP server for messy product catalogs, SKU/part reconciliation, Excel/CSV/Markdown profiling & deterministic aggregation, 11 read-only ERP connectors, and audit-ready verdicts.",
+  "transport": "stdio",
+  "command": "krucible",
+  "args": ["server", "--transport", "stdio", "--port", "0"],
+  "setupCommand": "krucible setup all",
+  "documentation": "https://krucible.getkompile.com/reference/mcp-tools",
+  "skillUrl": "https://krucible.getkompile.com/SKILL.md",
+  "openapiUrl": "https://krucible.getkompile.com/openapi.json",
+  "toolsCount": 28,
+  "resourcesCount": 6,
+  "promptsCount": 5
+}

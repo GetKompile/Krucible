@@ -1,0 +1,1690 @@
+# Krucible — Full Documentation Export
+
+Source: https://krucible.getkompile.com/
+Generated: 2026-12-28
+
+---
+
+<!-- Source: https://krucible.getkompile.com/ (index.md) -->
+
+<InstallWidget />
+
+<div class="vp-doc" style="max-width: 820px; margin: 0 auto 48px;">
+
+## Why analysts use Krucible instead of manual spreadsheets or generic AI chat
+
+If you manage a **large product catalog**, **thousands of SKUs or parts**, or **supplier spreadsheets and invoices**, you know how quickly manual cleanup breaks down. Dropping those files into ordinary AI chat flattens multi-tab workbooks, loses column headers on scanned PDFs, and guesses when two files contradict each other — leaving you to double-check every number by hand anyway.
+
+**Krucible is a local-first workbench built for the messy files already on your desk:**
+
+| What breaks today | What Krucible does automatically | What you walk away with |
+| --- | --- | --- |
+| **Thousands of parts & SKUs don't line up** | Groups spelling and code variations across files (`M6-20 SS Bolt` ↔ `Bolt M6x20 Stainless`, `SKU-4410` ↔ `Cab Sauv 750ml`, `APEX IND. SUPP. LLC` ↔ `Apex Industrial Supply Inc`) | Clean, unified item and vendor records without maintaining fragile `VLOOKUP` chains or one-off cleanup scripts |
+| **Messy spreadsheets & PDFs take hours to prep** | Reads multi-tab Excel workbooks (keeping sheet names and formulas intact), preserves PDF tables, OCRs scanned pages, and flags mixed currencies, blank fields, and duplicate IDs up front | Drop real vendor price lists, BOMs, invoices, and bulletins straight in without reformatting them first |
+| **Single-column categories drop important rules** | Maps overlapping product and part rules in a shared category tree and flags borderline cases with percentage confidence scores (like `Cold-Chain Likely: 88%`) | Items inherit shipping, hazard, or compliance rules automatically — even when a supplier left that column blank |
+| **AI guesses when files disagree or approvals are missing** | Shows conflicting rows side by side until you pick the authoritative source, answers **`SUPPORTED`**, **`REFUTED`**, or **`UNKNOWN`** with exact cell/page citations, and lists missing paperwork | Answers you can defend in a review meeting — and an honest `UNKNOWN` hold when a required sign-off is missing |
+
+---
+
+## Key concepts in plain English
+
+Krucible introduces a few helpful building blocks to keep large catalogs and audits organized. Here is what each one means in everyday language before you encounter it in the workspace:
+
+- **Source Folder (*Fact Sheet*):** A project container where you gather the files for one catalog, product line, or audit (spreadsheets, CSVs, PDFs, emails, or read-only ERP pulls).
+- **Category Tree *(what Krucible calls an "ontology" under the hood)*:** A family tree of product types, part families, and rules — for example, knowing that every `Red Wine` belongs under `Wine` and inherits `Age-Restricted`, or every `Li-Ion Drill` inherits `No Air Freight`. You don't have to write this tree by hand; Krucible drafts it from your files and lets you review or edit it in plain tables.
+- **Confidence Scores *(sometimes called "fuzzy types")*:** Real catalogs aren't always black-and-white. Krucible can attach percentage scores (such as `Cold-Chain Likely: 88%` or `Fulfillment Risk: 96%`) so borderline items stand out for human review.
+- **Side-by-Side Conflicts & Citation Trails:** When two sources disagree, Krucible keeps both visible so you decide which one wins and record why. Every verdict includes a step-by-step citation list pointing back to the exact workbook tab, row, or PDF page.
+- **Saved Catalog File (`.kgraph`):** Your cleaned-up products, parts, links, category rules, and source citations are saved in one portable `.kgraph` file on your machine. You can version it, copy it to test "what-if" changes safely, or share it with teammates — no cloud warehouse required.
+
+- **New to these ideas?** Read our 3-minute **[Key Concepts in Plain English →](/analysts/key-concepts)** guide.
+
+---
+
+## How an investigation works from start to finish
+
+Whether you are consolidating 15,000 supplier SKUs, clearing a disputed invoice, or checking seasonal fulfillment risk across four warehouses, every review follows four clear steps:
+
+```text
+  1. Gather Your Files        2. Clean Up, Match & Verify
+  ┌──────────────────────┐    ┌───────────────────────────────────────────┐
+  │ Open krucible web    │    │   → Check file health & flag bad rows     │
+  │ Drop in Excel, CSV,  ├───►│   → Match duplicate SKU & vendor names    │
+  │ PDFs, or ERP pulls   │    │   → Review conflicting rows side by side  │
+  └──────────────────────┘    │   → Get SUPPORTED / REFUTED / UNKNOWN     │
+                              └───────────────┬───────────────▲───────────┘
+                                              │               │
+                      ┌───────────────────────▼─────┐   ┌─────┴─────────────────────┐
+                      │ 3. Test "What-If" Options   │   │ 4. Share Decision Brief   │
+                      │ Check fixes safely without  │   │ Export cited Markdown,    │
+                      │ changing your baseline data │   │ Obsidian note, or .kgraph │
+                      └─────────────────────────────┘   └───────────────────────────┘
+```
+
+- **1. Gather your files:** Drop Excel workbooks, CSV exports, scanned PDFs, emails, or notes into your workspace — or pull a read-only snapshot from any of 11 ERP systems. Krucible checks for mixed currencies, blank IDs, and duplicate rows before analysis starts.
+- **2. Match names & review conflicts:** Review suggested matches for duplicate SKUs, parts, and vendor names, inspect conflicting numbers side by side, and mark which source is authoritative with a short note for the audit trail.
+- **3. Ask questions & test "what-if" options:** Ask concrete questions across all your files, inspect the cited evidence chain, and test corrective options (like relocating stock or switching a supplier) without changing your underlying records.
+- **4. Export an audit-ready brief:** Save a clean Markdown summary with exact row and page citations, send it straight into **Obsidian**, or let teammates ask routine read-only questions in Slack or Discord.
+
+- **Full walkthrough:** [How Krucible Works](/how-it-works) · [Start Here: Analyst Guide](/analysts/) · [Step-by-Step Playbooks](/playbooks/)
+
+---
+
+## Real catalog & operations cases Krucible handles
+
+### 1. Product Catalogs & Industrial Parts: Organizing Thousands of Messy SKUs
+> *"We have 15,000 SKUs and spare parts spread across six supplier Excel sheets, a storefront CSV, and ERP exports. Part numbers don't match, half the category columns are blank, and we need to know which bundles contain air-freight-restricted batteries or single-source parts."*
+
+Drop your supplier price books, bills of materials, and warehouse sheets straight in. Krucible checks file health up front, groups duplicate part numbers and vendor spellings, builds a shared category tree so restricted components propagate automatically up to finished bundles, and lists any unclassified rows explicitly instead of silently dropping them from counts. — **[Key Concepts →](/analysts/key-concepts)** · **[Excel, PDFs & Messy Tables →](/analysts/spreadsheets-and-pdfs)**
+
+### 2. Supply Chain & Fulfillment: Catching Cold-Chain Risk Before Shipping
+> *"Our holiday bundle `HolidayBox-12` ships next week. The legacy storefront export still lists `SKU-4410` as standard shipping, but our supplier just sent a Q4 cold-chain notice and all current stock sits in an ambient warehouse. Is it actually safe to ship?"*
+
+Try this built-in case in one click. Krucible flags the `StandardShip` vs `2-8C ColdChain` conflict, traces the risk across all four files to a **`SUPPORTED` (96%)** compliance hold, and lets you run a safe *"What if we transfer stock to our cold-chain warehouse?"* check before moving a single pallet. — **[Playbook 1: SKU Cold-Chain Fulfillment](/playbooks/sku-cold-chain)**
+
+### 3. Finance & Accounts Payable: Automated 3-Way Match Across Invoices, POs & Receipts
+> *"Should AP release payment on invoice `INV-8841` from `APEX IND. SUPP. LLC` for `$7,100.00`, or does it disagree with `PO-4402` and receiving report `GR-9012`?"*
+
+Krucible recognizes that `APEX IND. SUPP. LLC` and `Apex Industrial Supply Inc` are the same supplier, catches both the `$142.00` vs `$128.00` unit-price overage (+10.94%) and the `50` billed vs `42` undamaged units received, blocks auto-approval with **`REFUTED` (98%)**, and drafts a dispute summary listing the exact credit memo or amended PO required to release payment. — **[Playbook 2: AP Invoice 3-Way Match](/playbooks/invoice-three-way-match)**
+
+### 4. Procurement & Trade Compliance: Holding Approvals When Sign-Off Is Missing
+> *"The account manager emailed a 5% tariff cap for order `ORD-7719`, but the revised tariff schedule is 18% and our Master Supplier Agreement requires VP Procurement countersignature for anything over 10%. Can we approve this?"*
+
+Instead of guessing yes from an informal email, Krucible surfaces the `18.0%` vs `5.0%` conflict against MSA Section 7.4, returns **`UNKNOWN` (52%)**, and lists the exact missing document — a VP Procurement countersigned addendum — needed before procurement can clear the order. — **[Playbook 3: Vendor Tariff & Waiver Audit](/playbooks/tariff-contract-audit)**
+
+### 5. Operations & ERP Analysts: Cross-Checking Live ERP Data Against Local Spreadsheets
+> *"Pull open purchase orders, products, and goods receipts from SAP or NetSuite, reconcile them against our suppliers' Excel price lists and scanned invoices, and show every price or quantity mismatch."*
+
+Save a read-only ERP login privately on your own machine (it never appears in chat or shared files), preview a bounded pull of the exact records you need, and cross-check live ERP items directly against your local spreadsheets and PDFs. — **[Playbook 4: Live Read-Only ERP Reconciliation](/playbooks/erp-live-reconciliation)**
+
+---
+
+## Proven across 118 live benchmarks & 11 domains (same frontier model)
+
+Even a top frontier model (**Claude Opus 5.5**) struggles on its own when counting rows across messy tables, connecting clues split across separate files, or holding back when required facts are missing. Tested head-to-head across **118 live benchmarks** (**112** RAG, graph & tabular suites + **6** full-dataset memory suites, `3,946+` live evaluations, `0` errors) spanning finance, spreadsheets, contracts, deductive rules, multilingual catalogs, and multi-document investigations:
+
+| Everyday challenge | Raw Claude Opus | Standard text search | With Krucible's structured catalog & verification |
+| --- | --- | --- | --- |
+| **Refusing to guess & resisting conflicting data** *(Multi-Domain Grounding & RGB Counterfactual)* | `10%` *(guessed wrong on 10 of 12 traps)* | — | **`86.3%`** · **`100%` honest abstention (12/12)** · **`0%` fabrication** · **`0/16` poisoned answers** on `RGB Counterfactual` (`94.2%`) |
+| **Counting rows & exact rollups across messy tables** *(WikiTableQuestions, ChartQA, BizBench SEC-NUM, FinQA)* | `0%–16.7%` *(manual row counting & alignment drifted)* | `81.3%–93.8%` | **`100%`** (`WikiTableQuestions` & `FinQA`), **`93.8%`** (`BizBench SEC-NUM`, **`+18.8 pts` above full-filing oracle**), **`81.3%`** (`ChartQA`, **`+6.3 pts` above oracle**) |
+| **Connecting clues across 2–4 files & knowledge graphs** *(RoG-CWQ, RoG-WebQSP, MuSiQue)* | `0%` | `42.5%–67.5%` | **`73.8%` / `54.7%`** on Freebase KGQA (**`+17.0` / `+9.4 pts` above oracle**, `0` losses) · **`88.3%`** on `MuSiQue` (**`+45.8 pts` vs. text search**) |
+| **Contracts, deductive rules & global catalogs** *(LegalBench, ProofWriter D5, FOLIO, LogiQA, 18-language QA)* | `0%–41.7%` | **`86.7%–100%`** | **`100%`** on `CUAD Audit/GovLaw`, `MAUD` (`+16.7 pts` vs. oracle), `ProofWriter D5`, and **`100%` Rank #1 retrieval** across 18 languages / 11 scripts |
+
+Across all **11 operational domains**, structured table and `.kgraph` retrieval **consistently matches or beats pasting full ground-truth documents directly into Claude Opus** — at lower latency and zero hallucinated approvals. — **[Per-Domain Benchmark Findings (118 Suites) →](/concepts/benchmarks-by-domain)** · **[Full Upstream Kompile Report ↗](https://getkompile.github.io/kompile/concepts/graph-benchmarks)** · **[Technical Verification Architecture →](/concepts/verification-and-proof-traces#empirical-benchmarks)**
+
+---
+
+## How Krucible compares
+
+| Category | Examples | What They Do | How Krucible Differs |
+| --- | --- | --- | --- |
+| **Enterprise Decision Platforms** | Quantexa, Aera Technology, RelationalAI, Palantir AIP, Tellius | Build semantic models and decision workflows on top of centralized cloud data warehouses. | Closed-source, sales-led, and require major IT/warehouse projects. Krucible is **Apache-2.0, local-first, and ready in minutes** on your own laptop or private server. |
+| **Document Parsing APIs** | Reducto, Extend, LlamaParse | Convert PDFs and tables into Markdown or JSON via cloud APIs. | Stop once text is extracted. Krucible goes all the way through **SKU/vendor matching, side-by-side conflict review, multi-file verification, what-if checks, and cited briefs**. |
+| **Enterprise MDM & Knowledge Graphs** | Tamr, Senzing, Stardog | Deduplicate enterprise records into master data hubs or graph databases. | Built for heavy enterprise IT rollouts. Krucible gives **analysts and ops teams** a ready-to-use workbench with real playbooks, 11 read-only ERP connectors, and Obsidian/chat integration. |
+| **AI Coding & Chat Assistants** | Claude Code, Codex, OpenCode, Hermes, Kompile | Software engineering, code review, and general chat workflows. | Built for code and conversation, not auditing messy catalogs or multi-source ops data. Krucible plugs into them whenever they need verified operational facts. |
+
+---
+
+## Three focused tools on one shared open-source foundation
+
+| Product | Built For | Where to Go |
+| --- | --- | --- |
+| **[Kompile](https://getkompile.github.io/kompile/)** | **Software developers** running coding agents (Claude Code, Codex, OpenCode, and local coding models) across machines. | `GetKompile/kompile` |
+| **Krucible** *(this site)* | **Analysts & ops teams** organizing messy product catalogs, parts/SKUs, spreadsheets, PDFs, and ERP exports into cited decisions. | `GetKompile/Krucible` |
+| **[Elthoria](https://elthoria-ai.github.io/elthoria-harness/)** | **Tabletop GMs & players** running living-world campaigns with deterministic rules and visual boards. | `elthoria-ai/elthoria-harness` |
+
+---
+
+## Where to start (Analysts & Ops Teams)
+
+1. **[Key Concepts in Plain English](/analysts/key-concepts)** — 3-minute jargon-free guide to how Krucible organizes catalogs, parts, categories, conflicts, and citations.
+2. **[Start Here: Analyst Guide](/analysts/)** — launch the workbench in 3 minutes and run your first verified decision brief.
+3. **[Excel, PDFs & Messy Tables](/analysts/spreadsheets-and-pdfs)** — see how Krucible handles multi-tab formulas, scanned invoices, and inconsistent CSV exports.
+4. **[11 Read-Only ERP Integrations](/analysts/erp-integrations)** — pull live products, parts, POs, invoices, and inventory safely from SAP, NetSuite, Dynamics 365, Oracle, Odoo, Salesforce, and more.
+5. **[AI Providers & Local Models](/analysts/providers-and-models)** — sign in with ChatGPT, Claude, Gemini, or OpenRouter, or keep sensitive files completely offline with built-in local models.
+6. **[Visual Catalog Explorer](/analysts/contextual-intelligence)** — visually browse linked records, review discrepancies, and inspect source citations in your browser.
+7. **[Obsidian Decision Vault Plugin](/analysts/obsidian)** — download the plugin to fact-check working notes inline with cited callouts.
+8. **[Step-by-Step Playbooks](/playbooks/)** — walk through four realistic cases: Cold-Chain Fulfillment, AP 3-Way Match, Tariff Waiver Audit, and Live ERP Reconciliation.
+
+---
+
+## Engineering, hosting, or integrating with Krucible?
+
+The pages above are written for analysts and operations teams. Visit the dedicated **[For Developers](/developers/)** section for architecture, internals, and integration references:
+
+- **[Developer Overview & Architecture](/developers/)** — repository modules, spin architecture, and building from source
+- **[ERP Endpoint & Auth Specifications](/developers/erp-endpoints)** — vendor REST URL suffixes, auth modes, and crawl payload templates
+- **[Component Profile & Loader Configuration](/concepts/component-profile)** — managed JSON configs, model preset IDs, and runtime toggles
+- **[Verification & Proof Traces Architecture](/concepts/verification-and-proof-traces)** — verdict semantics, alias normalization, conflict gating, and counterfactual isolation
+- **[Connecting AI Agents (MCP Tools & HTTP API)](/reference/mcp-tools)** — connecting Claude Code, Codex, Cursor, or custom tools over MCP and localhost HTTP
+- **[CLI & Launcher Reference](/reference/cli-and-launcher)** — CLI subcommands, environment variables, headless automation, and **[Upstream Kompile Docs ↗](https://getkompile.github.io/kompile/)**
+
+</div>
+
+---
+
+<!-- Source: https://krucible.getkompile.com/analysts/key-concepts (analysts/key-concepts.md) -->
+
+# Key Concepts in Plain English
+
+If you have ever tried to reconcile **10,000 SKUs**, **supplier price books**, **industrial parts lists**, or **bills of materials (BOMs)** across spreadsheets, PDFs, and ERP exports, you already understand the problems Krucible solves.
+
+This 3-minute guide explains the few specialized terms you will see in Krucible — using everyday product catalog and parts examples — so nothing feels like mysterious jargon.
+
+---
+
+## 1. Source Folder *(Fact Sheet)*
+
+A **Fact Sheet** is simply a project folder inside Krucible where you group all the messy files for one catalog, product line, or audit:
+
+- Multi-tab Excel price sheets (`.xlsx`, `.xls`, `.xlsm`)
+- CSV exports from a storefront, warehouse, or PLM/ERP system
+- Supplier PDFs, spec sheets, invoices, and scanned compliance notices
+- Emails or Obsidian notes with exceptions
+
+Instead of merging everything into one giant master spreadsheet by hand, you drop the original files into a Fact Sheet and let Krucible keep track of where every single row and cell came from.
+
+---
+
+## 2. Name & Part Matching *(Alias Reconciliation)*
+
+In real catalogs, the same part, product, or supplier almost always shows up under different spellings:
+
+- `M6-20 SS Bolt` in a supplier price book vs. `Bolt M6x20 Stainless` in a BOM vs. `PART-88412` in a warehouse CSV
+- `SKU-4410` vs. `Cab Sauv 750ml`
+- `APEX IND. SUPP. LLC` on an invoice vs. `Apex Industrial Supply Inc` on a purchase order
+
+Krucible compares punctuation, abbreviations, legal suffixes (`LLC`, `Inc`, `Ltd`), and formatting to group those variations under one clean item — showing you the match score so you can confirm or adjust it instead of writing fragile `VLOOKUP` or regex scripts.
+
+---
+
+## 3. Category Trees & Inherited Rules *(What "Ontology" Means Here)*
+
+You may occasionally hear the word **ontology** in data tools. In Krucible, an ontology is simply a **shared family tree of product categories, part families, and business rules**.
+
+Why does a tree beat a single "Category" column in Excel?
+
+Suppose your catalog contains:
+- `SKU-4410` — labeled only as `"Cab Sauv 750ml"` in a vendor CSV
+- `SKU-9022` — labeled only as `"24V Li-Ion Impact Driver Kit"` in a merchant feed
+
+Neither row explicitly mentions `"Age-Restricted"`, `"Cold-Chain"`, or `"No Air Freight"`. With a category tree:
+
+```text
+Product
+ ├── Beverage → Wine → Red Wine ──► inherits "Age-Restricted (21+)"
+ │                         └── SKU-4410 ("Cab Sauv 750ml")
+ └── Electronics → Battery-Powered Tool ──► inherits "Lithium Battery / No Air Freight"
+                                   └── SKU-9022 ("24V Li-Ion Impact Driver Kit")
+```
+
+- **One item can wear multiple hats:** A gift box can be a *Bundle*, *Red Wine*, *Age-Restricted*, and *Cold-Chain Required* all at once.
+- **Rules carry upward automatically:** Asking *"Which holiday bundles contain any air-freight-restricted part?"* finds `SKU-9022` even though the bundle spreadsheet never wrote `"No Air Freight"`.
+- **You never have to write schemas from scratch:** Krucible drafts an initial category tree from your spreadsheets and lets you review or edit it in plain tables.
+
+---
+
+## 4. Confidence Scores for Gray Areas *(What "Fuzzy Types" Means Here)*
+
+Real operational data is rarely 100% black-and-white. Sometimes a supplier email *implies* a part needs special handling or a SKU is at fulfillment risk without an explicit yes/no code in the ERP.
+
+Instead of forcing every item into rigid yes/no buckets — which hides borderline problems — Krucible attaches **percentage confidence scores** alongside crisp categories:
+
+- Crisp category: `SKU`, `Bundle`, `Vendor`, `Part`
+- Graded confidence score: `Cold-Chain Likely: 88%`, `Fulfillment Risk: 96%`, `Price Variance High: 94%`
+
+That way, uncertain or high-risk SKUs float straight to the top of your review list instead of slipping through silently.
+
+---
+
+## 5. Side-by-Side Conflicts *(Why Nothing Gets Silently Overwritten)*
+
+When two files disagree — for example, a legacy storefront CSV lists `SKU-4410` as `StandardShip` while a supplier's Q4 PDF bulletin requires `2-8C ColdChain` — most pipelines quietly keep whichever file loaded last.
+
+Krucible does the opposite:
+1. It preserves **both** values and opens a side-by-side **Conflict**.
+2. You inspect both source rows, click **Accept** on the authoritative source, and add a short rationale.
+3. Your decision is saved in the audit trail while the superseded value remains visible for reference.
+
+---
+
+## 6. Three Clear Verdicts & Citation Trails *(Proof Traces)*
+
+When you ask Krucible a question across your catalog or invoices, it refuses to give vague, unverified summaries. Every claim resolves to one of three explicit verdicts:
+
+| Verdict | What it means | Example |
+| --- | --- | --- |
+| **`SUPPORTED`** | The linked files and rules prove the claim with no unresolved contradiction | `HolidayBox-12` is at cold-chain fulfillment risk across 4 linked files |
+| **`REFUTED`** | Authoritative records directly contradict the claim | Invoice `INV-8841` fails 3-way match because unit price and received quantity disagree with the PO and receipt |
+| **`UNKNOWN`** | Key paperwork or approvals are missing, so Krucible refuses to guess | Order `ORD-7719` has an informal email waiver, but is missing the VP-signed addendum required by contract |
+
+Alongside every verdict, Krucible displays a **Citation Trail** *(also called a proof trace)* showing the exact workbook, sheet, row, or PDF page behind each step — plus a concrete list of any missing documents needed to clear an `UNKNOWN` hold.
+
+---
+
+## 7. Portable Saved Catalog *(What a `.kgraph` File Is)*
+
+Once Krucible reads your files, matches duplicate names, and links items to categories and rules, it saves everything into a single self-contained file on your machine with a **`.kgraph`** extension.
+
+Think of a `.kgraph` file like a portable, queryable snapshot of your cleaned catalog and its source citations:
+- It stays on your own computer — no cloud database or data warehouse migration required.
+- You can copy or version it, test **"what-if"** changes safely without altering your baseline, or share it with a teammate.
+- Even if you switch AI models later (for example, from Claude to ChatGPT or an offline local model), your cleaned catalog and citations stay intact.
+
+---
+
+## 8. Connecting Other AI Tools *(What "MCP" Means)*
+
+If you work with developers or use AI assistants like Claude Code, Codex, or Cursor, you may see the acronym **MCP** *(Model Context Protocol)*.
+
+In plain English, **MCP is a standard plug-in format that lets other AI tools ask Krucible for verified answers** — so a coding agent or internal bot can check whether a SKU is restricted or an invoice is approved without ever getting access to your raw spreadsheets or ERP passwords.
+
+You don't need to know anything about MCP to use Krucible as an analyst. If a developer on your team wants to wire Krucible into other tools, point them to **[For Developers →](/developers/)**.
+
+---
+
+## Ready to Try It?
+
+- **[How Krucible Works →](/how-it-works)** — see the 4-step daily workflow
+- **[Start Here: Analyst Guide →](/analysts/)** — try a built-in SKU catalog case in under 3 minutes
+- **[Excel, PDFs & Messy Tables →](/analysts/spreadsheets-and-pdfs)** — bring in your own spreadsheets and supplier PDFs
+
+---
+
+<!-- Source: https://krucible.getkompile.com/getting-started/ (getting-started/index.md) -->
+
+# Quick Start & First Check
+
+Go from zero to your first citation-backed SKU catalog verdict in **under 3 minutes**.
+
+> **Before you start (Prerequisites)**
+> - **OS:** macOS, Linux, or Windows (PowerShell)
+> - **Time:** ~3 minutes
+> - **Account or API key:** **Not required** to install Krucible, run `krucible doctor`, upload spreadsheets, or walk through the built-in sample playbooks in the browser workbench. (You can sign in to ChatGPT, Claude, Gemini, or install offline local models whenever you're ready to chat.)
+
+---
+
+## 1. Install Krucible
+
+<InstallWidget />
+
+Krucible installs into a private `~/.krucible` folder on your own machine — keeping your catalogs, files, and logins completely separate from other tools.
+
+---
+
+## 2. Confirm Everything Is Ready
+
+```bash
+krucible doctor
+```
+
+**Expected output:**
+
+```text
+==> Krucible Harness Doctor (v0.1.0)
+  dist home:  /Users/<you>/.krucible/components/krucible/current
+  home:       /Users/<you>/.krucible
+  workspace:  /Users/<you>/.krucible/kompile-harness
+  [OK]   java: ...
+  [OK]   mcp server: .../libexec/krucible-server
+  [OK]   harness assets: .../share/krucible/harness
+  [OK]   kompile runtime: ...
+```
+
+---
+
+## 3. Open the Browser Workbench & Run Your First Case
+
+```bash
+krucible web --open-browser
+```
+
+1. In the right-hand **Decision Workbench** panel, open the **Playbooks & `.kgraph`** tab.
+2. Click **Load Playbook** on **SKU Catalog & Cold-Chain Fulfillment Reconciliation**.
+3. Switch to **Verdicts & Proof Traces** and **Conflicts & Fuzzy Types**.
+
+**What you should see right away:**
+- A **`SUPPORTED · 96%`** compliance verdict on `HolidayBox-12` with a 4-step citation trail linking `legacy-storefront-2024.csv`, `supplier-handling-sheet.md`, `warehouse-capabilities.csv`, and `ops-port-delay-email.md`.
+- One **OPEN** conflict on `SKU-4410 · shipping_class` (`StandardShip` vs. `2-8C ColdChain`) with an **Audit rationale** field and **Accept** button, plus an **Export Brief** button to download the cited Markdown summary.
+
+*(Prefer the terminal or visual graph map instead? Run `krucible chat` for interactive terminal chat, or `krucible ci` for the [Visual Catalog Explorer](/analysts/contextual-intelligence).)*
+
+---
+
+## Safe Sandbox & Dry-Run Mode
+
+Everything in Krucible is designed so you can test safely without modifying production systems or your baseline files:
+
+- **Built-in sample playbooks:** Three isolated operational test cases ship inside the workbench — load, resolve conflicts, and export briefs with zero risk to your own files.
+- **What-if sandbox (`/krucible-audit`):** Tests corrective scenarios (like moving stock to another warehouse or adjusting an invoice) without overwriting your baseline records.
+- **Preview before changing configs or pulling ERP data:** Run `krucible setup all --dry-run` to preview external AI client changes before writing files, and run `/krucible-erp` to validate bounded read-only ERP pulls before fetching records.
+
+---
+
+## Next Steps
+
+- **[Key Concepts in Plain English →](/analysts/key-concepts)** — 3-minute glossary of Fact Sheets, category trees, conflicts, and `.kgraph`
+- **[Walkthrough 1: SKU Cold-Chain Fulfillment →](/playbooks/sku-cold-chain)**
+- **[Excel, PDFs & Messy Tables →](/analysts/spreadsheets-and-pdfs)** — upload your own `.xlsx`, `.csv`, or `.pdf` files
+- **[11 Read-Only ERP Integrations →](/analysts/erp-integrations)**
+- **[For Developers: Builds, APIs & MCP Setup →](/developers/)**
+
+---
+
+<!-- Source: https://krucible.getkompile.com/how-it-works (how-it-works.md) -->
+
+# How Krucible Works (Typical Analyst Workflow)
+
+Every Krucible project — whether you are cleaning up a 15,000-SKU product catalog, matching industrial parts across supplier price books, or auditing disputed invoices — follows four clear steps so you never have to trust an unverified guess:
+
+*(New to Krucible's terminology? Take 3 minutes to read **[Key Concepts in Plain English →](/analysts/key-concepts)** first.)*
+
+---
+
+## 1. Gather & Health-Check Your Files (`/krucible-ingest`, `/krucible-erp`)
+- Drop Excel workbooks (`.xlsx`, `.xls`, `.xlsm`), CSV exports, vendor PDFs, emails, or an Obsidian folder into your project's source folder (`data/input_documents/krucible/`) — or open one of the [ready-to-run sample playbooks](/playbooks/).
+- Before organizing anything, Krucible checks your spreadsheets and CSV exports automatically, flagging mixed currencies, inconsistent formatting, blank columns, and duplicate SKU, part, or invoice IDs up front.
+- Need live records from your ERP or team tools? Pull read-only snapshots from any of [11 supported ERP systems](/analysts/erp-integrations), or open the [Visual Catalog Explorer](/analysts/contextual-intelligence) with `krucible ci` to connect Slack, Google Drive, Email, Jira, or Confluence visually.
+
+## 2. Match Names, Review Conflicts & Check Categories (`/krucible-reconcile`)
+- Automatically group inconsistent part numbers, SKUs, and supplier names across files — such as `"M6-20 SS Bolt"` vs `"Bolt M6x20 Stainless"`, `"SKU-4410"` vs `"Cab Sauv 750ml"`, or `"APEX IND. SUPP. LLC"` vs `"Apex Industrial Supply Inc"` — so duplicates don't skew your counts.
+- Review every disagreement side by side — for example, a legacy storefront CSV listing `StandardShip` while a supplier's Q4 PDF bulletin requires `2-8C ColdChain`.
+- Inspect product categories alongside percentage confidence scores (such as `Cold-Chain Likely: 88%` or `Fulfillment Risk: 96%`) so borderline items stand out instead of getting hidden in rigid yes/no columns.
+- Pick which source is authoritative and add a short note — your decision is saved in the audit trail while the superseded figure stays visible for reference.
+
+## 3. Ask Questions & Test "What-If" Options (`/krucible-verify`, `/krucible-audit`)
+- Ask direct catalog or operational questions across all linked files at once.
+- Every claim resolves to **`SUPPORTED`**, **`REFUTED`**, or **`UNKNOWN`** with exact workbook, sheet, row, or PDF page citations, the business rules that applied, and a concrete list of any missing approvals or documents.
+- Test corrective options safely before acting — for example, *"What happens to `HolidayBox-12` if we move `SKU-4410` stock from ambient warehouse `WH-NE-02` to cold-chain warehouse `WH-MW-04`?"* — without modifying your baseline catalog or records.
+
+## 4. Export Briefs, Sync Obsidian & Answer Team Questions (`/krucible-brief`)
+- Export a clean, citation-backed Markdown **Decision Brief** ready for merchandising, finance, procurement, or operations leadership — or save it directly into your [Obsidian vault](/analysts/obsidian) as formatted verification callouts.
+- Let teammates ask routine verification questions in allowlisted [Slack or Discord team channels](/analysts/channels) in strict read-only mode, or share your portable saved catalog file (`.kgraph`) with other teams.
+
+---
+
+- **Try it hands-on:** [Key Concepts in Plain English →](/analysts/key-concepts) · [Start Here: Analyst Guide →](/analysts/) · [Step-by-Step Playbooks →](/playbooks/)
+- **Looking for architecture, internals, or automation APIs?** See [For Developers & Integrators →](/developers/).
+
+---
+
+<!-- Source: https://krucible.getkompile.com/analysts/ (analysts/index.md) -->
+
+# Start Here — Analyst & Operations Guide
+
+Welcome to **Krucible**. If your week involves cleaning up a large product catalog, matching thousands of parts or SKUs across supplier spreadsheets, or reconciling scanned vendor PDFs, ERP exports, and policy exceptions, you can run your first citation-backed review in under 3 minutes.
+
+*(First time here? Skim **[Key Concepts in Plain English →](/analysts/key-concepts)** to see how Krucible handles source folders, category trees, conflicts, and saved catalog files.)*
+
+---
+
+## Try a Built-In SKU Catalog Case in 60 Seconds
+
+1. Open the Krucible browser workbench:
+   ```bash
+   krucible web --open-browser
+   ```
+2. Open the **Playbooks & `.kgraph`** tab on the right-hand panel and click **Load Playbook** on **SKU Catalog & Cold-Chain Fulfillment Reconciliation** (or ask in chat: *"Load the `sku-cold-chain-fulfillment` playbook and walk me through the open conflict"*).
+3. Open **Verdicts & Proof Traces** to see the **`SUPPORTED`** citation trail linking bundle `HolidayBox-12` → component `SKU-4410` → ambient warehouse `WH-NE-02` and the `AlpineFoods` port delay.
+4. Open **Conflicts & Fuzzy Types** to review the disagreement between `StandardShip` and `2-8C ColdChain` side by side, then click **Accept** on the authoritative Q4 supplier bulletin to log your call in the audit trail.
+5. Test a fix safely in chat without changing baseline numbers: *"Run a what-if check: what happens to `HolidayBox-12` if we relocate `SKU-4410` stock to cold-chain warehouse `WH-MW-04`?"*
+
+---
+
+## Six Everyday Analyst Shortcuts
+
+Inside `krucible web` or `krucible chat`, you can ask questions in plain English — or type `/` to trigger one of six guided workflows:
+
+| Shortcut | When to use it |
+| --- | --- |
+| `/krucible-ingest` | Run a file health check and bring Excel workbooks, CSV catalogs, PDFs, or an Obsidian folder into your project |
+| `/krucible-reconcile` | Match duplicate SKU, part, or vendor names, review conflicting figures side by side, and inspect borderline risk scores |
+| `/krucible-verify` | Check a catalog or business claim as **`SUPPORTED`**, **`REFUTED`**, or **`UNKNOWN`** with exact cell, row, and page citations |
+| `/krucible-audit` | Run a safe "what-if" scenario test without changing your baseline records |
+| `/krucible-brief` | Generate a sign-off-ready Markdown summary or export it straight to Obsidian |
+| `/krucible-erp` | Connect, preview, and pull read-only records from any of the 11 supported ERP systems |
+
+---
+
+## Analyst Guides by Topic
+
+- **[Key Concepts in Plain English →](/analysts/key-concepts)** — source folders, name matching, category trees, confidence scores, conflicts, and saved `.kgraph` catalogs
+- **[Excel, PDFs & Messy Tables →](/analysts/spreadsheets-and-pdfs)** — multi-tab SKU price books, BOMs, scanned invoices, and automatic file health checks
+- **[11 Read-Only ERP Integrations →](/analysts/erp-integrations)** — pull products, parts, POs, invoices, goods receipts, and inventory safely from SAP, NetSuite, Dynamics 365, Oracle, Odoo, Salesforce, and more
+- **[AI Providers & Local Models →](/analysts/providers-and-models)** — sign in with ChatGPT, Claude, Gemini, or OpenRouter, or keep confidential data completely offline with built-in local models
+- **[Step-by-Step Playbooks →](/playbooks/)** — four hands-on walkthroughs across SKU cold-chain, AP 3-way match, tariff waivers, and ERP reconciliation
+- **[Operational Recommendations & Benchmarks by Domain →](/concepts/benchmarks-by-domain#operational-recommendations)** — which intake preset and verification mode to choose for spreadsheets, multi-file audits, contracts, and long binders (with full benchmark scope disclaimers)
+- **[Visual Catalog Explorer →](/analysts/contextual-intelligence)** — visually browse connected SKUs, parts, vendors, conflicts, and citations in your browser
+- **[Obsidian Notes Plugin →](/analysts/obsidian)** — fact-check working notes inline with cited callouts
+- **[Read-Only Team Chat (Slack / Discord) →](/analysts/channels)** — let teammates ask routine catalog, shipment, and invoice questions safely without exposing files or ERP logins
+
+---
+
+<!-- Source: https://krucible.getkompile.com/analysts/spreadsheets-and-pdfs (analysts/spreadsheets-and-pdfs.md) -->
+
+# Excel, PDFs & Messy Tables
+
+Real catalog and operational data rarely arrives clean. It shows up as multi-tab supplier Excel price books full of formulas and merged headers, bills of materials (BOMs), scanned vendor PDFs, legacy storefront CSV exports with mixed currencies, and emailed exception tables.
+
+Krucible comes **pre-configured out of the box** for these files — so you can drop real spreadsheets and PDFs straight in without cleaning columns by hand or writing conversion scripts.
+
+---
+
+## Built-In Support for Real Spreadsheets & Documents
+
+| Capability | Default | What it does for your catalog & analysis |
+| --- | --- | --- |
+| **Multi-Tab Excel & Formulas** (`.xlsx`, `.xls`, `.xlsm`) | **ON** | Keeps sheet names, cell coordinates, calculated values, and formula links intact instead of flattening workbooks into messy plain text |
+| **Structured PDF Tables** | **ON** | Keeps multi-column rows and headers aligned across digital price sheets, spec sheets, invoices, tariff schedules, and purchase orders |
+| **Automatic Scanned-PDF Reading** | **ON** | Reads clean digital PDFs fast and automatically switches to visual OCR when a supplier sends a scanned or stamped document |
+| **Header-Preserving Table Reads** | **ON** | Keeps every SKU, part number, and price row tied to its column header across Excel, CSV, Markdown, and PDF files so numbers never lose context |
+| **Up-Front File Health Checks** | **ON** | Scans CSV and spreadsheet exports *before* analysis starts — flagging mixed currencies, duplicate SKU/part/invoice IDs, whitespace drift, and blank columns immediately |
+| **Focused Analyst Workspace** | **ON** | Keeps software-engineering and code-editing clutter turned off by default so the workspace stays focused on organizing your data |
+
+---
+
+## Checking or Adjusting Your Workspace Settings
+
+In **`krucible web`**, open the **Components & Models** tab on the right-hand panel to review or toggle any file reader live (your preferences are saved automatically). You can also view a quick summary from the terminal:
+
+```bash
+krucible profile
+```
+
+---
+
+## Three Ready-to-Use Intake Presets
+
+Pick the preset that best matches the files on your desk:
+
+| Preset | Best for | What it prioritizes |
+| --- | --- | --- |
+| **`spreadsheets-and-erp`** *(default)* | Multi-tab Excel price books, SKU/part CSV exports, BOMs, and live read-only ERP pulls | Formula-aware workbook reading, aligned tables, and SKU/vendor relationship linking |
+| **`scanned-invoices-and-pdfs`** | Vendor PDFs, scanned bills of lading, spec sheets, contracts, and signed addenda | Structured PDF table extraction plus automatic visual OCR for scanned pages and stamps |
+| **`deep-reconciliation-audit`** | Large cross-source reviews combining ERP records, Excel catalogs, PDFs, and Obsidian notes | Full multi-pass extraction, SKU/part/vendor name matching, side-by-side discrepancy checks, and confidence scoring |
+
+---
+
+## Recommended Workflow for Large Catalogs & Messy Spreadsheets
+
+1. **Drop your files** into `data/input_documents/krucible/` (Excel workbooks, CSVs, PDFs, Markdown, or JSON).
+2. **Run a file health check (`/krucible-ingest`):** Review flagged headers, duplicate part/SKU IDs, currency mismatches, and blank rows before drawing conclusions.
+3. **Match names & review conflicts (`/krucible-reconcile`):** Group naming variations like `SKU-4410` / `SKU 4410`, `M6-20 SS Bolt` / `Bolt M6x20 Stainless`, or `APEX IND. SUPP. LLC` / `Apex Industrial Supply Inc`, and review conflicting values side by side.
+4. **Ask questions & verify claims (`/krucible-verify`):** Every answer cites the exact workbook, sheet, row, or PDF page behind it.
+
+## Practical Recommendations (From 118 Live Test Suites)
+
+- **Start with `spreadsheets-and-erp` — you don't need heavy multi-pass scans for everyday lookups.** For supplier price books, CSV exports, contract clauses, and multilingual catalogs, Krucible's default intake already keeps headers attached to every row and calculates exact counts and totals without extra wait time.
+- **Don't paste whole 600-page workbooks or contracts into chat.** Let Krucible pull the exact matching rows, sheets, and clauses first — in live testing, focused table and clause lookups beat pasting whole documents in both accuracy and speed.
+- **Switch to `deep-reconciliation-audit` when facts span several files or massive `100+` page binders.** Multi-hop questions (such as linking a product bundle → component SKU → warehouse rule → vendor bulletin) and long binders benefit dramatically from full cross-file relationship linking.
+- **Use `/krucible-verify` before signing off on high-stakes exceptions.** Asking Krucible to verify a claim returns **`SUPPORTED`**, **`REFUTED`**, or an honest **`UNKNOWN`** (flagging the exact missing document) instead of guessing when evidence is incomplete or two supplier files contradict each other.
+- **For vague or heavily rephrased questions, keep semantic search enabled.** When a question leaves out exact SKU codes, vendor names, or section titles, keyword matching alone can miss the right paragraph — keeping Krucible's built-in semantic search turned on bridges wording differences.
+
+> [!NOTE]
+> **Benchmark Disclaimer (`2026-12-17`):** These recommendations come from live public-dataset benchmarks (`118` suites on Claude Opus 5.5, combining stratified RAG/table slices and full-dataset memory evaluations). Real company spreadsheets, scanned invoices, and different AI models can behave differently — test a small batch of your own files first with **`/krucible-ingest`** and a **[Playbook](/playbooks/)**. See **[Operational Recommendations & Benchmarks by Domain →](/concepts/benchmarks-by-domain#operational-recommendations)**.
+
+---
+
+- **Next:** [11 Read-Only ERP Integrations →](/analysts/erp-integrations)
+- **Developer configuration details:** [Component Profile & Managed Config Reference →](/concepts/component-profile)
+
+---
+
+<!-- Source: https://krucible.getkompile.com/analysts/erp-integrations (analysts/erp-integrations.md) -->
+
+# 11 Read-Only ERP Integrations
+
+Krucible connects directly to **11 enterprise ERP platforms** in strict **read-only mode** — letting you pull live product and SKU masters, parts lists, purchase orders, invoices, suppliers, goods receipts, and inventory snapshots straight into your local workspace without cloud warehouse migrations or IT middleware projects.
+
+---
+
+## Supported ERP Platforms
+
+| ERP System | Sign-In Style | Typical Records Analysts Pull |
+| --- | --- | --- |
+| **SAP NetWeaver** | Username & password | Products, purchase orders, supplier invoices, sales orders |
+| **Standard OData Feeds** | Username/password or API token | Products, orders, invoices, vendors |
+| **Microsoft Dynamics 365 F&O** | API token | Released products, vendors, customers, purchase orders |
+| **Oracle NetSuite** | API token | Items, purchase orders, vendor bills, vendors, customers |
+| **Odoo 19** | API token | Products & SKUs, partners/vendors, invoices & bills |
+| **Salesforce** | API token | Products, accounts, orders, contracts |
+| **Oracle Fusion Cloud** | Username/password or API token | Suppliers, purchase orders, invoices |
+| **Oracle EBS 12.2** | Username & password | AP/AR invoice and order interface tables |
+| **JD Edwards** | Username/password or token | Item master, supplier master, purchase orders, vouchers |
+| **Infor Mongoose** | API token + tenant | Items, vendors, purchase orders |
+| **Acumatica** | API token | Stock items, vendors, customers, bills |
+
+*(Need exact REST URL suffixes, technical `sourceType` codes, or required key fields for your IT team? See the developer page **[ERP Endpoint & Auth Specifications →](/developers/erp-endpoints)**.)*
+
+---
+
+## Built-In Safety Guardrails
+
+- **Strictly read-only:** Krucible only reads records — it never writes, edits, or posts anything back to your ERP.
+- **Logins stay private on your own computer:** Credentials are saved locally under `~/.krucible` and referenced only by a friendly connection name. Passwords and API keys never appear in chat, exported briefs, or shared `.kgraph` files.
+- **Bounded previews before pulling:** Before fetching anything, Krucible checks your connection settings, chosen fields, and row limits so you never accidentally pull an unbounded table.
+
+---
+
+## 1. Save Your Read-Only ERP Login Once
+
+Run the interactive setup wizard in your terminal (never paste passwords or API tokens into chat):
+
+```bash
+# Guided interactive wizard — prompts you step by step
+krucible erp auth
+
+# View or remove saved connections anytime (never prints secret values)
+krucible erp list
+krucible erp remove --source-type ODOO --name odoo-prod --yes
+```
+
+*(Prefer a visual screen? You can also set up and test ERP connections inside the [Visual Catalog Explorer](/analysts/contextual-intelligence) via `krucible ci`.)*
+
+---
+
+## 2. Preview & Pull Records Into Your Workspace (`/krucible-erp`)
+
+Inside `krucible web` or `krucible chat`, run **`/krucible-erp`** and describe what you want in plain English:
+
+> *"Preview a read-only pull from `odoo-prod` for up to 200 products (SKU code, name, list price, and standard cost) so I can cross-check them against our Q4 supplier price workbook."*
+
+Every pulled ERP record lands in your local workspace with its original ERP record ID preserved — ready to match directly against local Excel price books, parts CSVs, scanned PDFs, emails, and Obsidian notes with exact **`SUPPORTED`**, **`REFUTED`**, or **`UNKNOWN`** citations.
+
+---
+
+- **Step-by-step walkthrough:** [Playbook 4: Live Read-Only ERP Reconciliation →](/playbooks/erp-live-reconciliation)
+- **For IT & Developers:** [ERP Endpoint & Auth Specifications →](/developers/erp-endpoints) · [28 Bundled MCP Tools & HTTP API →](/reference/mcp-tools)
+
+---
+
+<!-- Source: https://krucible.getkompile.com/analysts/providers-and-models (analysts/providers-and-models.md) -->
+
+# AI Providers & Local Models
+
+Krucible works with **the AI accounts your team already uses** — and also includes **built-in offline local models** so confidential price sheets, supplier contracts, parts catalogs, and ERP extracts never have to leave your computer.
+
+---
+
+## 1. Sign In With Your Existing AI Account
+
+Use your existing ChatGPT, Claude, Gemini, Copilot, or OpenRouter account directly inside `krucible web` or `krucible chat`:
+
+```bash
+# Launch chat, then sign in or switch models anytime
+krucible chat
+# Inside chat:
+/login
+/model
+```
+
+Supported providers include:
+- **OpenAI / ChatGPT**
+- **Anthropic / Claude**
+- **Google Gemini**
+- **GitHub Copilot**
+- **OpenRouter** and private company AI gateways
+
+Because your cleaned catalog, matched SKU names, conflicts, and row citations are stored locally on your machine (not inside a chat thread), you can switch AI providers mid-project without losing any work.
+
+---
+
+## 2. Built-In Local Models for Private & Offline Work
+
+When you want sensitive supplier pricing, bills of materials, or international invoices processed completely offline on your own computer, Krucible pre-configures five specialized local capabilities:
+
+| Built-In Role | What it helps you do |
+| --- | --- |
+| **Fast English Catalog Search** | Quickly find matching SKU rows, part descriptions, and policy clauses across English spreadsheets, contracts, and ERP pulls |
+| **Multilingual Search** *(opt-in)* | Search across international supplier sheets, customs tariffs, and non-English invoices |
+| **High-Precision Row Ranking** | Brings the exact relevant spreadsheet rows and contract clauses to the top so boilerplate text doesn't get in the way |
+| **Scanned PDF & Stamp Reader** | Reads scanned vendor invoices, stamped delivery receipts, and image-only PDFs automatically |
+| **Local Document Q&A** | Answers catalog and audit questions with citations completely offline — zero data leaves your computer |
+
+View or toggle your active presets anytime in **`krucible web`** under the **Components & Models** tab, or run:
+
+```bash
+krucible models
+```
+
+---
+
+## 3. Keeping Sensitive Data Private
+
+- **Isolated local folder:** All catalog files, saved `.kgraph` snapshots, and ERP logins stay inside `~/.krucible` on your machine.
+- **Works offline:** Once local models are downloaded, file health checks, SKU/vendor matching, conflict review, and claim verification run completely offline with zero external network calls.
+- **Ready out of the box:** Local settings come pre-tuned for spreadsheets and PDFs so you don't have to tweak configuration files manually.
+
+- **For Developers:** [Component Profile & Exact Model Preset IDs →](/concepts/component-profile) · [Upstream Kompile Local Models ↗](https://getkompile.github.io/kompile/local-models/)
+
+---
+
+<!-- Source: https://krucible.getkompile.com/analysts/contextual-intelligence (analysts/contextual-intelligence.md) -->
+
+# Visual Catalog Explorer (Contextual Intelligence)
+
+Sometimes you want to **see** how thousands of SKUs, parts, suppliers, warehouses, invoices, and contracts connect instead of reading rows in a spreadsheet.
+
+Krucible includes a dedicated browser workspace — called **Contextual Intelligence** — that opens your saved catalog (`.kgraph`) visually:
+
+```bash
+krucible ci
+```
+
+*(First time opening the visual explorer? Install the optional visual add-on once with `kompile install local-runtime` and `kompile install contextual-intelligence`.)*
+
+---
+
+## What You Can Do Visually
+
+- **Upload Files & Connect Team Tools (Fact Sheets):** Drop in spreadsheets, CSV catalogs, and scanned PDFs, paste ad-hoc notes, or connect Slack, Google Drive, Email, Jira, Confluence, and 11 ERPs with one-click connection tests.
+- **Filter Conflicts & Borderline Items:** Switch between visual map and table views, filter specifically for **Conflicted** rows or **Borderline / Multi-Category** SKUs, and open saved `.kgraph` snapshots across projects.
+- **Click Through Connections & Ask Questions:** Click from any bundle, part, or vendor straight through linked documents to the exact source row or PDF excerpt, and ask multi-file questions with supporting and contradicting evidence shown side by side.
+- **Review Category Trees & Test "What-If" Changes:** Merge duplicate SKU or supplier entries visually, review your category rules in plain tables, inspect why a verdict fired, and run safe "what-if" checks.
+
+- **New to `.kgraph`, Fact Sheets, or category trees?** See **[Key Concepts in Plain English →](/analysts/key-concepts)**.
+- **Want a full screen-by-screen tour?** See the **[Contextual Intelligence Walkthrough ↗](https://getkompile.github.io/kompile/getting-started/contextual-intelligence-walkthrough)**.
+
+---
+
+<!-- Source: https://krucible.getkompile.com/analysts/obsidian (analysts/obsidian.md) -->
+
+# Obsidian Notes Plugin
+
+Many analysts keep supplier notes, product change logs, contract clauses, and weekly ops reviews in **Obsidian**. With the **Krucible Obsidian Plugin**, you can highlight any claim right inside your notes and insert a cited **`SUPPORTED`**, **`REFUTED`**, or **`UNKNOWN`** callout without copy-pasting between apps.
+
+---
+
+## 1. Download & Install the Plugin
+
+- **Download packaged ZIP:** [`krucible-obsidian-bridge.zip`](https://getkompile.github.io/Krucible/obsidian/krucible-obsidian-bridge.zip) ([`manifest.json`](https://getkompile.github.io/Krucible/obsidian/manifest.json) · [SHA-256](https://getkompile.github.io/Krucible/obsidian/krucible-obsidian-bridge.zip.sha256))
+- **Or copy from your local install:** `~/.krucible/components/krucible/current/share/krucible/integrations/obsidian/krucible-obsidian-bridge/`
+
+Unzip the `krucible-obsidian-bridge/` folder into:
+
+```text
+<your-obsidian-vault>/.obsidian/plugins/krucible-obsidian-bridge/
+```
+
+Then enable **Krucible Decision Vault Bridge** under **Obsidian → Settings → Community Plugins**.
+
+---
+
+## 2. Connect Obsidian to Krucible on Your Machine
+
+Start the local connection bridge from your terminal (this runs strictly on your own computer so Obsidian can talk to your local Krucible workspace):
+
+```bash
+krucible acp --ws --port 9189
+```
+
+Copy the local connection URL it prints into **Obsidian → Settings → Krucible Decision Vault Bridge**. No notes or credentials leave your computer.
+
+---
+
+## 3. What You Can Do Inside Obsidian
+
+| Command | How analysts use it |
+| --- | --- |
+| **Verify selected claim in Krucible** | Highlight any sentence in a catalog review or vendor memo and insert a formatted `SUPPORTED`, `REFUTED`, or `UNKNOWN` callout with exact row/page citations and open conflicts |
+| **Send current note to Krucible Fact Sheet** | Push an analyst note — including embedded Markdown tables — straight into your active Krucible project |
+| **Open Visual Catalog Explorer** | Jump straight to the browser map and conflict view |
+| **Check Krucible bridge status** | Confirm your local Obsidian connection is active |
+
+---
+
+## 4. Keep Your Vault & Decision Briefs in Sync
+
+You can also sync folders directly from `krucible web` or `krucible chat` without leaving Krucible:
+
+- **Import working notes:** Pull a folder of Obsidian notes (including `[[wikilinks]]` and Markdown tables) into your Krucible project with `/krucible-ingest`.
+- **Save decision briefs back to Obsidian:** Run `/krucible-brief` to write verdicts, citation trails, conflict summaries, and risk flags cleanly into `<your-vault>/Krucible Decisions/<case-name>.md`.
+- **For Developers:** See [28 Bundled MCP Tools & HTTP API →](/reference/mcp-tools) for the underlying Obsidian sync tools and ACP protocol details.
+
+---
+
+<!-- Source: https://krucible.getkompile.com/analysts/channels (analysts/channels.md) -->
+
+# Read-Only Team Chat (Slack & Discord)
+
+Operations, merchandising, finance, and warehouse managers constantly ping analysts in Slack or Discord with the same recurring questions: *"Which warehouse has this SKU?"*, *"Why is this invoice on hold?"*, or *"Is this bundle cleared to ship?"*
+
+Krucible's built-in **read-only team chat agent** (`krucible-ops-channel`) lets teammates ask those questions directly in allowlisted Slack or Discord channels — getting cited **`SUPPORTED`**, **`REFUTED`**, or **`UNKNOWN`** answers while keeping your source files, ERP logins, and approval decisions strictly locked down.
+
+---
+
+## What Teammates Can and Cannot Do in Chat
+
+- **Allowed (read-only lookup & verification):** Search your cleaned catalog and evidence base, verify claims with exact row/page citations, inspect why an item is flagged, and report open conflicts or missing approvals.
+- **Blocked by design:** No shell access, no reading or editing files on your machine, no access to ERP logins, no running new pulls, and no resolving or overwriting conflicts from chat.
+- **Analysts stay in control:** Uploading new spreadsheets, pulling fresh ERP snapshots, resolving conflicts, and exporting decision briefs happen only inside your own `krucible web`, `krucible chat`, or Visual Catalog Explorer (`krucible ci`).
+
+---
+
+## Connecting Your Slack or Discord Channel
+
+1. Open the **Chat Channels** page inside `krucible web`.
+2. Select the pre-configured **`krucible-ops-channel`** read-only agent and connect your allowlisted Slack or Discord channel.
+3. Teammates can immediately ask grounded questions such as:
+
+> *"Is HolidayBox-12 cleared to ship from WH-NE-02 today?"*
+> *"Why is Invoice INV-8841 on payment hold, and what paperwork is missing?"*
+
+- **For Developers:** Looking for the exact tool allowlist/denylist policy and channel build flags? See [For Developers](/developers/) and [Pre-Done Decisions & Spin Design](/concepts/pre-done-decisions).
+
+---
+
+<!-- Source: https://krucible.getkompile.com/playbooks/ (playbooks/index.md) -->
+
+# Step-by-Step Analyst Playbooks
+
+Krucible comes with **three ready-to-run sample cases** built right into the workbench, plus a **fourth walkthrough for live ERP reconciliation**. Loading any sample case places realistic messy spreadsheets, invoices, contracts, and supplier notes into your workspace so you can practice reconciling conflicts, inspecting citations, and testing "what-if" scenarios in minutes.
+
+| # | Playbook | Team / Role | Outcome Demonstrated | Walkthrough |
+| --- | --- | --- | --- | --- |
+| **1** | **SKU Catalog & Cold-Chain Fulfillment** (`sku-cold-chain-fulfillment`) | Supply Chain & Fulfillment Analysts | **`SUPPORTED` (96%)** — catches a hidden cold-chain compliance risk across 4 files and tests a warehouse move | [Open Walkthrough 1 →](/playbooks/sku-cold-chain) |
+| **2** | **AP Invoice, PO & ERP 3-Way Match** (`ap-invoice-three-way-match`) | Finance & Accounts Payable Analysts | **`REFUTED` (98%)** — matches vendor name variations, catches a +10.94% price jump and 8 damaged units, and blocks bad payment | [Open Walkthrough 2 →](/playbooks/invoice-three-way-match) |
+| **3** | **Vendor Tariff & Waiver Audit** (`vendor-tariff-contract-audit`) | Procurement & Trade Compliance Analysts | **`UNKNOWN` (52%)** — refuses to approve an unverified email waiver without required VP Procurement sign-off | [Open Walkthrough 3 →](/playbooks/tariff-contract-audit) |
+| **4** | **Live Read-Only ERP Reconciliation** (`erp-live-reconciliation`) | Operations & ERP Analysts | Pulls live POs, invoices, and receipts from any of 11 ERPs and cross-checks them against local Excel workbooks and PDFs | [Open Walkthrough 4 →](/playbooks/erp-live-reconciliation) |
+
+---
+
+## How to Load Any Sample Case
+
+- **In the Browser Workbench (`krucible web --open-browser`):** Open the **Playbooks & `.kgraph`** tab on the right-hand panel and click **Load Playbook**.
+- **In Terminal Chat (`krucible chat`):** Ask in plain English — for example: *"Load the `sku-cold-chain-fulfillment` playbook and walk me through the open discrepancy."*
+- **Automating from code or another AI tool?** See [For Developers →](/developers/).
+
+## What These Playbooks Show You
+
+1. **Realistic, messy inputs:** Conflicting CSV exports, supplier bulletins, purchase orders, emails, and ERP records — not pre-cleaned demo tables.
+2. **Side-by-side discrepancy review:** Conflicting figures stay visible until an analyst picks the authoritative source and leaves an audit rationale.
+3. **All three verdict states in action:** Playbooks 1, 2, and 3 deliberately demonstrate **`SUPPORTED`**, **`REFUTED`**, and **`UNKNOWN`** — showing how Krucible proves real operational risk, blocks invalid approvals, and holds back when required paperwork is missing.
+4. **Safe "what-if" checks & deliverables:** Test corrective options without altering your baseline case, then export a sign-off-ready Markdown Decision Brief or Obsidian note.
+
+---
+
+<!-- Source: https://krucible.getkompile.com/playbooks/sku-cold-chain (playbooks/sku-cold-chain.md) -->
+
+# Walkthrough 1: SKU Catalog & Cold-Chain Fulfillment Risk
+
+**Playbook ID:** `sku-cold-chain-fulfillment`  
+**Audience:** Supply Chain, Merchandising & Fulfillment Analysts  
+**Outcome:** **`SUPPORTED` (96% confidence)** — `HolidayBox-12` cannot safely ship from current inventory without a cold-chain transfer.
+
+This 3-minute walkthrough shows how Krucible catches a cross-file shipping compliance risk that ordinary search or AI chat quietly misses.
+
+---
+
+## The Business Problem
+
+Four separate files on your desk describe next week's holiday bundle (`HolidayBox-12`):
+
+| Source file | What it says |
+| --- | --- |
+| `legacy-storefront-2024.csv` | Still lists `SKU-4410` (`Cab Sauv 750ml`) as `StandardShip` |
+| `supplier-handling-sheet.md` | AlpineFoods Q4 supplier bulletin reclassifies `SKU-4410` as **`2-8C ColdChain`** |
+| `warehouse-capabilities.csv` | All 420 on-hand units sit in `WH-NE-02` (**`AmbientOnly`**); cold-chain warehouse `WH-MW-04` has **0 units** |
+| `ops-port-delay-email.md` | Inbound replenishment from `AlpineFoods` to `WH-MW-04` is delayed **11 days** at port |
+
+If you drop these four files into generic AI chat and ask *"Is HolidayBox-12 ready to ship?"*, it often reads the storefront export and says yes — or gives a vague caveat with no clear trail linking the supplier notice, warehouse inventory, and port delay.
+
+---
+
+## Step 1: Open the Workbench & Load the Case
+
+Launch the Krucible browser workbench:
+
+```bash
+krucible web --web-port 9183 --open-browser
+```
+
+Open the **Playbooks & `.kgraph`** tab on the right-hand panel and click **Load Playbook** on **SKU Catalog & Cold-Chain Fulfillment Reconciliation**.
+
+Or ask directly in chat (`krucible web` or `krucible chat`):
+
+> *"Load the `sku-cold-chain-fulfillment` playbook and summarize the open discrepancies and evidence trail."*
+
+Krucible adds the four sample files to your workspace (`data/input_documents/krucible/packs/sku-cold-chain-fulfillment/`) and opens the active case.
+
+---
+
+## Step 2: Review the Discrepancy & Risk Flags
+
+Open the **Conflicts & Fuzzy Types** tab (or run `/krucible-reconcile`):
+
+- **Open Source Discrepancy:**
+  - `legacy-storefront-2024.csv` lists `SKU-4410` as `StandardShip`.
+  - `supplier-handling-sheet.md` (AlpineFoods Q4 bulletin) requires `2-8C ColdChain`.
+- **Item Classification & Risk Scores:**
+  - `SKU-4410` is tagged as a `SKU` with a **`ColdChainEligible` (88%)** handling flag.
+  - `HolidayBox-12` is tagged as a `Bundle` with a **`FulfillmentAtRisk` (96%)** risk flag.
+
+Click **Accept** on the authoritative Q4 supplier bulletin and enter a short rationale — Krucible records your call in the audit trail while preserving the superseded storefront entry for reference.
+
+---
+
+## Step 3: Inspect the Citation-Backed Evidence Trail
+
+Open **Verdicts & Proof Traces** (or run `/krucible-verify`):
+
+1. `HolidayBox-12` contains component `SKU-4410`.
+2. The authoritative Q4 supplier bulletin requires `2-8C ColdChain` handling for `SKU-4410`.
+3. All 420 on-hand units of `SKU-4410` sit in `WH-NE-02` (`AmbientOnly`).
+4. Cold-chain warehouse `WH-MW-04` holds `0` units, and its replenishment shipment from `AlpineFoods` is delayed `11 days`.
+5. **Verdict:** **`SUPPORTED` (96%)** — shipping `HolidayBox-12` as currently staged violates cold-chain handling requirements.
+
+---
+
+## Step 4: Test a Warehouse Transfer ("What-If" Check)
+
+Before issuing a transfer order or notifying fulfillment managers, test your fix safely without changing baseline records (`/krucible-audit`):
+
+> *"Run a what-if check: what happens to `HolidayBox-12` if we relocate 420 units of `SKU-4410` to cold-chain warehouse `WH-MW-04`?"*
+
+Krucible runs the scenario in an isolated sandbox and shows how the risk score and shipping verdict change while leaving your baseline case untouched.
+
+---
+
+## Step 5: Export an Audit-Ready Decision Brief
+
+Run `/krucible-brief` (or click **Export Brief**) to produce a cited Markdown brief ready to share with fulfillment and merchandising leadership — or export it straight into your Obsidian vault with the **[Obsidian Decision Vault Plugin](/analysts/obsidian)**.
+
+- **Next Walkthrough:** [2. AP Invoice, PO & ERP 3-Way Match →](/playbooks/invoice-three-way-match)
+
+---
+
+<!-- Source: https://krucible.getkompile.com/playbooks/invoice-three-way-match (playbooks/invoice-three-way-match.md) -->
+
+# Walkthrough 2: AP Invoice, PO & Receiving 3-Way Match
+
+**Playbook ID:** `ap-invoice-three-way-match`  
+**Audience:** Finance, Accounts Payable & Audit Analysts  
+**Outcome:** **`REFUTED` (98% confidence)** — Invoice `INV-8841` for `$7,100.00` fails 3-way match and is placed on payment hold.
+
+This walkthrough shows how Krucible catches **vendor name variations**, **unit-price and quantity variances**, and **exact paperwork required to resolve a payment dispute**.
+
+---
+
+## The Business Problem
+
+Accounts Payable receives invoice `INV-8841` for `$7,100.00` (50 units @ `$142.00`) from **`APEX IND. SUPP. LLC`**, and needs to verify it against the original purchase order and warehouse receiving report:
+
+| Source file | Key figures |
+| --- | --- |
+| `vendor-invoice-8841.md` | Vendor: `APEX IND. SUPP. LLC` · Qty: `50` · Unit price: `$142.00` · Total: `$7,100.00` |
+| `purchase-order-4402.csv` | Vendor: `Apex Industrial Supply Inc` · PO: `PO-4402` · Qty: `50` · Unit price: `$128.00` |
+| `erp-goods-receipt.csv` | Receipt: `GR-9012` · PO: `PO-4402` · Undamaged received qty: **`42`** (`8` units damaged on arrival) |
+
+---
+
+## Step 1: Load the AP 3-Way Match Case
+
+In `krucible web --web-port 9183 --open-browser`, open **Playbooks & `.kgraph`** and click **Load Playbook** on **AP Invoice, PO & ERP 3-Way Match** — or ask in chat:
+
+> *"Load `ap-invoice-three-way-match` and check whether `INV-8841` can be approved for payment."*
+
+---
+
+## Step 2: Match Vendor Name Variations Automatically
+
+Run `/krucible-reconcile`:
+
+- Krucible recognizes that `APEX IND. SUPP. LLC` and `Apex Industrial Supply Inc` refer to the same supplier instead of treating them as separate vendors.
+- `PO-4402`, `GR-9012`, and `INV-8841` are linked under one canonical vendor record so every price and quantity figure compares cleanly.
+
+---
+
+## Step 3: Review Both Variances & the `REFUTED` Hold
+
+Open **Conflicts & Fuzzy Types** and **Verdicts & Proof Traces**:
+
+1. **Unit-Price Variance (+10.94%):** Invoice bills **`$142.00`** vs the authorized PO price of **`$128.00`** on `PO-4402`.
+2. **Received-Quantity Variance (-8 units):** Invoice bills **`50`** units vs **`42`** undamaged units confirmed on receiving report `GR-9012`.
+3. **Verdict:** **`REFUTED` (98%)** — auto-approval of `$7,100.00` is blocked.
+4. **What Unblocks Payment:** Krucible lists the exact missing items: a **vendor credit memo** for the 8 damaged units plus an **amended PO** authorizing the `$142.00` rate — or a corrected invoice for `42 × $128.00 = $5,376.00`.
+
+---
+
+## Step 4: Test a Corrected-Invoice Scenario ("What-If" Check)
+
+Ask in chat (`/krucible-audit`):
+
+> *"Run a what-if check: if the vendor sends a revised invoice for 42 undamaged units at $128.00 ($5,376.00), does 3-way match pass?"*
+
+Krucible evaluates the revised figures in isolation without overwriting the original disputed invoice record.
+
+---
+
+## Step 5: Export the Dispute Packet
+
+Run `/krucible-brief` to generate an audit-ready Markdown dispute summary citing `INV-8841`, `PO-4402`, and `GR-9012` — ready to send to the vendor, AP leadership, or attach to your ERP payment hold ticket.
+
+- **Next Walkthrough:** [3. Vendor Tariff & Waiver Audit →](/playbooks/tariff-contract-audit)
+
+---
+
+<!-- Source: https://krucible.getkompile.com/playbooks/tariff-contract-audit (playbooks/tariff-contract-audit.md) -->
+
+# Walkthrough 3: Vendor Tariff & Waiver Audit (Refusing to Guess)
+
+**Playbook ID:** `vendor-tariff-contract-audit`  
+**Audience:** Procurement, Commercial Ops & Trade Compliance Analysts  
+**Outcome:** **`UNKNOWN` (52% confidence)** — Krucible holds approval because MSA Section 7.4 requires a **VP Procurement countersigned addendum**.
+
+One of the biggest risks with AI in procurement and finance is getting a confident "yes" when a required approval is missing. This walkthrough shows how Krucible stops, marks a decision **`UNKNOWN`**, and tells you the exact document required to clear it.
+
+---
+
+## The Business Problem
+
+Procurement needs to confirm whether order `ORD-7719` is approved under a 5% tariff surcharge cap:
+
+| Source file | What it says |
+| --- | --- |
+| `master-supplier-agreement.md` | **Section 7.4:** Any tariff surcharge increase above **10%** requires a **VP Procurement countersigned addendum** |
+| `revised-tariff-schedule.csv` | Effective tariff surcharge for `ORD-7719` is **`18.0%`** |
+| `email-waiver-exception.md` | Account manager emails a provisional **`5.0%`** cap, with **no VP countersignature attached** |
+
+---
+
+## Step 1: Load the Tariff Audit Case
+
+In `krucible web --web-port 9183 --open-browser`, open **Playbooks & `.kgraph`** and click **Load Playbook** on **Supplier Contract, Revised Tariff & Waiver Audit** — or ask in chat:
+
+> *"Load `vendor-tariff-contract-audit` and check whether `ORD-7719` is cleared under a 5% tariff surcharge."*
+
+---
+
+## Step 2: Review the Discrepancy & Missing Sign-Off
+
+Open **Conflicts & Fuzzy Types** and **Verdicts & Proof Traces**:
+
+- **Rate Discrepancy:** `18.0%` surcharge in `revised-tariff-schedule.csv` vs `5.0%` provisional email cap in `email-waiver-exception.md`.
+- **Contract Clause Triggered:** `master-supplier-agreement.md` §7.4 applies because `18.0% > 10.0%`.
+- **Verdict:** **`UNKNOWN` (52%)** — Krucible neither rubber-stamps approval nor permanently rejects the order, because an informal exception exists but formal sign-off is unproven.
+- **Missing Document Flagged:** *Signed addendum countersigned by VP Procurement authorizing a surcharge override on `ORD-7719`.*
+
+---
+
+## Step 3: Re-Verify Once the Signed Addendum Arrives
+
+Once Procurement receives the signed PDF addendum:
+
+1. Drop the signed PDF into `data/input_documents/krucible/` (Krucible reads both digital and scanned/signed PDFs automatically).
+2. Run `/krucible-ingest` followed by `/krucible-verify`.
+3. Re-check `ORD-7719` — the missing-document hold clears and the evidence trail cites the newly signed addendum directly.
+
+- **Next Walkthrough:** [4. Live Read-Only ERP Reconciliation →](/playbooks/erp-live-reconciliation)
+
+---
+
+<!-- Source: https://krucible.getkompile.com/playbooks/erp-live-reconciliation (playbooks/erp-live-reconciliation.md) -->
+
+# Walkthrough 4: Reconciling Live ERP Data With Local Spreadsheets
+
+**Audience:** Operations, Catalog, Finance, Supply Chain & ERP Analysts  
+**Supported Platforms:** All **11** read-only ERP connectors (SAP NetWeaver, OData, Dynamics 365 F&O, NetSuite, Odoo, Salesforce, Oracle Fusion, Oracle EBS, JD Edwards, Infor Mongoose, and Acumatica).
+
+This walkthrough shows how to pull a bounded, read-only snapshot of products/SKUs, purchase orders, invoices, or inventory from your ERP and cross-check it directly against messy local Excel workbooks and vendor PDFs.
+
+---
+
+## Built-In Safety Guardrails
+
+- **Strictly read-only:** Krucible only reads records — it never writes, updates, or posts anything back to your ERP.
+- **Credentials stay private on your machine:** Logins are saved locally under `~/.krucible` and referenced only by a friendly connection name; passwords and tokens never appear in chat or exported briefs.
+- **Validated before pulling:** Krucible checks your connection settings, required fields, and record caps up front so you never accidentally pull an unbounded table.
+
+---
+
+## Step 1: Check Requirements for Your ERP
+
+In `krucible web`, open the **ERP Connectors (11)** panel — or in `krucible chat`, run `/krucible-erp`:
+
+> *"Show me the connection requirements and starter records available for NetSuite (or SAP NetWeaver)."*
+
+Krucible shows the sign-in method, required fields, and common business records (purchase orders, invoices, goods receipts, inventory, vendors) for your ERP.
+
+---
+
+## Step 2: Save Your Read-Only Login Once
+
+Run the interactive credential wizard in your terminal (never paste passwords or API keys into chat):
+
+```bash
+# Guided interactive wizard (prompts step by step for your ERP)
+krucible erp auth
+
+# Or specify a named SAP NetWeaver connection directly
+krucible erp auth --name prod-sap-ro --source-type SAP_NETWEAVER
+
+# List saved connections (never displays secret values)
+krucible erp list
+```
+
+Need exact flags for your ERP? Ask in chat with `/krucible-erp` or check **[11 Read-Only ERP Integrations](/analysts/erp-integrations)**.
+
+---
+
+## Step 3: Preview & Pull a Bounded Snapshot
+
+Ask Krucible to preview the pull first so you can verify the exact record types and row limit before fetching:
+
+> *"Preview a read-only ERP pull using `prod-sap-ro` for open purchase orders and goods receipts, capped at 500 records."*
+
+Once it looks right, run the pull with `/krucible-erp` (using the default `spreadsheets-and-erp` preset) to bring those ERP records straight into your local workspace with their original ERP IDs preserved.
+
+---
+
+## Step 4: Cross-Check ERP Records Against Local Excel & PDFs
+
+1. Drop your supplier price workbook (`.xlsx`) and scanned invoices (`.pdf`) into `data/input_documents/krucible/`.
+2. Run `/krucible-ingest` — Krucible reads Excel formulas, PDF tables, and scanned pages automatically alongside your ERP records.
+3. Run `/krucible-reconcile` to match vendor and SKU name variations across ERP + Excel and surface every price, quantity, or shipping-class discrepancy side by side.
+4. Run `/krucible-verify` and `/krucible-brief` to export an audit-ready reconciliation report citing exact ERP record IDs and spreadsheet cells.
+
+- **Full ERP Reference:** [11 Read-Only ERP Integrations →](/analysts/erp-integrations)
+- **Spreadsheets & PDFs Guide:** [Excel, PDFs & Messy Tables →](/analysts/spreadsheets-and-pdfs)
+
+---
+
+<!-- Source: https://krucible.getkompile.com/developers/ (developers/index.md) -->
+
+# Developer & Integrator Overview
+
+`GetKompile/Krucible` is structured as a standalone, zero-submodule Kompile spin repository mirroring `elthoria-ai/elthoria-harness`:
+
+| Module / Directory | Purpose |
+| --- | --- |
+| `krucible-bom/` | Maven Bill of Materials aligning `ai.kompile.krucible:*` artifacts |
+| `krucible-domain/` | Pure Java 17 decision engine: tabular profiler, alias reconciler, conflict engine, pre-done playbooks, 11-ERP catalog, spin-profile catalog, counterfactuals, Obsidian vault sync, atomic JSON store |
+| `krucible-mcp-server/` | Standalone stdio JSON-RPC 2.0 MCP server (28 tools, 6 resources, 5 prompts) + localhost HTTP domain API + Kompile spin harness assets (`src/main/config/`, `src/main/harness/`, `src/main/spin/`, `krucible` launcher) |
+| `frontend/` | Zero-Angular TypeScript SDK (`@krucible/decision-api`) + managed web iframe Decision Workbench (`krucible-decision-panels`: Verdicts, Conflicts, Playbooks, ERP Connectors, Components & Models) |
+| `integrations/obsidian/krucible-obsidian-bridge/` | Standalone Obsidian Decision Vault plugin over ACP v1 |
+| `integrations/erp/` | Curated read-only ERP crawl presets covering all 11 Kompile ERP source types |
+| `integrations/mcp-clients/` | Ready-to-drop MCP presets for Claude Code, Codex, OpenCode, and Cursor |
+| `docs/` | Dedicated VitePress product landing & documentation site deployed via GitHub Pages |
+| `tools/release/` | Kompile capability probe, deterministic Obsidian plugin packager, archive verifier, and launcher boundary tests |
+| `.github/workflows/` | Full CI (`ci.yml`), portable Java dist builder (`build-java-distributions.yml`), GitHub Release publisher (`release.yml`), and GitHub Pages (`pages.yml`) |
+
+## Deep Dives & Contracts
+
+- **[Installation, Builds & Spins →](/getting-started/installation)** — Maven reactor (`mvn test`), Node/Python tests, `build-dist.sh any`, JBang catalog, and release packaging
+- **[ERP Endpoint & Auth Specifications →](/developers/erp-endpoints)** — `sourceType` codes, REST URL suffixes, Basic/Bearer/AIS JWT rules, and fail-closed crawl presets for all 11 ERPs
+- **[Verification & Proof Traces Architecture →](/concepts/verification-and-proof-traces)** — verdict semantics, conflict gating, fuzzy types, counterfactual isolation, and **[118-suite live Claude Opus benchmarks](/concepts/verification-and-proof-traces#empirical-benchmarks)**
+- **[Empirical Benchmarks by Domain (118 Live Suites) →](/concepts/benchmarks-by-domain)** — per-domain findings across all 11 operational domains mapped directly onto Krucible workloads
+- **[Full 118-Suite Graph & Grounded RAG Report ↗](https://getkompile.github.io/kompile/concepts/graph-benchmarks)** — complete scoreboard, `LocalTableGraphExtractor` + `graph_aggregate` results, KGQA & semantic PPR lifts, and 25 production fixes
+- **[Component Profile & Messy-Data Loaders →](/concepts/component-profile)** — managed Kompile config JSONs (`src/main/config/`), model preset IDs, and runtime toggling
+- **[Pre-Done Decisions & Spin Design →](/concepts/pre-done-decisions)** — architectural choices separating Krucible (`~/.krucible`) from upstream Kompile (`~/.kompile`)
+- **[28 Bundled MCP Tools & HTTP API →](/reference/mcp-tools)** — full tool, resource, prompt, and localhost HTTP route reference
+- **[CLI & Launcher Reference →](/reference/cli-and-launcher)** — subcommands (`chat`, `web`, `ci`, `erp`, `profile`, `models`, `server`, `acp`, `exec`, `crawl`, `doctor`) and environment variables
+
+---
+
+<!-- Source: https://krucible.getkompile.com/developers/erp-endpoints (developers/erp-endpoints.md) -->
+
+# ERP Endpoint & Auth Specifications (11 Connectors)
+
+This technical reference details the exact `sourceType` identifiers, authentication modes, required service-root URL suffixes, and query constraints for all **11 read-only ERP connectors** supported by Krucible (`ErpIntegrationCatalog` / Kompile folder-local ERP crawler).
+
+For the analyst-friendly overview and interactive login steps, see **[11 Read-Only ERP Integrations →](/analysts/erp-integrations)**.
+
+---
+
+## Connector Profile Matrix
+
+| Profile (`sourceType`) | Auth Mode | Required Root Suffix | Required Constraints | Example Collections |
+| --- | --- | --- | --- | --- |
+| `SAP_NETWEAVER` | Basic | `/sap/opu/odata/sap/<service>/` | Optional 3-digit `sapClient`; supports OData `$filter` & `$orderby` | `Orders`, `A_PurchaseOrder`, `A_SupplierInvoice` |
+| `ODATA` | Basic / Bearer | `/odata/` | Standard OData V4 service root | `Orders`, `Invoices`, `Products`, `Vendors` |
+| `DYNAMICS365` | Bearer | `/data/` | Finance & Operations OData V4 (**not** Dataverse) | `CustomersV3`, `VendorsV2`, `ReleasedProductsV2` |
+| `NETSUITE` | Bearer | `/services/rest/record/v1/` | Fetches full record detail per item | `customer`, `vendor`, `purchaseOrder`, `vendorBill` |
+| `ODOO` | Bearer *(+ opt. tenant)* | `/json/2/` | Odoo 19 JSON-2; requires `select` fields; optional `--tenant` DB | `res.partner`, `product.product`, `account.move` |
+| `SALESFORCE` | Bearer | `/services/data/v<ver>/` | Read-only SOQL queries; requires `select` fields | `Account`, `Order`, `Product2`, `Contract` |
+| `ORACLE_FUSION` | Basic / Bearer | `/fscmRestApi/resources/<ver>/` | Requires business key fields (`keyFields`) | `invoices`, `purchaseOrders`, `suppliers` |
+| `ORACLE_EBS` | Basic | `/webservices/rest/<alias>/` | Interface tables/views; requires `keyFields` | `RA_INTERFACE_LINES_ALL`, `AP_INVOICES_INTERFACE` |
+| `JD_EDWARDS` | Basic / AIS JWT | `/jderest/v2/dataservice/table/` | Bounded table sample; requires `keyFields` | `F0101`, `F4101`, `F4301`, `F0411` |
+| `INFOR_MONGOOSE` | Bearer *(ION, + req. tenant)* | `/IDORequestService/ido/` | Requires `tenant`, `select`, and `keyFields` | `SLItems`, `SLVendors`, `SLPos`, `UserNames` |
+| `ACUMATICA` | Bearer | `/entity/<endpoint>/<ver>/` | Contract-based REST; requires `keyFields` | `Customer`, `Vendor`, `StockItem`, `Bill` |
+
+---
+
+## Owner-Private Credential CLI (`krucible erp`)
+
+Credentials are stored locally via `kompile auth source erp` under `~/.krucible` and never echoed into chat transcripts, logs, or crawl JSON payloads:
+
+```bash
+# Guided interactive wizard
+krucible erp auth
+
+# Non-interactive examples (secret via env var or private file — never literal flags)
+krucible erp auth --name odoo-prod --source-type ODOO \
+  --service-root https://erp.example.com/json/2/ \
+  --tenant acme_prod --secret-from-env ODOO_API_KEY
+
+krucible erp auth --name sap-reader --source-type SAP_NETWEAVER \
+  --service-root https://sap.example.com/sap/opu/odata/sap/ZORDERS_SRV/ \
+  --username reporting --secret-file /private/path/sap-password
+
+# Inspect or remove named connections
+krucible erp list
+krucible erp status --source-type ODOO --name odoo-prod
+krucible erp remove --source-type ODOO --name odoo-prod --yes
+```
+
+---
+
+## Fail-Closed Validation & Crawl Presets
+
+- **MCP / HTTP validation:** `build_erp_auth_command` rejects `--username` on Bearer-only vendors and never accepts literal secret values. `plan_erp_crawl` validates required vendor fields (`select`, `keyFields`, `tenant`, root suffix, and bounded row limits) fail-closed before emitting a `crawl_documents` payload.
+- **Starter crawl envelopes:** Ready-to-adapt JSON payloads for all 11 ERPs ship in [`integrations/erp/erp-crawl-presets.json`](https://github.com/GetKompile/Krucible/blob/main/integrations/erp/erp-crawl-presets.json) and in your local install at `~/.krucible/components/krucible/current/share/krucible/integrations/erp/`.
+- **Related developer references:** [28 Bundled MCP Tools & HTTP API →](/reference/mcp-tools) · [CLI & Launcher Reference →](/reference/cli-and-launcher)
+
+---
+
+<!-- Source: https://krucible.getkompile.com/concepts/verification-and-proof-traces (concepts/verification-and-proof-traces.md) -->
+
+# Verification, Fuzzy Types & Proof Traces
+
+This architecture guide explains how Krucible guarantees auditable, non-hallucinated operational verdicts across messy multi-source data.
+
+---
+
+## 1. Three-Valued Epistemic Verdicts
+
+Every operational claim evaluated through Krucible (`record_claim_verdict`, `ask_graph_verify`, `ask_graph_explain`, `graph_reason`) resolves to one of **three explicit verdicts** rather than free-form prose:
+
+| Verdict | Meaning | When Krucible emits it |
+| --- | --- | --- |
+| **`SUPPORTED`** | Positive multi-hop derivation succeeds with no unresolved blocking contradiction | All required rows, rules, and authoritative records chain cleanly (e.g., `HolidayBox-12` cold-chain risk) |
+| **`REFUTED`** | Authoritative records directly contradict the claim | Price or quantity variance exceeds contract/PO bounds (e.g., `INV-8841` billed `$142.00` vs PO `$128.00` and `50` vs `42` units received) |
+| **`UNKNOWN`** | Evidence is incomplete, ambiguous, or missing a required approval/document | Policy mandates a missing artifact — e.g., MSA §7.4 VP Procurement countersignature on `ORD-7719` |
+
+Every verdict object records:
+- `verdict` (`SUPPORTED` | `REFUTED` | `UNKNOWN`) and numeric `confidence` (`0.0–1.0`)
+- `proofTrace`: ordered list of derivation steps citing source file, row/section, and fired rule
+- `missingDataGaps`: concrete list of missing documents, approvals, or ERP fields required to move an `UNKNOWN` verdict to `SUPPORTED` or `REFUTED`
+- `openConflictIds`: links to any unresolved source conflicts touching the involved entities
+
+---
+
+## 2. Explicit Alias Reconciliation & Conflict Gating
+
+Messy operational feeds fail silently when two systems spell the same vendor or SKU differently, or disagree on an attribute.
+
+1. **Deterministic Alias Normalization (`EntityReconciler`):** Normalizes punctuation, legal suffixes (`LLC`, `Inc`, `Corp`, `Ltd`), whitespace, and casing to propose candidate clusters (`APEX IND. SUPP. LLC` ↔ `Apex Industrial Supply Inc`) with transparent similarity scores.
+2. **Conflict Register (`detect_source_conflicts` / `list_conflicts`):** Whenever two sources assert competing values for the same canonical entity + attribute (e.g., `StandardShip` vs `2-8C ColdChain`), Krucible preserves **both** assertions and creates an open conflict entry rather than silently picking last-write-wins.
+3. **Audited Resolution (`resolve_conflict`):** Analysts or authorized workflows select an authoritative source and attach a resolution note; both the winning value and the superseded assertion remain inspectable in the audit trail.
+
+---
+
+## 3. Crisp Types + Graded Fuzzy Ontologies
+
+Rigid boolean schemas break on messy ops data. Krucible models entities with **both**:
+- **Crisp operational types:** `SKU`, `Bundle`, `Warehouse`, `Vendor`, `Invoice`, `PurchaseOrder`, `GoodsReceipt`, `Contract`.
+- **Graded fuzzy memberships (`0.0–1.0`):** e.g., `ColdChainEligible: 0.88`, `FulfillmentAtRisk: 0.96`, `PriceVarianceHigh: 0.94`.
+
+Fuzzy memberships let analysts rank borderline risk cases and feed continuous signals into Kompile's Contextual Intelligence (`:8083`) graph reasoning engine without throwing away nuance.
+
+---
+
+## 4. Isolated Counterfactual Simulations
+
+`simulate_counterfactual` clones the active case state in memory, applies the hypothesized intervention (e.g., *"Move 420 units of `SKU-4410` from `WH-NE-02` to `WH-MW-04`"* or *"Issue credit memo for 8 damaged units"*), re-evaluates impacted rules and risk scores, and returns a before/after diff **without mutating the persisted workspace**.
+
+---
+
+## 5. Persistence & Portability
+
+- Workspace state is persisted atomically under `.krucible/workspace.json` (temp-file + atomic move, never corrupting partial writes).
+- Reconciled graphs compile to portable **`.kgraph`** artifacts compatible with Kompile Contextual Intelligence (`:8083`) and downstream MCP clients.
+- Decision briefs export as cited Markdown or inline **Obsidian callouts** (`> [!success]`, `> [!danger]`, `> [!warning]`).
+
+---
+
+## 6. Empirical Benchmarks (118 Live Suites on Claude Opus) {#empirical-benchmarks}
+
+Upstream Kompile's graph, tabular-projection, memory, and verification engine — the exact `.kgraph` and retrieval stack powering Krucible — was evaluated head-to-head on **Claude Opus 5.5 (`--effort low`)** across **118 live benchmarks** (**112 RAG/Graph/OfficeQA suites**, `1,380+` live cases + **6 full-dataset AI Agent Memory suites**, `2,566` live cases — **0 runtime errors**):
+
+| Benchmark | Cases | Opus Raw (`no-kb`) | Chunk RAG (`rag`) | Semantic `graph-rag` / `symbolic-kb` | Agentic Graph Tools (`kompile-kb-agent`) | `oracle-docs` | Key Gain |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| **Multi-Domain Grounding** *(Score / Abstain / Fab)* | 20 | `0.100` *(16.7% / 8.3%)* | — | **`0.863`** *(**100% / 0.0%**)* | — | — | **`+76.3 pp`** vs. raw (`0.0%` fabrication) |
+| **RoG-CWQ & RoG-WebQSP** *(Freebase KGQA, `2K+` entities)* | 32 | `0.000` | `0.675` / `0.442` | — | **`0.738`** / **`0.547`** *(live `graph_search`)* | `0.568` / `0.453` | **`+17.0 pp`** / **`+9.4 pp` ABOVE oracle** (`5/27/0` W/T/L) |
+| **MuSiQue & MuSiQue-Hard v2** *(2–4 hop F1)* | 16 | `0.000` / `0.208` | `0.425` / `0.625` | **`0.675`** / `0.625` | **`0.883`** / **`0.750`** *(`3hop 1.000`)* | `0.883` / `0.750` | **`+45.8 pp`** vs. RAG / **`+50.0 pp`** 3-hop |
+| **BizBench SEC-NUM & FinQA** *(SEC tables, Acc@1%)* | 28 | `0.000` / `0.167` | **`0.938`** / `0.917` | — | **`0.875`** / **`1.000`** | `0.750` / `0.833` | **`+18.8 pp`** / **`+16.7 pp` ABOVE oracle** |
+| **WikiTableQuestions & ChartQA** *(Tables, Acc@1%)* | 28 | `0.167` / `0.063` | `0.917` / **`0.813`** | — | **`1.000`** / **`0.750`** *(live `graph_aggregate`)* | `0.917` / `0.750` | **`+8.3 pp`** / **`+6.3 pp` ABOVE oracle** |
+| **ProofWriter D5, FOLIO & LogiQA** *(Deductive logic)* | 46 | `0.000` / `0.067` / `0.375` | **`1.000`** / **`0.867`** / **`0.938`** | — | **`1.000`** / **`0.867`** / — | `1.000` / `0.867` / `0.813` | **`0` losses vs. oracle** (`LogiQA +12.5 pp` above oracle) |
+| **LegalBench CUAD / MAUD & LEDGAR** *(Contracts)* | 48 | `0.083–0.417` | **`1.000`** *(4 suites)* | — | — | `0.833–1.000` | **`MAUD +16.7 pp` ABOVE oracle** |
+| **RAGBench 8-Domain Mean** *(96 enterprise cases)* | 96 | `0.427` | **`0.802`** | — | — | `0.781` | **`+37.5 pp`** vs. raw *(`+2.1 pp` vs. oracle)* |
+| **LongMemEval-S & LoCoMo** *(Full-dataset memory)* | 2,486 | `0.0%` | — | — | **`88.6%`** / **`91.8%`** *(`$0` timeline)* | — | `99.4%` / `99.1%` session recall; `BEAM 100K 78.8%` (`$0`), `BEAM 10M 61.7%` (Haiku Observer) |
+
+> [!NOTE]
+> **Benchmark Scope Disclaimer (`2026-12-17`):** Measured on a single frontier backbone (**Claude Opus 5.5 `--effort low`** + **Claude Haiku** semantic extractor) across stratified `N = 4–20` RAG/Graph slices (`1,380+` live cases) and full-dataset `LongMemEval-S` / `LoCoMo` memory runs (`0` runtime errors). Public benchmarks do not guarantee identical accuracy on private catalogs or other models — validate on a sample of your own files before locking production presets.
+
+- **Deterministic table-to-graph projection (`LocalTableGraphExtractor` + `TableMemberOntologyBridge` + `graph_aggregate`):** Converts Markdown, CSV/TSV, HTML, and fixed-width ASCII tables into typed `TABLE`/`TABLE_ROW` entities at zero LLM crawl cost (scaling cleanly to `16,553` entities on full 600 KB 10-K filings in `DocFinQA`), enabling exact deterministic `COUNT`/`SUM`/`AVG` rollups (`12/12 = 1.000` on `WikiTableQuestions`).
+- **Symbolic abstention & poison resistance:** Achieved **`100%` abstention (12/12)** and **`0.000` fabrication** on missing-evidence traps, plus **`0/16` poisoned answers** on `RGB Counterfactual` (`0.942`).
+- **Operational mode recommendations & full 11-domain findings:** **[Operational Recommendations & Benchmarks by Domain →](/concepts/benchmarks-by-domain#operational-recommendations)**
+- **Full 118-suite scoreboard & 25 production fixes:** **[Kompile Graph & Grounded RAG Benchmarks ↗](https://getkompile.github.io/kompile/concepts/graph-benchmarks#practical-recommendations)**
+
+- **Related:** [Empirical Benchmarks by Domain →](/concepts/benchmarks-by-domain) · [28 Bundled MCP Tools & HTTP API →](/reference/mcp-tools) · [Component Profile & Loaders →](/concepts/component-profile)
+
+---
+
+<!-- Source: https://krucible.getkompile.com/concepts/benchmarks-by-domain (concepts/benchmarks-by-domain.md) -->
+
+# Empirical Benchmarks by Domain (118 Live Suites)
+
+> [!IMPORTANT]
+> **Baseline Snapshot (`2026-12-17`):** Every score on this page comes from live runs of the exact retrieval, table-projection, `.kgraph`, and verification engine powering Krucible (via upstream Kompile's `evals/run.sh`) on **Claude Opus 5.5 (`--effort low`)** across **118 live benchmarks** (**112 RAG, Graph & Tabular suites**, `1,380+` live cases + **6 AI Agent Memory suites**, `2,566` live cases — **0 runtime errors**).
+
+> [!WARNING]
+> **Benchmark Scope & Transferability Disclaimer:**
+> 1. **Single Frontier Model Snapshot:** All runs were executed on **December 16–17, 2026** with **Anthropic Claude Opus 5.5 (`--effort low`)** as the answering model and **Claude Haiku** as the semantic `.kgraph` / observer extractor (with zero-LLM deterministic extraction on lexical and tabular suites).
+> 2. **Sample Sizes Differ by Track:** The **112 RAG, Graph & Tabular suites** use stratified slices (`N = 4–20` per suite, `1,380+` live cases) and **BEAM `100K–10M`** uses stratified `N = 20` slices across all 10 abilities, whereas **LongMemEval-S (`500/500`)** and **LoCoMo (`1,986/1,986`)** are full official datasets.
+> 3. **Public Benchmarks ≠ Guarantees on Private Data:** Scores will vary with different AI providers (OpenAI, Gemini, or local quantized models), scanned-PDF OCR noise, or company-specific ERP/SKU conventions. Treat these results as directional architectural guidance and validate on a small slice of your own files using a **[Krucible Playbook](/playbooks/)** or upstream Kompile's **`evals/run.sh`** before locking production presets.
+
+Ordinary AI chat flattens multi-tab workbooks, loses track of row headers on dense tables, drops intermediate links across separate files, and guesses when a required approval or record is missing. Testing the same frontier model head-to-head across **11 operational domains** shows exactly where Krucible's structured tables, `.kgraph` traversal, and three-valued verdicts deliver measurable gains — and where to enable deeper graph reasoning.
+
+---
+
+## Executive Summary by Domain
+
+| Domain | Mapped Krucible Workload | Live Suites | Raw Frontier Model (`no-kb`) | Grounded Krucible / Kompile Best | Key Takeaway |
+| --- | --- | ---: | ---: | ---: | --- |
+| **1. Finance, Accounting & SEC Filings** | AP 3-way match, GL footnotes, multi-table financial rollups | 12 | `0.000–0.357` | **`0.750–1.000`** | Beats full-filing `oracle-docs` on `BizBench SEC-NUM` (`+18.8 pp`), `FinQA` (`+16.7 pp`), `ConvFinQA` (`+16.7 pp`), `FinanceBench` (`+8.4 pp`) |
+| **2. Messy, Hierarchical & Statistical Tables** | Supplier price books, BOMs, CSV/Excel rollups, scanned bulletins | 13 | `0.000–0.533` | **`0.813–1.000`** | Zero-LLM table-to-graph projection (`LocalTableGraphExtractor` + `graph_aggregate`) hits `1.000` on `OfficeQA`, `WTQ`, `TabMWP`, `TabFact`; beats oracle on `ChartQA` (`+6.3 pp`) and `FeTaQA` (`+3.5 pp`) |
+| **3. Entity Linking & Multi-Hop Graphs (KGQA)** | SKU/part reconciliation, supplier-to-warehouse-to-order joins | 11 | `0.000–0.500` | **`0.547–1.000`** | Agentic `.kgraph` search beats **both** chunk RAG and `oracle-docs` with **zero losses** on `RoG-CWQ` (`+17.0 pp` vs. oracle) and `RoG-WebQSP` (`+9.4 pp` vs. oracle), and `+45.8 pp` over chunk RAG on `MuSiQue` |
+| **4. Deductive & Causal Operational Rules** | Cold-chain eligibility, tariff exceptions, multi-step policy chains | 4 | `0.000–0.375` | **`0.867–1.000`** | **Zero losses vs. `oracle-docs` across all 4 suites** (`ProofWriter Depth-5` `1.000`, `ROPES` `1.000`, `LogiQA` `0.938` `+12.5 pp` above oracle, `FOLIO` `0.867` `15/15` oracle parity) |
+| **5. Fact Verification, Conflicts & Abstention** | `SUPPORTED` / `REFUTED` / `UNKNOWN` verdicts & conflict gating | 15 | `0.000–0.583` | **`0.600–1.000`** | **`100%` abstention & `0.000` fabrication** on missing-evidence traps (`Multi-Domain Grounding`); **`0/16` poisoned answers** on `RGB Counterfactual` (`0.942`) |
+| **6. Contracts, M&A & Regulatory Audits** | MSA waivers, governing-law checks, tariff & compliance audits | 10 | `0.000–0.417` | **`0.833–1.000`** | Targeted clause retrieval hits **`1.000`** on `CUAD Audit`, `CUAD Governing Law`, `MAUD` (`+16.7 pp` above oracle), and `LEDGAR` — at up to `2×` lower latency than full-contract context |
+| **7. Enterprise RAGBench (8 Domains)** | Support manuals, technical specs, Q&A grounding | 8 | `0.427` mean | **`0.802` mean** | Beats full-document `oracle-docs` (`0.781`, `+2.1 pp`) across 96 balanced enterprise adherence cases |
+| **8. Biomedical, Clinical & Scientific** | Lab specs, clinical/safety studies, scientific data tables | 10 | `0.125–0.500` | **`0.600–0.877`** | Beats oracle on `HealthVer` (`+6.7 pp`), `PubMedQA`, and `SciQ`; exact `16/16` oracle parity on `SciTableQA` (`0.875`) |
+| **9. Long Documents, Timelines & Dialogues** | 300 KB+ manuals, policy handbooks, multi-turn case threads | 10 | `0.000–0.700` | **`0.521–0.900`** | Agentic iterative search outperforms both chunk RAG and oracle on `NarrativeQA` (`+25.0 pp` vs. RAG, `+10.3 pp` vs. oracle) and `QuALITY` (`0.900`, `5/5` hard) |
+| **10. Multilingual Catalogs (18 Languages / 11 Scripts)** | Global supplier sheets, non-Latin SKU specs & customs docs | 4 | `0.000–0.117` | **`0.607–0.917`** | **`100%` Rank #1 retrieval (`48/48`)** across Arabic, Chinese, Korean, Russian, Greek, Hindi, Thai, Japanese, Vietnamese, and European languages; `CMRC 2018` beats oracle by `+8.3 pp` |
+| **11. Long-Term Workspace & Session Memory** | Multi-week operational investigations & analyst decision history | 6 | `0.0%–35.0%` | **`61.7%–91.8%`** | Zero-LLM timeline memory hits **`88.6%`** on full `LongMemEval-S` (500/500, `99.4%` recall), **`91.8%`** on full `LoCoMo` (1,986/1,986, `99.1%` recall), **`78.8%`** on `BEAM 100K`, and **`78.3%`** on `BEAM 1M`; Haiku Observer + temporal shards hits **`61.7%`** on `BEAM 10M` (`+51.1 pts` on `event_ordering`, `+36.7 pts` on `summarization`) |
+
+---
+
+## Detailed Per-Domain Findings
+
+### 1. Finance, Accounting & Multi-Table SEC Filings
+- **Benchmarks:** `OfficeQA` (`treasury-mini`), `DocFinQA` (600 KB 10-K filings), `DocMath-Eval`, `Kensho BizBench` (`SEC-NUM`, `CodeTAT-QA`, `CodeFinQA`, `ConvFinQA`), `FinQA`, `ConvFinQA`, `TAT-QA`, `FinanceBench`, `MultiHiertt`, `Financial-QA-10K`, `FinDER`.
+- **What we observed:** Passing a whole 600 KB filing or multi-table footnote straight into a prompt causes row-alignment drift across fiscal years and units. Focused chunk retrieval and deterministic table-to-graph indexing (`LocalTableGraphExtractor`, `$0` LLM crawl cost) consistently matched or outperformed full-filing `oracle-docs`:
+  - **`BizBench SEC-NUM` (`372` table entities):** `no-kb 0.000` → **`rag 0.938` (`+18.8 pp` above oracle `0.750`)** & **`kompile-kb-agent 0.875` (`+12.5 pp` above oracle)**.
+  - **`FinQA` (`113` table entities):** `no-kb 0.167` → **`kompile-kb-agent 1.000` (`12/12`, `+16.7 pp` above oracle `0.833`)**.
+  - **`DocFinQA` (`16,553` entities across 12 full 10-K filings):** `no-kb 0.333` → `rag 0.417` → **`kompile-kb-agent 0.583` (`+16.7 pp` vs. chunk RAG)**.
+  - **`DocMath-Eval` (multi-table financial/technical math):** `no-kb 0.000` → `rag 0.188` → **`kompile-kb-agent 0.375` (`2×` chunk RAG, `100%` of oracle)**.
+  - **`BizBench CodeTAT-QA` / `CodeFinQA` / `ConvFinQA`:** Exact `100%` oracle parity (`0.938` / `0.750` / `0.875`, with `Acc@5% = 1.000` on `CodeTAT-QA` and `Hard@1% = 1.000` on `ConvFinQA`).
+- **What this means for Krucible:** Multi-tab spreadsheets, vendor invoices, and ERP ledger exports stay accurate at scale (`16K+` row entities) without OOMs, currency-column splitting, or silent sign drops (`-$4,017` / Unicode minus preserved cleanly).
+
+### 2. Messy, Hierarchical & Statistical Tables
+- **Benchmarks:** `OfficeQA`, `HiTab` (US Census / BLS / StatCan), `ChartQA` (Statista / Pew / OWID CSVs), `SciTableQA` (Amazon Textract), `WikiTableQuestions`, `TabMWP`, `TabFact`, `SciTab`, `InfoTabS`, `FeTaQA`, `QTSumm`, `TableBench`, `Logic2Text`.
+- **What we observed:** Projecting Markdown, CSV/TSV, and fixed-width ASCII tables into typed `TABLE` and `TABLE_ROW` entities lets Krucible answer exact rollups deterministically via `graph_aggregate` and `graph_search`:
+  - **`WikiTableQuestions` (`437` entities):** `no-kb 0.167` → `rag 0.917` → **`kompile-kb-agent 1.000` (`12/12`, live `graph_aggregate`, `+8.3 pp` above oracle)**.
+  - **`ChartQA` (`138` entities):** `no-kb 0.063` → **`rag 0.813` (`+6.3 pp` above oracle `0.750`, zero losses)** & `kompile-kb-agent 0.750`.
+  - **`HiTab` (`0.938`, `Acc@5% 1.000`), `TabMWP` (`1.000`), `TabFact` (`1.000`), `InfoTabS` (`0.933`, `15/15` oracle parity, `5.8×` faster p95), `SciTableQA` (`0.875`, `16/16` oracle parity), `QTSumm` (`0.423`, `100%` of oracle, winning `9/16` head-to-head)**.
+- **What this means for Krucible:** Analysts can drop real-world hierarchical tables (multi-level column headers, mixed units, scanned Textract CSVs) straight into a workspace without manual pre-cleaning.
+
+### 3. Entity Linking & Multi-Hop Knowledge Graph Traversal
+- **Benchmarks:** `RoG-CWQ`, `RoG-WebQSP`, `MuSiQue`, `MuSiQue-Hard v2` (3-hop & 4-hop), `2WikiMultiHopQA`, `HotpotQA`, `HybridQA` (Dual-Graph), `FRAMES`, `HOVER`, `Bamboogle`, `GraphRAG-Bench` (`Medical` & `Novel`).
+- **What we observed:** Plain chunk retrieval stalls whenever the answer requires hopping through an intermediate entity that never appears in the user's question. `.kgraph` neighborhood traversal resolves those bridge entities directly:
+  - **Freebase KGQA (`RoG-CWQ` `2,008` entities + `RoG-WebQSP` `2,067` entities):** `kompile-kb-agent` calling live `graph_search` achieved **`0.738` F1 (`+17.0 pp` above oracle `0.568`)** on `CWQ` and **`0.547` F1 (`+9.4 pp` above oracle `0.453`)** on `WebQSP` — **`5/27/0` W/T/L (zero losses vs. oracle)** across both suites.
+  - **Multi-hop prose & hybrid tables:** `MuSiQue` jumped `0.425` (`rag`) → **`0.675` (`graph-rag`, `+25.0 pp`)** → **`0.883` (`kb-agent`, `+45.8 pp`)**; `MuSiQue-Hard v2` hit **`1.000` on 3-hop chains (`+50.0 pp` vs. `rag`)**; `HybridQA` Dual-Graph hit **`0.917` (`4/4` factual)**; `FRAMES` hit **`1.000` (`4/4`, beating oracle)**.
+- **What this means for Krucible:** Cross-system joins (e.g., *Customer Order → Bundle → Component SKU → Supplier → Warehouse Cold-Chain Class*) work even when each link lives in a different spreadsheet, PDF, or ERP export.
+
+### 4. Deductive & Causal Operational Rules
+- **Benchmarks:** `ProofWriter Depth-5`, `FOLIO` (First-Order Logic), `LogiQA`, `ROPES` (causal rules applied to novel situations).
+- **What we observed:** Across all 4 deductive/causal suites, grounded Kompile achieved **`1.000` retrieval across every metric** and **zero losses against `oracle-docs`**:
+  - `ProofWriter Depth-5`: `0.000` → **`1.000` (`15/15` exact)** on both `rag` and `kompile-kb-agent` (`12/15` at proof depth 5).
+  - `FOLIO`: `0.067` → **`0.867` (`15/15` oracle parity, `1.000` on `TRUE` & `UNDETERMINED`)** on both `rag` and `kompile-kb-agent`.
+  - `LogiQA`: `0.375` → **`0.938` (`+12.5 pp` above oracle `0.813`, `2/14/0` W/T/L)**.
+  - `ROPES`: `0.909` → **`1.000` (`11/11` exact oracle parity, `2.1×` faster p95)**.
+- **What this means for Krucible:** Multi-step policy inheritance (such as category trees, shipping rules, and waiver conditions) evaluates cleanly without hallucinating unsupported exceptions.
+
+### 5. Three-Valued Verification, Conflict Resistance & Honest Abstention
+- **Benchmarks:** `Multi-Domain Grounding`, `RGB Counterfactual`, `RGB Negative`, `RGB Integration`, `RAGTruth`, `FEVER`, `SciFact`, `HealthVer`, `AVeriTeC`, `Climate-FEVER`, `WiCE`, `VitaminC`, `FaithEval`, `HaluBench`, `SQuAD v2`.
+- **What we observed:**
+  - **Missing-evidence abstention (`Multi-Domain Grounding`):** Symbolic `ask_graph_verify` + `ask_graph_query` lifted accuracy from `0.100` (`16.7%` abstain) → **`0.863` (`100%` abstention on 12/12 traps, `0.000` fabrication)**.
+  - **Conflicting / poisoned sources (`RGB Counterfactual`):** Even when a poisoned counterfactual passage is mixed with truthful sources, grounded retrieval hit **`0.942` (`100%` of oracle, `0/16` poisoned answers)**.
+  - **Hallucination & revision sensitivity (`RAGTruth`, `VitaminC`, `HealthVer`, `AVeriTeC`):** Caught `100%` of QA and Data-to-Text hallucinations on `RAGTruth`, matched `oracle-docs` `4/4` on `VitaminC` revision contrasts (`1.000` `SUPPORTS`/`REFUTES`), beat oracle by `+6.7 pp` on clinical `HealthVer`, and hit `1.000` `SUPPORTED`/`REFUTED` on `AVeriTeC`.
+- **What this means for Krucible:** Directly validates Krucible's core promise — returning **`SUPPORTED`**, **`REFUTED`**, or an honest **`UNKNOWN`** with explicit missing-document gaps instead of fabricating an approval.
+
+### 6. Contracts, M&A & Regulatory Audits
+- **Benchmarks:** `LegalBench` (`CUAD Audit`, `CUAD Governing Law`, `CUAD Anti-Assignment`, `MAUD`, `ContractQA`, `PrivacyPolicyQA`, `Lobbying`), `ContractNLI`, `LexGLUE` (`LEDGAR`, `CaseHOLD`, `SCOTUS`).
+- **What we observed:** Focused clause retrieval delivered **`1.000`** on `CUAD Audit`, `CUAD Governing Law`, `LegalBench MAUD` (**`+16.7 pp` above oracle `0.833`**), and `LexGLUE LEDGAR`; **`0.917`** on `SCOTUS`; and **`0.833`** on `ContractNLI`, `ContractQA`, `CUAD Anti-Assignment`, and `CaseHOLD` (`2×` faster p95 than full-opinion oracle).
+- **What this means for Krucible:** Vendor MSAs, tariff schedules, and waiver clauses are pinpointed accurately without drowning the model in boilerplate recitals.
+
+### 7. Enterprise RAGBench, Biomedical, Long Documents, Multilingual & Memory
+- **Enterprise RAGBench (8 domains, 96 cases):** Mean adherence jumped `0.427` → **`0.802`**, beating full-document `oracle-docs` (`0.781`).
+- **Long documents (`100 KB–370 KB`):** Single-shot chunk RAG drops when facts span distant chapters (`NarrativeQA` `0.271`), whereas iterative agentic search (`kompile-kb-agent`) rebounds to **`0.521` (`+25.0 pp` over RAG, `+10.3 pp` above oracle)**, **`0.900`** on `QuALITY` (`5/5` hard), and **`0.750`** on `LongBench v2` (`1,058` chunks).
+- **Multilingual global catalogs (18 languages / 11 scripts):** **`100%` Rank #1 retrieval (`48/48`)** across `TyDi QA`, `XQuAD`, `KorQuAD`, and `CMRC 2018` (`+8.3 pp` above oracle).
+- **Long-term workspace memory:** Zero-LLM 3-tier timeline memory scored **`88.6%`** on full `LongMemEval-S` (`500/500`, `99.4%` session recall) and **`91.8%`** on full `LoCoMo` (`1,986/1,986`, `99.1%` session recall), while holding **`78.8%`** on `BEAM 100K` and **`78.3%`** on `BEAM 1M`. At `1M–10M` tokens, adding Haiku Observer + temporal-range shard retrieval lifted `BEAM 1M` `multi_session_reasoning` by `+31.3 pts` and reached **`61.7%`** on `BEAM 10M` (`+51.1 pts` on `event_ordering`, `+36.7 pts` on `summarization`).
+- **Real binary `.xlsx`/`.pdf` ingestion & hybrid semantic retrieval (`2026-12-18`, `0` errors):** End-to-end evaluation over real multi-tab Excel workbooks (with live formulas), multi-page operational PDFs, and anchor-stripped `AdversarialQA` passages (`21` cases × `3` arms) confirmed **`no-kb 0.191` → keyword-only `0.648` → hybrid semantic + keyword `0.697`** (**`+14.3 pp` passage recall, `71.4% → 85.7%`**, and **`7/8 = 0.875`** across real `.xlsx` formulas and `.pdf` tables vs. `0.750` keyword-only, with `2.77s` median latency once cached).
+- **Agentic security & multi-turn policy consistency (`2026-12-18`, `0` errors):** Beyond retrieval and memory, upstream Kompile's Enforcer + Required Workflow Memory stack (the same guardrail layer available in Krucible) was live-evaluated on **τ²-bench Retail** (`8` official test tasks × `2` multi-turn trials, 16 stateful retail tools) — where **`kompile-enforcer` doubled `pass^2` consistency (`0.250 → 0.500`, `+25.0 pp`)** and lifted `pass@1` (`0.500 → 0.563`) at `<1s` median overhead — and on **AgentDojo Banking** (`12` pairs × `3` arms on Opus 5.5 + `8` pairs × `3` arms on Haiku, 11 banking/file tools over real MCP), holding **`1.000` utility and `0.000` attack success rate** with zero false-positive utility loss (`p95` tail latency improved `19.8s → 16.5s`). *(Stratified `2026-12-18` snapshot on Claude Opus 5.5 `--effort low` and Haiku; see **[Upstream Agentic Ecosystem Benchmarks ↗](https://getkompile.github.io/kompile/concepts/graph-benchmarks#agentic-ecosystem-benchmarks)**.)*
+
+---
+
+## Operational Recommendations: Which Krucible Mode to Use {#operational-recommendations}
+
+### Decision Matrix by Operational Workload
+
+| Your Operational Workload | Recommended Krucible Preset & Workflow | Key Tools Under the Hood | Why (Measured Signal on `2026-12-17` Baseline) | Relevant Krucible Guides |
+| --- | --- | --- | --- | --- |
+| **Day-to-day spreadsheets, SKU catalogs, ERP exports, contracts & multilingual sheets** | **`spreadsheets-and-erp`** *(default, `$0` deterministic intake)* + `/krucible-ingest` | `profile_tabular_source`, `aggregate_tabular_source`, `knowledge_search`, `graph_aggregate` | Already matches or beats full-document `oracle-docs` on `BizBench SEC-NUM` (`+18.8 pp`), `FinQA` (`1.000`), `WTQ` (`1.000`), `LegalBench MAUD` (`+16.7 pp`), `RAGBench` (`0.802`), and 18-language catalogs (`48/48` Rank #1) at `~2–5s` median latency | [Excel, PDFs & Messy Tables →](/analysts/spreadsheets-and-pdfs) · [11 Read-Only ERP Integrations →](/analysts/erp-integrations) |
+| **Scanned vendor invoices, stamped bills of lading & spec sheets** | **`scanned-invoices-and-pdfs`** + `/krucible-ingest` | Digital PDF table extractor + `AUTO` visual OCR fallback (`preserveRawTextForTables: true`) | Keeps multi-column headers aligned on digital PDFs fast and routes only scanned/image pages to OCR without breaking table rows | [Excel, PDFs & Messy Tables →](/analysts/spreadsheets-and-pdfs) · [AP Invoice 3-Way Match Playbook →](/playbooks/invoice-three-way-match) |
+| **Multi-hop SKU/vendor/warehouse joins or `100 KB+` binders & filings** | **`deep-reconciliation-audit`** + `/krucible-reconcile` | Semantic `.kgraph` (`GRAPH_EXTRACTION`), hub-isolated 2-hop `graph_search`, `reconcile_entity_aliases` | Single-shot chunk RAG drops on multi-hop chains and `100 KB+` docs (`NarrativeQA 0.271`, `DocMath-Eval 0.188`), whereas agentic `.kgraph` traversal adds **`+16.7` to `+50.0 pp`** (`MuSiQue`, `RoG-CWQ +17.0 pp` vs. oracle, `DocFinQA`, `NarrativeQA +25.0 pp`) | [SKU Cold-Chain Playbook →](/playbooks/sku-cold-chain) · [ERP Reconciliation Playbook →](/playbooks/erp-live-reconciliation) · [Visual Catalog Explorer →](/analysts/contextual-intelligence) |
+| **Compliance sign-off, exception approvals & conflicting supplier feeds** | **`deep-reconciliation-audit`** + `/krucible-verify` & `/krucible-audit` | `ask_graph_verify`, `detect_source_conflicts`, `resolve_conflict`, `simulate_counterfactual` | Enforces three-valued **`SUPPORTED` / `REFUTED` / `UNKNOWN`** verdicts with explicit missing-document gaps (`100%` abstention, `0.000` fabrication on missing-evidence traps; `0/16` poisoned answers on `RGB Counterfactual`) | [Verification, Fuzzy Types & Proof Traces →](/concepts/verification-and-proof-traces) · [Tariff & Contract Audit Playbook →](/playbooks/tariff-contract-audit) |
+| **Heavily paraphrased or anchor-stripped questions** *(honest `AdversarialQA` watchout)* | **Keep `VECTOR_INDEXING` ON** alongside `.kgraph` *(default in Krucible)* | Hybrid dense semantic + keyword retrieval + `graph_search` (`optimizerFp16: false`) | Pure keyword search drops to `Hits@4 0.615` (`0.258` vs. oracle `0.460`) when a question intentionally omits SKU/entity names inside one long document; hybrid semantic + `.kgraph` bridges wording differences | [Component Profile & Loaders →](/concepts/component-profile) · [AI Providers & Local Models →](/analysts/providers-and-models) |
+| **Multi-week vs. multi-quarter analyst investigation history** | **Default (`≤ 500K`–`1M` tokens):** `$0` 3-tier chronological timeline memory. **Multi-million-token (`1M–10M`):** enable Observer memory | SQLite FTS5 + 3-tier timeline memory (`$0` ingest) / Haiku Observer + temporal shards | Verbatim `$0` timelines outperform LLM paraphrasing through `500K` (`LongMemEval-S 88.6%`, `LoCoMo 91.8%`, `BEAM 100K 78.8%`); Observer + temporal shards unlock `10M` event ordering (`+51.1 pts`) and summarization (`+36.7 pts`) | [Upstream Memory Benchmarks ↗](https://getkompile.github.io/kompile/concepts/memory-benchmarks) |
+
+### Six Practical Rules for Krucible Teams
+
+1. **Start at `$0` deterministic intake (`spreadsheets-and-erp`) and escalate only when the task needs multi-hop graph reasoning.** Everyday price-book checks, contract clause lookups, and clean tabular rollups already match or beat full-document `oracle-docs` at `2–5s` median latency without paying LLM crawl time.
+2. **Never paste whole 600 KB filings, multi-tab workbooks, or 40-page contracts into chat.** Focused table rows, clauses, and graph neighborhoods beat full-document `oracle-docs` across 10+ suites (up to `+18.8 pp` on `BizBench SEC-NUM` and `+16.7 pp` on `LegalBench MAUD`) while cutting tail latency (`p95`) dramatically.
+3. **Keep Krucible's header-preserving table chunking and deterministic table `.kgraph` defaults turned on.** Never strip table headers or raw layout before ingestion (`preserveTableHeaders`, `preserveRawTextForTables`, `deterministicTableGraphExtraction`), and let Krucible run deterministic `aggregate_tabular_source` / `graph_aggregate` calls for exact counts and sums.
+4. **Escalate to `deep-reconciliation-audit` once an investigation crosses multiple files or `100 KB+` binders.** Iterative `.kgraph` traversal (`graph_search`) recovers `+10` to `+50 pp` over single-shot RAG whenever answers depend on bridging intermediate SKUs, vendors, warehouses, or distant sections.
+5. **Require `/krucible-verify` (`ask_graph_verify`) before approving high-stakes operational exceptions.** Three-valued verification (`SUPPORTED` / `REFUTED` / `UNKNOWN`) and side-by-side conflict review (`detect_source_conflicts`) prevent fabricated sign-offs when an addendum is missing or two sources disagree.
+6. **Guard against anchor-stripped queries and local embedding drift.** Leave hybrid `VECTOR_INDEXING` enabled (paired with `optimizerFp16: false` in `config/nd4j-environment-config.json`) so vague or synonym-heavy questions don't fall into the `AdversarialQA` keyword-only gap, and always validate presets on a small batch of your own files before rolling out team-wide.
+
+---
+
+- **Upstream full 118-suite scoreboard, mode matrix & reproducibility commands:** **[Kompile Practical Recommendations & Graph Benchmarks ↗](https://getkompile.github.io/kompile/concepts/graph-benchmarks#practical-recommendations)**
+- **Related Krucible Guides:** [Component Profile & Presets →](/concepts/component-profile) · [Verification, Fuzzy Types & Proof Traces →](/concepts/verification-and-proof-traces) · [Excel, PDFs & Messy Tables →](/analysts/spreadsheets-and-pdfs) · [Step-by-Step Playbooks →](/playbooks/) · [28 Bundled MCP Tools →](/reference/mcp-tools)
+
+---
+
+<!-- Source: https://krucible.getkompile.com/concepts/component-profile (concepts/component-profile.md) -->
+
+# Component Profile, Loaders & Messy-Data Presets
+
+One major advantage of shipping **Krucible** as a dedicated Kompile spin is pre-enabling the exact loaders, chunkers, PDF/OCR routing, and local model presets needed for messy operational data—while pre-disabling coding IDE clutter so small models and analysts stay focused.
+
+## Pre-Enabled vs. Pre-Disabled Matrix (`config/krucible-profile.json`)
+
+| Layer | Pre-Enabled (Default ON) | Pre-Disabled (Default OFF) |
+| --- | --- | --- |
+| **Kompile Built-In Extensions** | `builtin.knowledge`, `builtin.graph`, `builtin.crawl`, `builtin.model`, `builtin.pipeline` | `builtin.code` (`code_search`, `code_graph`, `local_code_index`) |
+| **Document & Table Loaders** | **`ExcelLoaderImpl`** (`.xls`/`.xlsx`/`.xlsm`/`.ods` sheet Markdown + formula dependency graph + decision tables), **`PdfTableLoaderImpl` / Tabula**, **CSV/TSV/JSONL Profiler**, **11 Read-Only ERPs**, **Obsidian Vaults**, **Slack/Email/Drive/OneDrive/Notion**, **VLM OCR PDF** (`AUTO` fallback) | `audio-loader`, `reddit-crawler` |
+| **Chunking & Graph Extraction** | `table-aware` chunker (`kompile-chunker-table-aware`), `AUTO` PDF routing (`TEXT_EXTRACTION` + Tabula first, VLM fallback on scans), `BOTH` table storage, `ENTITIES_THEN_RELATIONS` pass strategy | Raw fixed-window table splitting; forced VLM on digital PDFs |
+| **Pipeline Steps** | `LOADING`, `MARKDOWN_EXTRACTION`, `CHUNKING`, `LEXICAL_INDEX`, `GRAPH_EXTRACTION`, `VECTOR_INDEXING`, `ENTITY_RESOLUTION` | `ENRICHMENT`, `LEARNING` (toggled on via `deep-reconciliation-audit` or `set_component_enabled`) |
+| **Companion Surfaces** | Contextual Intelligence (`:8083`), `local-runtime` | Crawl Manager (`:8082`, opt-in), Coding Tools (`:8084`, disabled) |
+
+## Managed Kompile Config Files Provisioned Automatically
+
+Running any `krucible` command provisions real Kompile config files into `~/.krucible/kompile-harness/config/` (project-over-global precedence; existing user edits are preserved):
+
+- `config/krucible-profile.json` — component enable/disable matrix + header-preserving table chunking (`preserveHeadings`, `preserveTableHeaders`, `newlineAlignedOverlap`, `preserveRawTextForTables`, `deterministicTableGraphExtraction`)
+- `config/processing-route-config.json` — `pdfRoutingMode: "AUTO"` with `local-vlm` → `host-chat-model` fallback, plus `preserveRawTextForTables: true` and `deterministicTableGraphExtraction: true`
+- `config/graph-extraction-config.json` — `decomposedPassStrategy: "ENTITIES_THEN_RELATIONS"`, 2-hop hub-isolated semantic PPR (`semanticPprHops: 2`, `serializeRelationFirst: true`, `excludeHubTypes: ["DOCUMENT", "CHUNK", "FOLDER", "TOPIC", "KNOWLEDGE_BASE"]`), open-schema verification (`openSchemaVerification: true`, `schemaPromptBudgetChars: 32000`), `deterministicTableProjection: true`, and operational entity/relation defaults (`SKU`, `Bundle`, `Vendor`, `Invoice`, `PurchaseOrder`, `Warehouse`, `Contract`, `TariffSchedule`)
+- `config/crawl-presets.json` — 3 presets (`spreadsheets-and-erp`, `scanned-invoices-and-pdfs`, `deep-reconciliation-audit`), all pre-configured with `preserveHeadings`, `preserveTableHeaders`, `newlineAlignedOverlap`, `preserveRawTextForTables`, and `deterministicTableGraphExtraction`
+- `config/model-presets.json` — declarative local/hybrid model stack (`bge-base-en-v1.5`, optional `bge-m3`, `ms-marco-MiniLM-L-6-v2` reranker, lazy `florence-2` OCR VLM, `chat-model-document`)
+- `config/nd4j-environment-config.json` — safe defaults (`optimizerFp16: false` to prevent all-NaN BGE embeddings on CUDA)
+
+## Recommended Preset Selection (Benchmark-Backed)
+
+Across **118 live upstream Kompile benchmark suites** (`2026-12-17` baseline on Claude Opus 5.5 `--effort low`, `0` runtime errors), choosing the right preset avoids both unnecessary latency on clean lookups and silent accuracy drops on multi-hop or long-document audits:
+
+| Preset / Toggle | When to Use It | Why (Measured Signal) |
+| --- | --- | --- |
+| **`spreadsheets-and-erp`** *(default, `$0` deterministic table `.kgraph`)* | Day-to-day SKU catalogs, multi-tab Excel price books, CSV exports, ERP pulls, contract clauses, and multilingual sheets | Header-preserving chunking (`preserveTableHeaders`, `newlineAlignedOverlap`) + `deterministicTableGraphExtraction` (`LocalTableGraphExtractor`) already matches or beats full-document `oracle-docs` on `BizBench SEC-NUM` (`+18.8 pp`), `FinQA` (`1.000`), `WTQ` (`1.000`), `LegalBench MAUD` (`+16.7 pp`), and 18-language retrieval (`48/48` Rank #1) at `~2–5s` median latency |
+| **`scanned-invoices-and-pdfs`** | Vendor PDFs, bills of lading, stamped/scanned addenda, and multi-column spec sheets | Runs fast digital PDF table extraction first and routes only scanned/image pages to `AUTO` VLM OCR while preserving raw table layout (`preserveRawTextForTables: true`) |
+| **`deep-reconciliation-audit`** *(adds semantic `GRAPH_EXTRACTION`, `ENRICHMENT`, `LEARNING`)* | Cross-file multi-hop SKU/vendor/warehouse joins, `100 KB+` binders/filings, or strict compliance gating | Activates hub-isolated 2-hop semantic PPR (`graph_search`) and open-schema symbolic verification (`ask_graph_verify`, `32K` budget) — driving `+12.5` to `+50.0 pp` lifts on multi-hop/long-doc suites (`MuSiQue`, `NarrativeQA`, `DocFinQA`) and `100%` abstention / `0.0%` fabrication on missing-evidence traps |
+| **Keep `VECTOR_INDEXING` ON + `optimizerFp16: false`** | Heavily paraphrased or anchor-stripped user questions | Pure lexical search degrades when questions omit literal SKU/entity anchors (`AdversarialQA` watchout); hybrid dense + `.kgraph` recovers semantic recall, while `optimizerFp16: false` prevents all-NaN BGE embeddings on CUDA |
+
+> [!NOTE]
+> **Benchmark Disclaimer:** These preset recommendations reflect a dated `2026-12-17` snapshot on Claude Opus 5.5 (`--effort low`) + Claude Haiku extractor over stratified `N = 4–20` RAG slices and full-dataset memory suites (`LongMemEval-S`, `LoCoMo`). Always validate preset accuracy and latency on a representative sample of your own files before standardizing across a team. See **[Operational Recommendations & Benchmarks by Domain →](/concepts/benchmarks-by-domain#operational-recommendations)** and **[Excel, PDFs & Messy Tables →](/analysts/spreadsheets-and-pdfs)**.
+
+## Inspect or Toggle Anytime
+
+```bash
+# Terminal summary of enabled/disabled components & recommended models
+krucible profile
+krucible models
+```
+
+Or open the **Components & Models** tab in `krucible web` (backed by `get_spin_profile`, `set_component_enabled`, and `get_messy_data_preset`).
+
+---
+
+<!-- Source: https://krucible.getkompile.com/concepts/pre-done-decisions (concepts/pre-done-decisions.md) -->
+
+# Pre-Done Architectural Decisions & Spin Design
+
+Following the same battle-tested spin architecture proven in **`elthoria-harness`**, Krucible locks in these architectural decisions up front so teams can push, release, and extend it cleanly from day one:
+
+1. **Standalone Repository (Never a `kompile` Submodule):** Independent Git history, independent Maven reactor (`ai.kompile.krucible:krucible-parent`), independent GitHub Actions & Releases (`GetKompile/Krucible`).
+2. **Isolated Install Home (`~/.krucible`):** Installing or upgrading Krucible never modifies `~/.kompile`, credentials, or coding workspaces. Atomic release switching lives under `~/.krucible/components/krucible/releases/`.
+3. **Strict Process Boundary:** Kompile owns chat, auth, model routing, Enforcer/Judge, and `.kgraph`/crawl execution; `krucible-mcp-server` owns deterministic operational tools and runs as a child stdio MCP process (`KRUCIBLE_KOMPILE_HARNESS_CHILD=true`).
+4. **Zero-Native-Binary Portable Distribution (`krucible-harness-any.zip`):** Pure Java 17 + zero-Angular esbuild web panels keep the release archive compact, platform-neutral, and runnable via `install.sh`, `install.ps1`, or JBang.
+5. **Capability-Gated Spin Policy (`kompile_capabilities.py`):** Source `product-chat-policy.json` omits `channels`; `build-dist.sh` injects `product-chat-channels.json` only when the targeted Kompile runtime's CLI and web parsers both support product-host channels.
+6. **Fail-Closed Verification Contract:** Claims resolve strictly to `SUPPORTED`, `REFUTED`, or `UNKNOWN`; conflicting source records are surfaced explicitly and never silently overwritten; missing approvals stay `UNKNOWN` with explicit `missingDataGaps`.
+7. **Companion Plugin Pattern (`integrations/`):** External host plugins (starting with `krucible-obsidian-bridge` over ACP v1 + MCP client presets) are validated and deterministically packaged into `docs/public/` on every docs build and release.
+
+---
+
+<!-- Source: https://krucible.getkompile.com/reference/mcp-tools (reference/mcp-tools.md) -->
+
+# Bundled MCP Tools, Resources & Prompts
+
+`krucible-mcp-server` exposes **28 deterministic MCP tools**, **6 read-only MCP resources**, and **5 structured prompts** over stdio JSON-RPC 2.0 (namespaced as `mcp__krucible__*` inside Kompile) plus a companion localhost HTTP Domain API for the web Decision Panels.
+
+## Bundled Tools
+
+| Category | Tool | Purpose |
+| --- | --- | --- |
+| **Workspace & Dashboard** | `get_decision_dashboard` | Pinned read-only summary of active case, conflicts, verdicts, and `.kgraph` state |
+| | `get_krucible_connection` | Returns `krucible.connection.v1` (`apiBaseUrl`, `runtimeId`, `:8083` URL) |
+| | `krucible_knowledge_workspace` | Canonical paths for managed Fact Sheets, KB ID, and `graph.kgraph` |
+| | `list_krucible_tools` | Keyword filter across bundled Krucible tools |
+| **Pre-Done Playbooks** | `list_decision_packs` | Lists built-in operational decision packs |
+| | `load_decision_pack` | Materializes real CSV/Markdown fixtures and activates seeded case |
+| **Cases & Verdicts** | `create_decision_case` | Creates and activates a new Fact Sheet decision case |
+| | `list_decision_cases` | Lists all cases in the workspace |
+| | `get_decision_case` | Reads full case including verdicts, traces, conflicts, and fuzzy types |
+| | `record_claim_verdict` | Persists a `SUPPORTED`, `REFUTED`, or `UNKNOWN` verdict with gaps |
+| | `simulate_counterfactual` | Tests a what-if operational assumption without mutating baseline facts |
+| | `export_decision_brief` | Renders auditable Markdown brief with proof traces & conflict tables |
+| **Messy Data & Conflicts** | `profile_tabular_source` | Profiles CSV/TSV/JSON/JSONL/Markdown table types, nulls, duplicate IDs, currency drift |
+| | `aggregate_tabular_source` | Runs deterministic `COUNT`/`SUM`/`AVG`/`MIN`/`MAX` rollups (with case/snake_case-resilient filters and optional `groupBy`) over CSV/TSV/JSON/JSONL/Markdown tables |
+| | `reconcile_entity_aliases` | Clusters messy SKU/vendor aliases with deterministic similarity scoring |
+| | `detect_source_conflicts` | Surfaces conflicting attribute assertions across disparate sources |
+| | `list_conflicts` | Lists conflicts filtered by `caseId` and/or `OPEN`/`RESOLVED` status |
+| | `resolve_conflict` | Records canonical value & human audit justification |
+| | `inspect_fuzzy_types` | Lists entities with crisp types + graded fuzzy membership scores |
+| **Obsidian Vault Plugin** | `obsidian_import_fact_sheet` | Imports Obsidian notes into managed Fact Sheet dir & extracts wikilinks |
+| | `obsidian_export_decision_brief` | Atomically writes callout-formatted proof traces into an Obsidian vault |
+| | `obsidian_sync_status` | Reports staged Obsidian notes in Krucible's managed retrieval root |
+| **11-ERP Integrations** | `list_erp_profiles` | Lists all 11 read-only Kompile ERP profiles, auth modes, URL suffixes, and example entities |
+| | `build_erp_auth_command` | Generates secret-free `krucible erp auth` commands (enforces Basic vs Bearer rules) |
+| | `plan_erp_crawl` | Validates vendor profile constraints fail-closed and emits exact `crawl_documents` JSON |
+| **Spin Profile & Presets** | `get_spin_profile` | Inspects pre-enabled/disabled extensions, Excel/PDF/OCR/ERP loaders, chunker & model presets |
+| | `set_component_enabled` | Persists a workspace enable/disable toggle (e.g. `step.LEARNING`, `audio-loader`, `builtin.code`) |
+| | `get_messy_data_preset` | Returns exact `CrawlChunkingConfig`, `PdfProcessingConfig`, steps & model presets for a crawl profile |
+
+## MCP Resources & Prompts
+
+- **Resources:** `krucible://dashboard`, `krucible://packs`, `krucible://conflicts`, `krucible://workspace`, `krucible://erp-profiles`, `krucible://profile`
+- **Prompts:** `krucible-triage`, `krucible-reconcile`, `krucible-verify`, `krucible-brief`, `krucible-erp-sync`
+
+## Localhost HTTP Domain Proxy API (`product-chat-policy.json`)
+
+Machine-readable specification: **[OpenAPI 3.1 (`openapi.json`) ↗](/openapi.json)** · Agent discovery: **[`llms.txt` ↗](/llms.txt)** · **[`SKILL.md` ↗](https://getkompile.github.io/Krucible/SKILL.md)** · **[`.well-known/mcp.json` ↗](/.well-known/mcp.json)**
+
+- `GET /api/krucible/health`
+- `GET /api/krucible/dashboard`
+- `GET /api/krucible/cases` · `GET /api/krucible/cases/{caseId}` · `GET /api/krucible/cases/{caseId}/brief`
+- `POST /api/krucible/inputs/upload`
+- `GET /api/krucible/conflicts` · `POST /api/krucible/conflicts/{conflictId}/resolve`
+- `GET /api/krucible/packs` · `POST /api/krucible/packs/{packId}/load`
+- `GET /api/krucible/erp/profiles` · `POST /api/krucible/erp/plan`
+- `GET /api/krucible/profile` · `POST /api/krucible/profile/toggle`
+
+---
+
+<!-- Source: https://krucible.getkompile.com/reference/cli-and-launcher (reference/cli-and-launcher.md) -->
+
+# CLI & Launcher Reference
+
+```text
+Usage: krucible [COMMAND] [OPTIONS]
+```
+
+| Command | Description |
+| --- | --- |
+| `krucible` / `krucible chat` | Launch interactive terminal analyst in `~/.krucible/kompile-harness` with `krucible-analyst` role |
+| `krucible web [--web-port 9183] [--open-browser]` | Launch Kompile product web chat with `product-chat-policy.json` and zero-Angular Decision Workbench panels |
+| `krucible ci` (alias: `studio`) | Launch Contextual Intelligence (`:8083`) pointed at Krucible's workspace |
+| `krucible server [--transport stdio\|http] [--port 0]` | Run standalone `krucible-mcp-server` directly |
+| `krucible setup <claude-code\|codex\|cursor\|all> [--dry-run] [--uninstall]` | Wire Krucible's local MCP server cleanly into external AI clients |
+| `krucible acp --ws --port 9189` | Start ACP v1 WebSocket bridge for the Obsidian Decision Vault plugin |
+| `krucible exec "<prompt>"` | Run a single headless decision turn |
+| `krucible crawl [ARGS...]` | Run `kompile crawl --offline --document data/input_documents/krucible/` into `graph.kgraph` |
+| `krucible erp <auth\|list\|status\|remove>` | Manage owner-private local credentials for all 11 supported ERPs (`kompile auth source erp`) |
+| `krucible profile` | Display pre-enabled/disabled components, Excel/PDF/ERP loaders, chunker, and pipeline steps |
+| `krucible models` | Display recommended messy-data local/hybrid model presets (`bge-base-en-v1.5`, `bge-m3`, `florence-2`) |
+| `krucible doctor` | Verify Java 17+, MCP server, harness assets, Kompile runtime, and Contextual Intelligence |
+| `krucible verify-artifact <jar>` | Verify JAR archive ZIP integrity |
+| `krucible version` | Print installed Krucible version |
+
+## Environment Variables
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `KRUCIBLE_HOME` | `~/.krucible` | Dedicated Krucible home directory |
+| `KRUCIBLE_WORKSPACE` | `~/.krucible/kompile-harness` | Managed workspace & single knowledge identity |
+| `KRUCIBLE_CI_PORT` | `8083` | Port used by `krucible ci` |
+| `KRUCIBLE_HARNESS_SYNC` | `1` | Set to `0` to keep custom local edits to `.kompile/roles` & skills |
+| `KOMPILE_INSTALL_DIR` | Bundled or `~/.kompile` | Override which Kompile runtime `krucible` delegates to |
+
+---
+
+<!-- Source: https://krucible.getkompile.com/getting-started/installation (getting-started/installation.md) -->
+
+# Installation, Builds & Spin Packaging
+
+Krucible Harness (`GetKompile/Krucible`) is a **100% self-contained** standalone repository built on the same isolated Kompile spin pattern as **Elthoria**.
+
+## 1. One-Command Install (`~/.krucible`)
+
+```bash
+# macOS & Linux
+curl -fsSL https://raw.githubusercontent.com/GetKompile/Krucible/main/install.sh | bash
+
+# Pin a version or prerelease channel
+curl -fsSL https://raw.githubusercontent.com/GetKompile/Krucible/main/install.sh | bash -s -- --channel prerelease
+```
+
+```powershell
+# Windows (PowerShell)
+irm https://raw.githubusercontent.com/GetKompile/Krucible/main/install.ps1 | iex
+```
+
+Or run via **JBang** on any platform:
+
+```bash
+jbang app install krucible@GetKompile/Krucible
+```
+
+## 2. Build & Test From Source
+
+No sibling `kompile` checkout is required to compile or test Krucible's Java modules, zero-Angular web panels, Obsidian plugin, or VitePress docs:
+
+```bash
+# 1. Build and test Java domain engine + MCP server (28 bundled tools)
+mvn test
+mvn -pl krucible-mcp-server -am package
+
+# 2. Build and test zero-Angular Decision Panels + Obsidian ACP client
+npm --prefix frontend ci
+npm --prefix frontend test
+
+# 3. Package Obsidian plugin + build VitePress site
+npm --prefix docs ci
+npm --prefix docs run build
+
+# 4. Run launcher & artifact boundary verification tests
+python3 tools/release/test_launcher_artifact_boundary.py -v
+```
+
+## 3. Build the Self-Contained Distribution (`./build-dist.sh any`)
+
+```bash
+# Self-contained release archive (downloads & SHA-256 verifies Kompile cli-harness-any)
+./build-dist.sh any
+
+# Local development build targeting your installed ~/.kompile (does not re-bundle Kompile)
+./build-dist.sh any --kompile-home ~/.kompile
+```
+
+`build-dist.sh` probes the target Kompile runtime with `tools/release/kompile_capabilities.py`: product-host **Chat Channels** (`product-chat-channels.json`) are injected into `product-chat-policy.json` only when both the CLI and web harness parsers support them.
+
+---
+
+<!-- Source: https://krucible.getkompile.com/getting-started/upstream-kompile (getting-started/upstream-kompile.md) -->
+
+# Upstream Kompile Harness Integration
+
+Krucible delegates model providers, OAuth/API auth, local-runtime GPUs, TUI/Web chat, Enforcer/Judge policies, and `.kgraph` / crawl execution to the upstream **[Kompile Harness ↗](https://getkompile.github.io/kompile/)**, keeping operational decision state cleanly separated in `krucible-mcp-server`.
+
+```text
+┌────────────────────────────────────────────────────────────────────┐
+│  Upstream Kompile Harness (`kompile chat` / `kompile chat --web`)  │
+│  • Model providers, OAuth/API auth, local-runtime GPUs             │
+│  • TUI / Web Chat, slash commands, Enforcer, Judge, persistent mem │
+│  • Folder-local crawl, hybrid RAG & .kgraph reasoning              │
+│  • Dynamic MCP gateway (`mcp_tool_search`, `mcp_tool_call`)        │
+└───────────────────────────────┬────────────────────────────────────┘
+                                │ stdio (.mcp.json) — KRUCIBLE_KOMPILE_HARNESS_CHILD=true
+                                ▼
+┌────────────────────────────────────────────────────────────────────┐
+│  Krucible MCP Server (`krucible server --transport stdio --port 0`)│
+│  • Tabular profiler (CSV/TSV/JSON/JSONL) & duplicate key detection │
+│  • Deterministic alias clustering & cross-source conflict engine   │
+│  • 3 pre-done decision playbooks with real messy fixtures          │
+│  • Counterfactual simulator & Markdown/Obsidian brief exporter     │
+│  • Localhost HTTP domain proxy API for zero-Angular web panels     │
+└────────────────────────────────────────────────────────────────────┘
+```
+
+## Provisioned Workspace Layout (`~/.krucible/kompile-harness`)
+
+| Path | Role |
+| --- | --- |
+| `.mcp.json` | Spawns `krucible server --transport stdio --port 0` and binds `kompile.dashboard` to `mcp__krucible__get_decision_dashboard` |
+| `product-chat-policy.json` | Trusted-local Kompile product web policy declaring `domainProxy.routes` and `.web` Decision Panels |
+| `.kompile/roles/krucible-analyst.md` | Decision Analyst persona and native `.kgraph` + MCP gateway policy |
+| `.kompile/agents/krucible-ops-channel.md` | Locked-down read-only verifier for Slack/Discord channels |
+| `.kompile/skills/krucible-*.md` | Six slash skills (`ingest`, `reconcile`, `verify`, `audit`, `brief`, `erp`) |
+| `data/input_documents/krucible/` | Managed Fact Sheet & playbook source root |
+| `data/crawls/kompile-harness-knowledge/graph.kgraph` | Portable knowledge graph opened directly by Contextual Intelligence (`:8083`) |
+
+---
+
+<!-- Source: https://krucible.getkompile.com/changelog (changelog.md) -->
+
+# Changelog
+
+All notable changes to **Krucible** (`GetKompile/Krucible`) are documented on this page.
+
+---
+
+## 2026-12-17 — Seamlessness, Excel Direct Profiling, Deterministic Aggregation & Agent-Ready Docs
+
+- **Direct `.xlsx` / `.xlsm` profiling & aggregation:** `TabularProfiler` now parses real Excel OOXML worksheets (shared strings, inline strings, cached formula/numeric values, sparse cell coordinates) directly with zero extra dependencies.
+- **28th bundled MCP tool (`aggregate_tabular_source`) & native `graph_aggregate`:** Eliminates manual LLM row-counting drift with deterministic `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`, `filters`, and `groupBy` over CSV, TSV, JSON, JSONL, Markdown, and Excel tables.
+- **Benchmark-validated graph defaults:** Updated managed configs (`crawl-presets.json`, `graph-extraction-config.json`, `processing-route-config.json`, `krucible-profile.json`) with header-preserving table chunking, newline-aligned overlap, 2-hop hub-isolated semantic PPR, open-schema 32K verification, and raw-text table preservation.
+- **Cross-column SKU/part alias linking:** `reconcile_entity_aliases` now supports `recordPairs` (e.g., `{"id": "SKU-4410", "name": "Cab Sauv 750ml"}`) alongside string similarity.
+- **Launcher upgrades:** Fixed `krucible crawl` to pass `--offline --document`, added one-command `krucible setup <claude-code|codex|cursor|all> [--dry-run] [--uninstall]`, made `krucible ci` auto-install `contextual-intelligence` on first run, and added non-destructive config upgrade syncing.
+- **Decision Workbench UI:** Added **Export Brief** Markdown download, per-conflict audit rationale input, and direct file upload with instant tabular health checks (`GET /api/krucible/cases/{caseId}/brief`, `POST /api/krucible/inputs/upload`).
+- **Analyst-first docs & agent discoverability:** Added **[Key Concepts in Plain English](/analysts/key-concepts)**, split technical ERP specs into **[ERP Endpoint & Auth Specs](/developers/erp-endpoints)**, added 37-suite Claude Opus benchmark evidence, and shipped `llms.txt`, `llms-full.txt`, `SKILL.md`, `openapi.json`, `robots.txt`, and `sitemap.xml`.
+
+---
+
+## 2026-12-15 — Initial Standalone Krucible Harness Release (`GetKompile/Krucible`)
+
+- Shipped standalone pure-Java 17 Maven reactor (`krucible-bom`, `krucible-domain`, `krucible-mcp-server`) isolated under `~/.krucible`.
+- Bundled 27 MCP tools, 6 resources, 5 prompts, 3 pre-done operational playbooks (`sku-cold-chain-fulfillment`, `ap-invoice-three-way-match`, `vendor-tariff-contract-audit`), all 11 read-only Kompile ERP connectors, zero-Angular Decision Panels, Obsidian Decision Vault plugin (`krucible-obsidian-bridge`), and dedicated GitHub Pages documentation site.
+
+---
+
+- **GitHub Releases:** [github.com/GetKompile/Krucible/releases ↗](https://github.com/GetKompile/Krucible/releases)

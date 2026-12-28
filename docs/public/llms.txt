@@ -1,0 +1,46 @@
+# Krucible
+
+> Local-first decision support workbench for messy operational data — large product catalogs, thousands of SKUs/parts, supplier Excel workbooks, scanned PDFs, and 11 read-only ERP connectors. Apache-2.0 open source, isolated under ~/.krucible.
+
+## Machine-Readable Exports & Agent Files
+
+- [Full Documentation Export (llms-full.txt)](https://krucible.getkompile.com/llms-full.txt): Complete single-file Markdown export of all Krucible guides, playbooks, and technical references.
+- [Agent Skill (SKILL.md)](https://krucible.getkompile.com/SKILL.md): Concise operating contract for external AI agents (Claude Code, Codex, Cursor) connecting to Krucible over MCP.
+- [OpenAPI 3.1 Specification (openapi.json)](https://krucible.getkompile.com/openapi.json): Machine-readable spec for Krucible's localhost HTTP Domain Proxy API (/api/krucible/*).
+- [Upstream Kompile 118-Suite Graph & RAG Benchmarks](https://docs.getkompile.com/concepts/graph-benchmarks): Live Claude Opus evaluation across 112 financial, tabular, KGQA, deductive, legal, multilingual, and enterprise RAG suites plus 6 full-dataset memory suites.
+
+## Start Here (Analysts & Catalog Teams)
+
+- [Krucible Home](https://krucible.getkompile.com/): Organize messy product catalogs, large SKU/parts lists, spreadsheets, PDFs, and ERP exports locally.
+- [Key Concepts in Plain English](https://krucible.getkompile.com/analysts/key-concepts): 3-minute glossary: Fact Sheets, alias matching, category trees (ontologies), confidence scores, conflicts, .kgraph, and MCP.
+- [Quick Start & First Check](https://krucible.getkompile.com/getting-started/): Install Krucible into ~/.krucible, run krucible doctor, and verify your first SKU case in under 3 minutes.
+- [How Krucible Works](https://krucible.getkompile.com/how-it-works): Four-step analyst loop: gather files, match & resolve conflicts, verify claims & run what-ifs, export cited briefs.
+- [Analyst & Operations Guide](https://krucible.getkompile.com/analysts/): Hands-on walkthrough and six everyday slash shortcuts (/krucible-ingest, reconcile, verify, audit, brief, erp).
+- [Excel, PDFs & Messy Tables](https://krucible.getkompile.com/analysts/spreadsheets-and-pdfs): Multi-tab Excel workbooks, structured PDF tables, scanned-PDF OCR, and up-front file health checks.
+- [11 Read-Only ERP Integrations](https://krucible.getkompile.com/analysts/erp-integrations): Read-only snapshots from SAP, NetSuite, Dynamics 365, Oracle, Odoo, Salesforce, JD Edwards, Infor, Acumatica, and OData.
+- [AI Providers & Local Models](https://krucible.getkompile.com/analysts/providers-and-models): Use ChatGPT, Claude, Gemini, Copilot, OpenRouter, or offline local models via krucible models.
+- [Visual Catalog Explorer](https://krucible.getkompile.com/analysts/contextual-intelligence): Browse connected SKUs, parts, conflicts, and source citations visually with krucible ci.
+- [Obsidian Notes Plugin](https://krucible.getkompile.com/analysts/obsidian): Verify highlighted claims inline as cited callouts inside your Obsidian vault.
+- [Read-Only Team Chat (Slack & Discord)](https://krucible.getkompile.com/analysts/channels): Allow teammates to ask routine shipment, catalog, and invoice questions in strict read-only mode.
+
+## Step-by-Step Playbooks
+
+- [Playbooks Overview](https://krucible.getkompile.com/playbooks/): Three built-in sample cases plus a live read-only ERP reconciliation walkthrough.
+- [Playbook 1: SKU Cold-Chain Fulfillment](https://krucible.getkompile.com/playbooks/sku-cold-chain): SUPPORTED (96%) — catch a cold-chain handling conflict across 4 files and test a warehouse transfer.
+- [Playbook 2: AP Invoice 3-Way Match](https://krucible.getkompile.com/playbooks/invoice-three-way-match): REFUTED (98%) — match vendor aliases and catch unit-price and damaged-quantity variances.
+- [Playbook 3: Vendor Tariff & Waiver Audit](https://krucible.getkompile.com/playbooks/tariff-contract-audit): UNKNOWN (52%) — refuse to approve an unverified email waiver missing VP sign-off.
+- [Playbook 4: Live Read-Only ERP Reconciliation](https://krucible.getkompile.com/playbooks/erp-live-reconciliation): Pull bounded read-only ERP snapshots and reconcile them against local Excel and PDF files.
+
+## For Developers & Integrators
+
+- [Developer & Integrator Overview](https://krucible.getkompile.com/developers/): Standalone Java 17 Maven reactor, TypeScript Decision Panels, Obsidian plugin, and spin layout.
+- [ERP Endpoint & Auth Specifications](https://krucible.getkompile.com/developers/erp-endpoints): Exact sourceType codes, REST URL suffixes, Basic/Bearer/AIS JWT auth rules, and crawl payload templates.
+- [Verification, Fuzzy Types & Proof Traces](https://krucible.getkompile.com/concepts/verification-and-proof-traces): Three-valued verdicts, alias reconciliation, conflict gating, counterfactuals, and 118-suite Claude Opus benchmarks.
+- [Empirical Benchmarks by Domain (118 Live Suites)](https://krucible.getkompile.com/concepts/benchmarks-by-domain): Per-domain findings across all 11 operational domains (finance, messy tables, KGQA, deductive rules, contracts, verification, multilingual, and memory) mapped to Krucible.
+- [Component Profile & Messy-Data Loaders](https://krucible.getkompile.com/concepts/component-profile): Managed Kompile JSON configs, benchmark-validated chunking/PPR settings, and model slots.
+- [Pre-Done Decisions & Spin Design](https://krucible.getkompile.com/concepts/pre-done-decisions): Architectural invariants separating ~/.krucible from ~/.kompile.
+- [28 Bundled MCP Tools & HTTP API](https://krucible.getkompile.com/reference/mcp-tools): Stdio JSON-RPC 2.0 tool contracts, 6 resources, 5 prompts, and localhost /api/krucible/* routes.
+- [CLI & Launcher Reference](https://krucible.getkompile.com/reference/cli-and-launcher): All krucible subcommands (chat, web, ci, setup, crawl, erp, profile, models, doctor) and environment variables.
+- [Installation, Builds & Spins](https://krucible.getkompile.com/getting-started/installation): One-command installer, JBang, Maven/Node/Python builds, and ./build-dist.sh any.
+- [Upstream Kompile Harness Integration](https://krucible.getkompile.com/getting-started/upstream-kompile): Process boundary between Kompile Harness and krucible-mcp-server.
+- [Changelog](https://krucible.getkompile.com/changelog): Dated release notes and major documentation/engine milestones.

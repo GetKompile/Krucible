@@ -46,7 +46,12 @@ jobs:
       - name: Package Obsidian plugin & build VitePress site
         working-directory: docs
         env:
-          DOCS_BASE: /Krucible/
+          DOCS_BASE: /
+          DOCS_SITE_URL: https://krucible.getkompile.com
+          DOCS_SITE_ORIGIN: https://krucible.getkompile.com
+          VITE_POSTHOG_KEY: ${{ vars.VITE_POSTHOG_KEY }}
+          VITE_POSTHOG_HOST: ${{ vars.VITE_POSTHOG_HOST }}
+          VITE_POSTHOG_REGION: ${{ vars.VITE_POSTHOG_REGION }}
         run: npm run build
 
       - name: Upload Pages artifact

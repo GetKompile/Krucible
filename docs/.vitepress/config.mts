@@ -1,6 +1,8 @@
 import { defineConfig } from 'vitepress'
 
-const base = process.env.DOCS_BASE || '/Krucible/'
+const base = process.env.DOCS_BASE || '/'
+const siteOrigin = (process.env.DOCS_SITE_ORIGIN || 'https://krucible.getkompile.com').replace(/\/+$/, '')
+const siteUrl = `${siteOrigin}${base}`
 
 const analystSidebar = [
   {
@@ -8,14 +10,16 @@ const analystSidebar = [
     collapsed: false,
     items: [
       { text: '← Home', link: '/' },
+      { text: 'Key Concepts (Plain English)', link: '/analysts/key-concepts' },
       { text: 'How Krucible Works', link: '/how-it-works' },
       { text: 'Start Here (Analyst Guide)', link: '/analysts/' },
       { text: 'Excel, PDFs & Messy Tables', link: '/analysts/spreadsheets-and-pdfs' },
       { text: '11 Read-Only ERP Integrations', link: '/analysts/erp-integrations' },
       { text: 'AI Providers & Local Models', link: '/analysts/providers-and-models' },
-      { text: 'Contextual Intelligence (:8083)', link: '/analysts/contextual-intelligence' },
-      { text: 'Obsidian Decision Vault Plugin', link: '/analysts/obsidian' },
-      { text: 'Read-Only Ops Channels (Slack/Discord)', link: '/analysts/channels' },
+      { text: 'Visual Catalog Explorer', link: '/analysts/contextual-intelligence' },
+      { text: 'Obsidian Notes Plugin', link: '/analysts/obsidian' },
+      { text: 'Read-Only Team Chat (Slack/Discord)', link: '/analysts/channels' },
+      { text: 'Benchmarks by Domain (118 Suites)', link: '/concepts/benchmarks-by-domain' },
       { text: 'Quick Start & First Check', link: '/getting-started/' }
     ]
   },
@@ -31,13 +35,10 @@ const analystSidebar = [
     ]
   },
   {
-    text: 'Developer Side',
+    text: 'Developer & Integrator Docs',
     collapsed: true,
     items: [
-      { text: 'Switch to For Developers →', link: '/developers/' },
-      { text: 'Verification & Proof Traces →', link: '/concepts/verification-and-proof-traces' },
-      { text: 'Component Profile & Loaders →', link: '/concepts/component-profile' },
-      { text: '27 Bundled MCP Tools →', link: '/reference/mcp-tools' }
+      { text: 'Switch to For Developers →', link: '/developers/' }
     ]
   }
 ]
@@ -48,9 +49,9 @@ const developerSidebar = [
     collapsed: false,
     items: [
       { text: 'Developer Overview', link: '/developers/' },
-      { text: 'Quick Start & Smoke Test', link: '/getting-started/' },
       { text: 'Installation, Builds & Spins', link: '/getting-started/installation' },
-      { text: 'Upstream Kompile Harness', link: '/getting-started/upstream-kompile' }
+      { text: 'Upstream Kompile Harness', link: '/getting-started/upstream-kompile' },
+      { text: 'ERP Endpoint & Auth Specs', link: '/developers/erp-endpoints' }
     ]
   },
   {
@@ -58,6 +59,7 @@ const developerSidebar = [
     collapsed: false,
     items: [
       { text: 'Verification & Proof Traces', link: '/concepts/verification-and-proof-traces' },
+      { text: 'Benchmarks by Domain (118 Suites)', link: '/concepts/benchmarks-by-domain' },
       { text: 'Component Profile & Messy-Data Loaders', link: '/concepts/component-profile' },
       { text: 'Pre-Done Decisions & Spin Design', link: '/concepts/pre-done-decisions' }
     ]
@@ -67,19 +69,21 @@ const developerSidebar = [
     collapsed: false,
     items: [
       { text: 'CLI & Launcher Reference', link: '/reference/cli-and-launcher' },
-      { text: '27 Bundled MCP Tools & HTTP API', link: '/reference/mcp-tools' }
+      { text: '28 Bundled MCP Tools & HTTP API', link: '/reference/mcp-tools' },
+      { text: 'Changelog', link: '/changelog' }
     ]
   },
   {
     text: 'Upstream Kompile Docs',
     collapsed: false,
     items: [
-      { text: 'Contextual Intelligence Walkthrough (:8083)', link: 'https://getkompile.github.io/kompile/getting-started/contextual-intelligence-walkthrough' },
-      { text: 'Graphs & Grounded Reasoning', link: 'https://getkompile.github.io/kompile/concepts/graphs-and-reasoning' },
-      { text: 'Ontologies & Fuzzy Types', link: 'https://getkompile.github.io/kompile/concepts/ontologies-and-type-schemas' },
-      { text: 'Reasoning Traces & Explainability', link: 'https://getkompile.github.io/kompile/concepts/reasoning-traces' },
-      { text: 'Local Models (local-runtime)', link: 'https://getkompile.github.io/kompile/local-models/' },
-      { text: 'Kompile Spins & Extensions', link: 'https://getkompile.github.io/kompile/cli/spins' }
+      { text: 'Contextual Intelligence Walkthrough (:8083)', link: 'https://docs.getkompile.com/getting-started/contextual-intelligence-walkthrough' },
+      { text: 'Graphs & Grounded Reasoning', link: 'https://docs.getkompile.com/concepts/graphs-and-reasoning' },
+      { text: 'Graph & RAG Benchmarks (118 Suites)', link: 'https://docs.getkompile.com/concepts/graph-benchmarks' },
+      { text: 'Ontologies & Fuzzy Types', link: 'https://docs.getkompile.com/concepts/ontologies-and-type-schemas' },
+      { text: 'Reasoning Traces & Explainability', link: 'https://docs.getkompile.com/concepts/reasoning-traces' },
+      { text: 'Local Models (local-runtime)', link: 'https://docs.getkompile.com/local-models/' },
+      { text: 'Kompile Spins & Extensions', link: 'https://docs.getkompile.com/cli/spins' }
     ]
   },
   {
@@ -87,10 +91,10 @@ const developerSidebar = [
     collapsed: false,
     items: [
       { text: '← Back to Analysts & Ops', link: '/analysts/' },
+      { text: 'Key Concepts (Plain English)', link: '/analysts/key-concepts' },
       { text: 'Excel, PDFs & Messy Tables', link: '/analysts/spreadsheets-and-pdfs' },
       { text: '11 Read-Only ERP Integrations', link: '/analysts/erp-integrations' },
-      { text: 'Step-by-Step Playbooks', link: '/playbooks/' },
-      { text: 'Obsidian Decision Vault Plugin', link: '/analysts/obsidian' }
+      { text: 'Step-by-Step Playbooks', link: '/playbooks/' }
     ]
   }
 ]
@@ -99,10 +103,13 @@ export default defineConfig({
   lang: 'en-US',
   title: 'Krucible',
   description:
-    'Audit-ready decision support for analysts and operations teams — reconcile conflicting Excel workbooks, scanned PDFs, emails, and live ERP exports with exact cell, row, and page citations.',
+    'Organize messy product catalogs, large SKU and parts lists, spreadsheets, scanned PDFs, and live ERP exports into clear, citation-backed answers — right on your own computer.',
   base,
   cleanUrls: true,
   lastUpdated: true,
+  sitemap: {
+    hostname: siteUrl
+  },
 
   rewrites: {
     ':dir/README.md': ':dir/index.md',
@@ -115,16 +122,16 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}krucible-favicon.svg` }],
     ['meta', { name: 'theme-color', content: '#EA580C' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'Krucible — Audit-Ready Decision Support for Messy Operational Data' }],
+    ['meta', { property: 'og:title', content: 'Krucible — Organize Messy Catalogs, Parts & Operational Data' }],
     [
       'meta',
       {
         property: 'og:description',
         content:
-          'Turn conflicting spreadsheets, scanned PDFs, emails, and 11 live ERPs into clear, citation-backed decisions — right on your own machine.'
+          'Turn messy product catalogs, thousands of SKUs and parts, supplier spreadsheets, scanned PDFs, and 11 live ERPs into clear, citation-backed answers — right on your own computer.'
       }
     ],
-    ['meta', { property: 'og:image', content: `https://getkompile.github.io${base}images/logo/krucible-logo.jpg` }],
+    ['meta', { property: 'og:image', content: `${siteOrigin}${base}images/logo/krucible-logo.jpg` }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
@@ -150,20 +157,20 @@ export default defineConfig({
 
     nav: [
       { text: 'Home', link: '/' },
+      { text: 'Key Concepts', link: '/analysts/key-concepts' },
       { text: 'How It Works', link: '/how-it-works' },
       { text: 'Analyst Guide', link: '/analysts/', activeMatch: '^/(analysts|getting-started)/' },
       { text: 'Excel & PDFs', link: '/analysts/spreadsheets-and-pdfs' },
       { text: '11 ERPs', link: '/analysts/erp-integrations' },
       { text: 'Playbooks', link: '/playbooks/' },
-      { text: 'Obsidian', link: '/analysts/obsidian' },
       {
         text: 'For Developers',
         link: '/developers/',
         activeMatch: '^/(developers|concepts|reference|getting-started/(installation|upstream-kompile))'
       },
       {
-        text: 'Upstream Kompile',
-        link: 'https://getkompile.github.io/kompile/'
+        text: 'Kompile',
+        link: 'https://docs.getkompile.com/'
       }
     ],
 
@@ -186,7 +193,7 @@ export default defineConfig({
     },
 
     footer: {
-      message: 'Krucible — Local-First Decision Support Harness (powered by Kompile). Released under the Apache-2.0 License.',
+      message: `Krucible — Local-First Workbench for Messy Catalogs & Operational Data (powered by Kompile). <a href="${base}changelog">Changelog</a> · <a href="${base}llms.txt">llms.txt</a> · <a href="${base}openapi.json">OpenAPI</a> · Apache-2.0 License.`,
       copyright: 'Copyright © 2026 Kompile Inc.'
     }
   }
