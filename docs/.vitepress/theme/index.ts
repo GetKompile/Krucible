@@ -2,6 +2,7 @@ import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import { h } from 'vue'
 import CommunityCta from './components/CommunityCta.vue'
+import CommunityCtaBanner from './components/CommunityCtaBanner.vue'
 import InstallWidget from './components/InstallWidget.vue'
 import { initDocsPostHog } from './posthog'
 import './custom.css'
@@ -11,7 +12,8 @@ export default {
   Layout() {
     return h(DefaultTheme.Layout, null, {
       'nav-bar-content-after': () => h(CommunityCta, { placement: 'navbar' }),
-      'nav-screen-content-after': () => h(CommunityCta, { placement: 'drawer' })
+      'nav-screen-content-after': () => h(CommunityCta, { placement: 'drawer' }),
+      'doc-after': () => h(CommunityCtaBanner)
     })
   },
   enhanceApp({ app, router }) {
