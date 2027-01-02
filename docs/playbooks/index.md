@@ -13,9 +13,9 @@ Krucible comes with **three ready-to-run sample cases** built right into the wor
 
 ## How to Load Any Sample Case
 
-- **In the Browser Workbench (`krucible web --web-port 9183 --open-browser`):** Open the **Playbooks & `.kgraph`** tab on the right-hand panel and click **Load Playbook**.
+- **In the Browser Workbench (`krucible web --open-browser`):** Open the **Playbooks & `.kgraph`** tab on the right-hand panel and click **Load Playbook**.
 - **In Terminal Chat (`krucible chat`):** Ask in plain English — for example: *"Load the `sku-cold-chain-fulfillment` playbook and walk me through the open discrepancy."*
-- **From another AI tool over MCP:** Call `load_decision_pack` with the playbook ID (see [27 Bundled MCP Tools](/reference/mcp-tools)).
+- **Automating from code or another AI tool?** See [For Developers →](/developers/).
 
 ## What These Playbooks Show You
 

@@ -1,9 +1,9 @@
 # Walkthrough 4: Reconciling Live ERP Data With Local Spreadsheets
 
-**Audience:** Operations, Finance, Supply Chain & ERP Analysts  
-**Supported Platforms:** All **11** read-only ERP connectors (`SAP_NETWEAVER`, `ODATA`, `DYNAMICS365`, `NETSUITE`, `ODOO`, `SALESFORCE`, `ORACLE_FUSION`, `ORACLE_EBS`, `JD_EDWARDS`, `INFOR_MONGOOSE`, `ACUMATICA`).
+**Audience:** Operations, Catalog, Finance, Supply Chain & ERP Analysts  
+**Supported Platforms:** All **11** read-only ERP connectors (SAP NetWeaver, OData, Dynamics 365 F&O, NetSuite, Odoo, Salesforce, Oracle Fusion, Oracle EBS, JD Edwards, Infor Mongoose, and Acumatica).
 
-This walkthrough shows how to pull a bounded, read-only snapshot of purchase orders, invoices, or inventory from your ERP and cross-check it directly against messy local Excel workbooks and vendor PDFs.
+This walkthrough shows how to pull a bounded, read-only snapshot of products/SKUs, purchase orders, invoices, or inventory from your ERP and cross-check it directly against messy local Excel workbooks and vendor PDFs.
 
 ---
 
@@ -30,8 +30,11 @@ Krucible shows the sign-in method, required fields, and common business records 
 Run the interactive credential wizard in your terminal (never paste passwords or API keys into chat):
 
 ```bash
-# Example: save a named read-only SAP NetWeaver connection
-krucible erp auth --connection prod-sap-ro --type SAP_NETWEAVER
+# Guided interactive wizard (prompts step by step for your ERP)
+krucible erp auth
+
+# Or specify a named SAP NetWeaver connection directly
+krucible erp auth --name prod-sap-ro --source-type SAP_NETWEAVER
 
 # List saved connections (never displays secret values)
 krucible erp list

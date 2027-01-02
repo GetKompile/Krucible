@@ -78,6 +78,6 @@ Upstream Kompile's graph, tabular-projection, memory, and verification engine �
 - **Deterministic table-to-graph projection (`LocalTableGraphExtractor` + `TableMemberOntologyBridge` + `graph_aggregate`):** Converts Markdown, CSV/TSV, HTML, and fixed-width ASCII tables into typed `TABLE`/`TABLE_ROW` entities at zero LLM crawl cost (scaling cleanly to `16,553` entities on full 600 KB 10-K filings in `DocFinQA`), enabling exact deterministic `COUNT`/`SUM`/`AVG` rollups (`12/12 = 1.000` on `WikiTableQuestions`).
 - **Symbolic abstention & poison resistance:** Achieved **`100%` abstention (12/12)** and **`0.000` fabrication** on missing-evidence traps, plus **`0/16` poisoned answers** on `RGB Counterfactual` (`0.942`).
 - **Operational mode recommendations & full 11-domain findings:** **[Operational Recommendations & Benchmarks by Domain →](/concepts/benchmarks-by-domain#operational-recommendations)**
-- **Full 118-suite scoreboard & 25 production fixes:** **[Kompile Graph & Grounded RAG Benchmarks ↗](https://getkompile.github.io/kompile/concepts/graph-benchmarks#practical-recommendations)**
+- **Full 118-suite scoreboard & 25 production fixes:** **[Kompile Graph & Grounded RAG Benchmarks ↗](https://docs.getkompile.com/concepts/graph-benchmarks#practical-recommendations)**
 
 - **Related:** [Empirical Benchmarks by Domain →](/concepts/benchmarks-by-domain) · [28 Bundled MCP Tools & HTTP API →](/reference/mcp-tools) · [Component Profile & Loaders →](/concepts/component-profile)

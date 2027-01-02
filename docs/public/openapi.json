@@ -1,0 +1,219 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Krucible Localhost HTTP Domain Proxy API",
+    "version": "0.1.0",
+    "description": "Localhost-only (127.0.0.1) HTTP API exposed by krucible-mcp-server for the zero-Angular Decision Workbench panels and local automation. No external account or API key is required; optional X-Krucible-Runtime-Id header binds requests to a running session.",
+    "license": {
+      "name": "Apache-2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:9183/api/agents/chat/product",
+      "description": "Via Krucible Web Harness product proxy (krucible web --web-port 9183)"
+    }
+  ],
+  "paths": {
+    "/api/krucible/health": {
+      "get": {
+        "summary": "Check runtime health and runtime ID",
+        "responses": {
+          "200": { "description": "Runtime healthy" }
+        }
+      }
+    },
+    "/api/krucible/dashboard": {
+      "get": {
+        "summary": "Get read-only summary of active case, conflicts, verdicts, and .kgraph workspace",
+        "responses": {
+          "200": { "description": "Decision dashboard JSON (krucible.decision-dashboard.v1)" }
+        }
+      }
+    },
+    "/api/krucible/cases": {
+      "get": {
+        "summary": "List all decision cases in the local workspace",
+        "responses": {
+          "200": { "description": "List of DecisionCase records" }
+        }
+      }
+    },
+    "/api/krucible/cases/{caseId}": {
+      "get": {
+        "summary": "Get full decision case details including verdicts, proof traces, conflicts, and fuzzy types",
+        "parameters": [
+          { "name": "caseId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "DecisionCase JSON" },
+          "404": { "description": "Case not found" }
+        }
+      }
+    },
+    "/api/krucible/cases/{caseId}/brief": {
+      "get": {
+        "summary": "Export a decision case as an audit-ready Markdown brief with proof traces",
+        "parameters": [
+          { "name": "caseId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "JSON containing caseId, title, and rendered markdown brief" },
+          "404": { "description": "Case not found" }
+        }
+      }
+    },
+    "/api/krucible/inputs/upload": {
+      "post": {
+        "summary": "Stage an uploaded spreadsheet, CSV, Markdown, or PDF file into data/input_documents/krucible/ with automatic tabular health profiling",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["fileName"],
+                "properties": {
+                  "fileName": { "type": "string" },
+                  "contentBase64": { "type": "string" },
+                  "text": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Staged file metadata and optional TabularProfile" },
+          "400": { "description": "Invalid filename or empty payload" }
+        }
+      }
+    },
+    "/api/krucible/conflicts": {
+      "get": {
+        "summary": "List all open and resolved source conflicts across cases",
+        "responses": {
+          "200": { "description": "List of ConflictRecord objects" }
+        }
+      }
+    },
+    "/api/krucible/conflicts/{conflictId}/resolve": {
+      "post": {
+        "summary": "Resolve an open conflict with an authoritative value and human audit rationale",
+        "parameters": [
+          { "name": "conflictId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["chosenValue"],
+                "properties": {
+                  "caseId": { "type": "string" },
+                  "chosenValue": { "type": "string" },
+                  "resolutionNote": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Resolved ConflictRecord" },
+          "400": { "description": "Missing chosenValue or unknown conflictId" }
+        }
+      }
+    },
+    "/api/krucible/packs": {
+      "get": {
+        "summary": "List built-in operational sample playbooks",
+        "responses": {
+          "200": { "description": "List of DecisionPackSummary entries" }
+        }
+      }
+    },
+    "/api/krucible/packs/{packId}/load": {
+      "post": {
+        "summary": "Materialize a built-in sample playbook and activate its seeded case",
+        "parameters": [
+          { "name": "packId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Loaded DecisionCase" },
+          "400": { "description": "Unknown packId" }
+        }
+      }
+    },
+    "/api/krucible/erp/profiles": {
+      "get": {
+        "summary": "List all 11 read-only Kompile ERP connector profiles and constraints",
+        "responses": {
+          "200": { "description": "List of ErpProfile entries" }
+        }
+      }
+    },
+    "/api/krucible/erp/plan": {
+      "post": {
+        "summary": "Validate ERP crawl parameters fail-closed and return a crawl_documents payload",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["sourceType", "connectionName", "serviceRoot", "entitySet"],
+                "properties": {
+                  "sourceType": { "type": "string" },
+                  "connectionName": { "type": "string" },
+                  "serviceRoot": { "type": "string" },
+                  "entitySet": { "type": "string" },
+                  "select": { "type": "string" },
+                  "keyFields": { "type": "string" },
+                  "tenant": { "type": "string" },
+                  "maxRecords": { "type": "integer", "default": 200 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Validated ERP crawl plan" },
+          "400": { "description": "Validation error" }
+        }
+      }
+    },
+    "/api/krucible/profile": {
+      "get": {
+        "summary": "Inspect Krucible's active component profile, crawl presets, and dynamic model slots",
+        "responses": {
+          "200": { "description": "SpinProfileSnapshot JSON" }
+        }
+      }
+    },
+    "/api/krucible/profile/toggle": {
+      "post": {
+        "summary": "Persist an enable/disable toggle for a workspace component",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["componentId", "enabled"],
+                "properties": {
+                  "componentId": { "type": "string" },
+                  "enabled": { "type": "boolean" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Updated ComponentToggle" },
+          "400": { "description": "Unknown componentId" }
+        }
+      }
+    }
+  }
+}

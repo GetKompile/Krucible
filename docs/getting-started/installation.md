@@ -28,7 +28,7 @@ jbang app install krucible@GetKompile/Krucible
 No sibling `kompile` checkout is required to compile or test Krucible's Java modules, zero-Angular web panels, Obsidian plugin, or VitePress docs:
 
 ```bash
-# 1. Build and test Java domain engine + MCP server (21 bundled tools)
+# 1. Build and test Java domain engine + MCP server (28 bundled tools)
 mvn test
 mvn -pl krucible-mcp-server -am package
 

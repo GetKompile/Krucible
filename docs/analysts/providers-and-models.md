@@ -1,15 +1,15 @@
 # AI Providers & Local Models
 
-Krucible works with **the AI subscriptions your team already pays for** — and also comes with **built-in local model presets** so confidential spreadsheets, supplier contracts, and ERP extracts can stay completely private and offline on your own hardware.
+Krucible works with **the AI accounts your team already uses** — and also includes **built-in offline local models** so confidential price sheets, supplier contracts, parts catalogs, and ERP extracts never have to leave your computer.
 
 ---
 
-## 1. Sign In With Your Existing AI Provider
+## 1. Sign In With Your Existing AI Account
 
 Use your existing ChatGPT, Claude, Gemini, Copilot, or OpenRouter account directly inside `krucible web` or `krucible chat`:
 
 ```bash
-# Sign in or switch models anytime inside chat
+# Launch chat, then sign in or switch models anytime
 krucible chat
 # Inside chat:
 /login
@@ -21,39 +21,36 @@ Supported providers include:
 - **Anthropic / Claude**
 - **Google Gemini**
 - **GitHub Copilot**
-- **OpenRouter** and private company gateways (vLLM, LiteLLM, Ollama, or internal OpenAI-compatible endpoints)
+- **OpenRouter** and private company AI gateways
 
-Because your evidence, reconciled names, discrepancies, and citations live in your local workspace (not inside a chat thread), you can switch AI models mid-investigation without losing any work.
+Because your cleaned catalog, matched SKU names, conflicts, and row citations are stored locally on your machine (not inside a chat thread), you can switch AI providers mid-project without losing any work.
 
 ---
 
-## 2. Built-In Local Models for Private & Offline Analysis
+## 2. Built-In Local Models for Private & Offline Work
 
-When you want sensitive invoices, pricing sheets, or international supplier documents processed completely on your own machine, Krucible pre-configures five specialized local presets:
+When you want sensitive supplier pricing, bills of materials, or international invoices processed completely offline on your own computer, Krucible pre-configures five specialized local capabilities:
 
-| Built-In Role | Preset | What it helps you do |
-| --- | --- | --- |
-| **Fast English Search** | `bge-base-en-v1.5` | Quickly find matching rows, clauses, and policy exceptions across English spreadsheets, contracts, and ERP records |
-| **Multilingual Search** | `bge-m3` | Search across international supplier sheets, customs tariffs, and non-English invoices |
-| **High-Precision Ranking** | `ms-marco-MiniLM-L-6-v2` | Surfaces the exact relevant rows and contract clauses first so noisy boilerplate doesn't distract the analysis |
-| **Scanned PDF & Stamp Reader** | `florence-2` | Reads scanned invoices, stamped delivery receipts, and image-only PDFs automatically |
-| **Local Document Q&A** | `chat-model-document` | Runs grounded Q&A and citation summaries locally with no data leaving your machine |
+| Built-In Role | What it helps you do |
+| --- | --- |
+| **Fast English Catalog Search** | Quickly find matching SKU rows, part descriptions, and policy clauses across English spreadsheets, contracts, and ERP pulls |
+| **Multilingual Search** *(opt-in)* | Search across international supplier sheets, customs tariffs, and non-English invoices |
+| **High-Precision Row Ranking** | Brings the exact relevant spreadsheet rows and contract clauses to the top so boilerplate text doesn't get in the way |
+| **Scanned PDF & Stamp Reader** | Reads scanned vendor invoices, stamped delivery receipts, and image-only PDFs automatically |
+| **Local Document Q&A** | Answers catalog and audit questions with citations completely offline — zero data leaves your computer |
 
-Check your active presets anytime:
+View or toggle your active presets anytime in **`krucible web`** under the **Components & Models** tab, or run:
 
 ```bash
 krucible models
 ```
 
-Or review them visually under the **Components & Models** tab inside `krucible web`.
-
 ---
 
 ## 3. Keeping Sensitive Data Private
 
-- **Isolated workspace:** All operational files, `.kgraph` evidence bases, and ERP credentials stay under `~/.krucible` (separate from any other tools on your machine).
-- **Works offline:** Once local presets are installed, file health checks, vendor/SKU name matching, conflict detection, and claim verification run completely offline with zero external network calls.
-- **Stable defaults out of the box:** Krucible pre-tunes local retrieval settings so spreadsheet and PDF indexing works reliably without manual configuration.
+- **Isolated local folder:** All catalog files, saved `.kgraph` snapshots, and ERP logins stay inside `~/.krucible` on your machine.
+- **Works offline:** Once local models are downloaded, file health checks, SKU/vendor matching, conflict review, and claim verification run completely offline with zero external network calls.
+- **Ready out of the box:** Local settings come pre-tuned for spreadsheets and PDFs so you don't have to tweak configuration files manually.
 
-- **Technical details:** [Component Profile & Model Presets →](/concepts/component-profile)
-- **Upstream local-models guide:** [Kompile Local Models ↗](https://getkompile.github.io/kompile/local-models/)
+- **For Developers:** [Component Profile & Exact Model Preset IDs →](/concepts/component-profile) · [Upstream Kompile Local Models ↗](https://docs.getkompile.com/local-models/)

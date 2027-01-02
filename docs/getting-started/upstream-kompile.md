@@ -1,6 +1,6 @@
 # Upstream Kompile Harness Integration
 
-Krucible delegates model providers, OAuth/API auth, local-runtime GPUs, TUI/Web chat, Enforcer/Judge policies, and `.kgraph` / crawl execution to the upstream **[Kompile Harness ↗](https://getkompile.github.io/kompile/)**, keeping operational decision state cleanly separated in `krucible-mcp-server`.
+Krucible delegates model providers, OAuth/API auth, local-runtime GPUs, TUI/Web chat, Enforcer/Judge policies, and `.kgraph` / crawl execution to the upstream **[Kompile Harness ↗](https://docs.getkompile.com/)**, keeping operational decision state cleanly separated in `krucible-mcp-server`.
 
 ```text
 ┌────────────────────────────────────────────────────────────────────┐
@@ -30,6 +30,6 @@ Krucible delegates model providers, OAuth/API auth, local-runtime GPUs, TUI/Web 
 | `product-chat-policy.json` | Trusted-local Kompile product web policy declaring `domainProxy.routes` and `.web` Decision Panels |
 | `.kompile/roles/krucible-analyst.md` | Decision Analyst persona and native `.kgraph` + MCP gateway policy |
 | `.kompile/agents/krucible-ops-channel.md` | Locked-down read-only verifier for Slack/Discord channels |
-| `.kompile/skills/krucible-*.md` | Five slash skills (`ingest`, `reconcile`, `verify`, `audit`, `brief`) |
+| `.kompile/skills/krucible-*.md` | Six slash skills (`ingest`, `reconcile`, `verify`, `audit`, `brief`, `erp`) |
 | `data/input_documents/krucible/` | Managed Fact Sheet & playbook source root |
 | `data/crawls/kompile-harness-knowledge/graph.kgraph` | Portable knowledge graph opened directly by Contextual Intelligence (`:8083`) |

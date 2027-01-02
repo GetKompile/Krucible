@@ -195,7 +195,7 @@ export default defineConfig({
 
     footer: {
       message: `Krucible — Local-First Workbench for Messy Catalogs & Operational Data (powered by Kompile). <a href="${base}changelog">Changelog</a> · <a href="${base}llms.txt">llms.txt</a> · <a href="${base}openapi.json">OpenAPI</a> · <a href="https://discord.gg/wjbxqVZFdF">Discord</a> · Apache-2.0 License.`,
-      copyright: 'Copyright © 2026 Kompile Inc.'
+      copyright: 'Copyright © 2026–2027 Kompile Inc.'
     }
   }
 })

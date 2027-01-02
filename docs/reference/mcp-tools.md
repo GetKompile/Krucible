@@ -1,6 +1,6 @@
 # Bundled MCP Tools, Resources & Prompts
 
-`krucible-mcp-server` exposes **27 deterministic MCP tools**, **6 read-only MCP resources**, and **5 structured prompts** over stdio JSON-RPC 2.0 (namespaced as `mcp__krucible__*` inside Kompile) plus a companion localhost HTTP Domain API for the web Decision Panels.
+`krucible-mcp-server` exposes **28 deterministic MCP tools**, **6 read-only MCP resources**, and **5 structured prompts** over stdio JSON-RPC 2.0 (namespaced as `mcp__krucible__*` inside Kompile) plus a companion localhost HTTP Domain API for the web Decision Panels.
 
 ## Bundled Tools
 
@@ -18,7 +18,8 @@
 | | `record_claim_verdict` | Persists a `SUPPORTED`, `REFUTED`, or `UNKNOWN` verdict with gaps |
 | | `simulate_counterfactual` | Tests a what-if operational assumption without mutating baseline facts |
 | | `export_decision_brief` | Renders auditable Markdown brief with proof traces & conflict tables |
-| **Messy Data & Conflicts** | `profile_tabular_source` | Profiles CSV/TSV/JSON/JSONL types, nulls, duplicate IDs, currency drift |
+| **Messy Data & Conflicts** | `profile_tabular_source` | Profiles CSV/TSV/JSON/JSONL/Markdown table types, nulls, duplicate IDs, currency drift |
+| | `aggregate_tabular_source` | Runs deterministic `COUNT`/`SUM`/`AVG`/`MIN`/`MAX` rollups (with case/snake_case-resilient filters and optional `groupBy`) over CSV/TSV/JSON/JSONL/Markdown tables |
 | | `reconcile_entity_aliases` | Clusters messy SKU/vendor aliases with deterministic similarity scoring |
 | | `detect_source_conflicts` | Surfaces conflicting attribute assertions across disparate sources |
 | | `list_conflicts` | Lists conflicts filtered by `caseId` and/or `OPEN`/`RESOLVED` status |
@@ -41,9 +42,12 @@
 
 ## Localhost HTTP Domain Proxy API (`product-chat-policy.json`)
 
+Machine-readable specification: **[OpenAPI 3.1 (`openapi.json`) ↗](/openapi.json)** · Agent discovery: **[`llms.txt` ↗](/llms.txt)** · **[`SKILL.md` ↗](https://krucible.getkompile.com/SKILL.md)** · **[`.well-known/mcp.json` ↗](/.well-known/mcp.json)**
+
 - `GET /api/krucible/health`
 - `GET /api/krucible/dashboard`
-- `GET /api/krucible/cases` · `GET /api/krucible/cases/{caseId}`
+- `GET /api/krucible/cases` · `GET /api/krucible/cases/{caseId}` · `GET /api/krucible/cases/{caseId}/brief`
+- `POST /api/krucible/inputs/upload`
 - `GET /api/krucible/conflicts` · `POST /api/krucible/conflicts/{conflictId}/resolve`
 - `GET /api/krucible/packs` · `POST /api/krucible/packs/{packId}/load`
 - `GET /api/krucible/erp/profiles` · `POST /api/krucible/erp/plan`

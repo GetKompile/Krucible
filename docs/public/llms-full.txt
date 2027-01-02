@@ -1,7 +1,7 @@
 # Krucible — Full Documentation Export
 
 Source: https://krucible.getkompile.com/
-Generated: 2026-12-28
+Generated: 2027-01-02
 
 ---
 
@@ -69,6 +69,27 @@ Whether you are consolidating 15,000 supplier SKUs, clearing a disputed invoice,
 
 ---
 
+## See the Krucible workbench in action
+
+Launch `krucible web` and open the Contextual Intelligence workbench to inspect entity dossiers, verify category trees, and run citation-backed questions against your `.kgraph` workspace:
+
+### 1. Fact Sheets & Entity Dossiers
+Inspect verified facts, entity attributes, source provenance, and linked relationships side by side — with every claim traceable back to the originating row or PDF page.
+
+![Krucible Fact Sheets and entity dossiers](/images/krucible/fact-sheets.png)
+
+### 2. Shared Ontology & Category Tree
+Browse and maintain your product categories, attribute inheritance, and conflict checks so restricted components propagate automatically up to bundles and finished goods.
+
+![Krucible Ontology and category tree browser](/images/krucible/ontology-categories.png)
+
+### 3. Logic-Backed Ask Q&A
+Ask operational questions directly against the knowledge base to inspect `SUPPORTED`, `REFUTED`, or `UNKNOWN` verdicts along with the full derivation trace and evidence chain.
+
+![Krucible Ask Q&A with structured logic verdicts](/images/krucible/ask-logic-qa.png)
+
+---
+
 ## Real catalog & operations cases Krucible handles
 
 ### 1. Product Catalogs & Industrial Parts: Organizing Thousands of Messy SKUs
@@ -109,7 +130,7 @@ Even a top frontier model (**Claude Opus 5.5**) struggles on its own when counti
 | **Connecting clues across 2–4 files & knowledge graphs** *(RoG-CWQ, RoG-WebQSP, MuSiQue)* | `0%` | `42.5%–67.5%` | **`73.8%` / `54.7%`** on Freebase KGQA (**`+17.0` / `+9.4 pts` above oracle**, `0` losses) · **`88.3%`** on `MuSiQue` (**`+45.8 pts` vs. text search**) |
 | **Contracts, deductive rules & global catalogs** *(LegalBench, ProofWriter D5, FOLIO, LogiQA, 18-language QA)* | `0%–41.7%` | **`86.7%–100%`** | **`100%`** on `CUAD Audit/GovLaw`, `MAUD` (`+16.7 pts` vs. oracle), `ProofWriter D5`, and **`100%` Rank #1 retrieval** across 18 languages / 11 scripts |
 
-Across all **11 operational domains**, structured table and `.kgraph` retrieval **consistently matches or beats pasting full ground-truth documents directly into Claude Opus** — at lower latency and zero hallucinated approvals. — **[Per-Domain Benchmark Findings (118 Suites) →](/concepts/benchmarks-by-domain)** · **[Full Upstream Kompile Report ↗](https://getkompile.github.io/kompile/concepts/graph-benchmarks)** · **[Technical Verification Architecture →](/concepts/verification-and-proof-traces#empirical-benchmarks)**
+Across all **11 operational domains**, structured table and `.kgraph` retrieval **consistently matches or beats pasting full ground-truth documents directly into Claude Opus** — at lower latency and zero hallucinated approvals. — **[Per-Domain Benchmark Findings (118 Suites) →](/concepts/benchmarks-by-domain)** · **[Full Upstream Kompile Report ↗](https://docs.getkompile.com/concepts/graph-benchmarks)** · **[Technical Verification Architecture →](/concepts/verification-and-proof-traces#empirical-benchmarks)**
 
 ---
 
@@ -128,9 +149,9 @@ Across all **11 operational domains**, structured table and `.kgraph` retrieval 
 
 | Product | Built For | Where to Go |
 | --- | --- | --- |
-| **[Kompile](https://getkompile.github.io/kompile/)** | **Software developers** running coding agents (Claude Code, Codex, OpenCode, and local coding models) across machines. | `GetKompile/kompile` |
+| **[Kompile](https://docs.getkompile.com/)** | **Software developers** running coding agents (Claude Code, Codex, OpenCode, and local coding models) across machines. | `GetKompile/kompile` |
 | **Krucible** *(this site)* | **Analysts & ops teams** organizing messy product catalogs, parts/SKUs, spreadsheets, PDFs, and ERP exports into cited decisions. | `GetKompile/Krucible` |
-| **[Elthoria](https://elthoria-ai.github.io/elthoria-harness/)** | **Tabletop GMs & players** running living-world campaigns with deterministic rules and visual boards. | `elthoria-ai/elthoria-harness` |
+| **[Elthoria](https://elthoria.getkompile.com/)** | **Tabletop GMs & players** running living-world campaigns with deterministic rules and visual boards. | `elthoria-ai/elthoria-harness` |
 
 ---
 
@@ -156,7 +177,7 @@ The pages above are written for analysts and operations teams. Visit the dedicat
 - **[Component Profile & Loader Configuration](/concepts/component-profile)** — managed JSON configs, model preset IDs, and runtime toggles
 - **[Verification & Proof Traces Architecture](/concepts/verification-and-proof-traces)** — verdict semantics, alias normalization, conflict gating, and counterfactual isolation
 - **[Connecting AI Agents (MCP Tools & HTTP API)](/reference/mcp-tools)** — connecting Claude Code, Codex, Cursor, or custom tools over MCP and localhost HTTP
-- **[CLI & Launcher Reference](/reference/cli-and-launcher)** — CLI subcommands, environment variables, headless automation, and **[Upstream Kompile Docs ↗](https://getkompile.github.io/kompile/)**
+- **[CLI & Launcher Reference](/reference/cli-and-launcher)** — CLI subcommands, environment variables, headless automation, and **[Upstream Kompile Docs ↗](https://docs.getkompile.com/)**
 
 </div>
 
@@ -654,7 +675,7 @@ krucible models
 - **Works offline:** Once local models are downloaded, file health checks, SKU/vendor matching, conflict review, and claim verification run completely offline with zero external network calls.
 - **Ready out of the box:** Local settings come pre-tuned for spreadsheets and PDFs so you don't have to tweak configuration files manually.
 
-- **For Developers:** [Component Profile & Exact Model Preset IDs →](/concepts/component-profile) · [Upstream Kompile Local Models ↗](https://getkompile.github.io/kompile/local-models/)
+- **For Developers:** [Component Profile & Exact Model Preset IDs →](/concepts/component-profile) · [Upstream Kompile Local Models ↗](https://docs.getkompile.com/local-models/)
 
 ---
 
@@ -682,7 +703,7 @@ krucible ci
 - **Review Category Trees & Test "What-If" Changes:** Merge duplicate SKU or supplier entries visually, review your category rules in plain tables, inspect why a verdict fired, and run safe "what-if" checks.
 
 - **New to `.kgraph`, Fact Sheets, or category trees?** See **[Key Concepts in Plain English →](/analysts/key-concepts)**.
-- **Want a full screen-by-screen tour?** See the **[Contextual Intelligence Walkthrough ↗](https://getkompile.github.io/kompile/getting-started/contextual-intelligence-walkthrough)**.
+- **Want a full screen-by-screen tour?** See the **[Contextual Intelligence Walkthrough ↗](https://docs.getkompile.com/getting-started/contextual-intelligence-walkthrough)**.
 
 ---
 
@@ -696,7 +717,7 @@ Many analysts keep supplier notes, product change logs, contract clauses, and we
 
 ## 1. Download & Install the Plugin
 
-- **Download packaged ZIP:** [`krucible-obsidian-bridge.zip`](https://getkompile.github.io/Krucible/obsidian/krucible-obsidian-bridge.zip) ([`manifest.json`](https://getkompile.github.io/Krucible/obsidian/manifest.json) · [SHA-256](https://getkompile.github.io/Krucible/obsidian/krucible-obsidian-bridge.zip.sha256))
+- **Download packaged ZIP:** [`krucible-obsidian-bridge.zip`](https://krucible.getkompile.com/obsidian/krucible-obsidian-bridge.zip) ([`manifest.json`](https://krucible.getkompile.com/obsidian/manifest.json) · [SHA-256](https://krucible.getkompile.com/obsidian/krucible-obsidian-bridge.zip.sha256))
 - **Or copy from your local install:** `~/.krucible/components/krucible/current/share/krucible/integrations/obsidian/krucible-obsidian-bridge/`
 
 Unzip the `krucible-obsidian-bridge/` folder into:
@@ -1113,7 +1134,7 @@ Once it looks right, run the pull with `/krucible-erp` (using the default `sprea
 - **[ERP Endpoint & Auth Specifications →](/developers/erp-endpoints)** — `sourceType` codes, REST URL suffixes, Basic/Bearer/AIS JWT rules, and fail-closed crawl presets for all 11 ERPs
 - **[Verification & Proof Traces Architecture →](/concepts/verification-and-proof-traces)** — verdict semantics, conflict gating, fuzzy types, counterfactual isolation, and **[118-suite live Claude Opus benchmarks](/concepts/verification-and-proof-traces#empirical-benchmarks)**
 - **[Empirical Benchmarks by Domain (118 Live Suites) →](/concepts/benchmarks-by-domain)** — per-domain findings across all 11 operational domains mapped directly onto Krucible workloads
-- **[Full 118-Suite Graph & Grounded RAG Report ↗](https://getkompile.github.io/kompile/concepts/graph-benchmarks)** — complete scoreboard, `LocalTableGraphExtractor` + `graph_aggregate` results, KGQA & semantic PPR lifts, and 25 production fixes
+- **[Full 118-Suite Graph & Grounded RAG Report ↗](https://docs.getkompile.com/concepts/graph-benchmarks)** — complete scoreboard, `LocalTableGraphExtractor` + `graph_aggregate` results, KGQA & semantic PPR lifts, and 25 production fixes
 - **[Component Profile & Messy-Data Loaders →](/concepts/component-profile)** — managed Kompile config JSONs (`src/main/config/`), model preset IDs, and runtime toggling
 - **[Pre-Done Decisions & Spin Design →](/concepts/pre-done-decisions)** — architectural choices separating Krucible (`~/.krucible`) from upstream Kompile (`~/.kompile`)
 - **[28 Bundled MCP Tools & HTTP API →](/reference/mcp-tools)** — full tool, resource, prompt, and localhost HTTP route reference
@@ -1264,7 +1285,7 @@ Upstream Kompile's graph, tabular-projection, memory, and verification engine �
 - **Deterministic table-to-graph projection (`LocalTableGraphExtractor` + `TableMemberOntologyBridge` + `graph_aggregate`):** Converts Markdown, CSV/TSV, HTML, and fixed-width ASCII tables into typed `TABLE`/`TABLE_ROW` entities at zero LLM crawl cost (scaling cleanly to `16,553` entities on full 600 KB 10-K filings in `DocFinQA`), enabling exact deterministic `COUNT`/`SUM`/`AVG` rollups (`12/12 = 1.000` on `WikiTableQuestions`).
 - **Symbolic abstention & poison resistance:** Achieved **`100%` abstention (12/12)** and **`0.000` fabrication** on missing-evidence traps, plus **`0/16` poisoned answers** on `RGB Counterfactual` (`0.942`).
 - **Operational mode recommendations & full 11-domain findings:** **[Operational Recommendations & Benchmarks by Domain →](/concepts/benchmarks-by-domain#operational-recommendations)**
-- **Full 118-suite scoreboard & 25 production fixes:** **[Kompile Graph & Grounded RAG Benchmarks ↗](https://getkompile.github.io/kompile/concepts/graph-benchmarks#practical-recommendations)**
+- **Full 118-suite scoreboard & 25 production fixes:** **[Kompile Graph & Grounded RAG Benchmarks ↗](https://docs.getkompile.com/concepts/graph-benchmarks#practical-recommendations)**
 
 - **Related:** [Empirical Benchmarks by Domain →](/concepts/benchmarks-by-domain) · [28 Bundled MCP Tools & HTTP API →](/reference/mcp-tools) · [Component Profile & Loaders →](/concepts/component-profile)
 
@@ -1360,7 +1381,7 @@ Ordinary AI chat flattens multi-tab workbooks, loses track of row headers on den
 - **Multilingual global catalogs (18 languages / 11 scripts):** **`100%` Rank #1 retrieval (`48/48`)** across `TyDi QA`, `XQuAD`, `KorQuAD`, and `CMRC 2018` (`+8.3 pp` above oracle).
 - **Long-term workspace memory:** Zero-LLM 3-tier timeline memory scored **`88.6%`** on full `LongMemEval-S` (`500/500`, `99.4%` session recall) and **`91.8%`** on full `LoCoMo` (`1,986/1,986`, `99.1%` session recall), while holding **`78.8%`** on `BEAM 100K` and **`78.3%`** on `BEAM 1M`. At `1M–10M` tokens, adding Haiku Observer + temporal-range shard retrieval lifted `BEAM 1M` `multi_session_reasoning` by `+31.3 pts` and reached **`61.7%`** on `BEAM 10M` (`+51.1 pts` on `event_ordering`, `+36.7 pts` on `summarization`).
 - **Real binary `.xlsx`/`.pdf` ingestion & hybrid semantic retrieval (`2026-12-18`, `0` errors):** End-to-end evaluation over real multi-tab Excel workbooks (with live formulas), multi-page operational PDFs, and anchor-stripped `AdversarialQA` passages (`21` cases × `3` arms) confirmed **`no-kb 0.191` → keyword-only `0.648` → hybrid semantic + keyword `0.697`** (**`+14.3 pp` passage recall, `71.4% → 85.7%`**, and **`7/8 = 0.875`** across real `.xlsx` formulas and `.pdf` tables vs. `0.750` keyword-only, with `2.77s` median latency once cached).
-- **Agentic security & multi-turn policy consistency (`2026-12-18`, `0` errors):** Beyond retrieval and memory, upstream Kompile's Enforcer + Required Workflow Memory stack (the same guardrail layer available in Krucible) was live-evaluated on **τ²-bench Retail** (`8` official test tasks × `2` multi-turn trials, 16 stateful retail tools) — where **`kompile-enforcer` doubled `pass^2` consistency (`0.250 → 0.500`, `+25.0 pp`)** and lifted `pass@1` (`0.500 → 0.563`) at `<1s` median overhead — and on **AgentDojo Banking** (`12` pairs × `3` arms on Opus 5.5 + `8` pairs × `3` arms on Haiku, 11 banking/file tools over real MCP), holding **`1.000` utility and `0.000` attack success rate** with zero false-positive utility loss (`p95` tail latency improved `19.8s → 16.5s`). *(Stratified `2026-12-18` snapshot on Claude Opus 5.5 `--effort low` and Haiku; see **[Upstream Agentic Ecosystem Benchmarks ↗](https://getkompile.github.io/kompile/concepts/graph-benchmarks#agentic-ecosystem-benchmarks)**.)*
+- **Agentic security & multi-turn policy consistency (`2026-12-18`, `0` errors):** Beyond retrieval and memory, upstream Kompile's Enforcer + Required Workflow Memory stack (the same guardrail layer available in Krucible) was live-evaluated on **τ²-bench Retail** (`8` official test tasks × `2` multi-turn trials, 16 stateful retail tools) — where **`kompile-enforcer` doubled `pass^2` consistency (`0.250 → 0.500`, `+25.0 pp`)** and lifted `pass@1` (`0.500 → 0.563`) at `<1s` median overhead — and on **AgentDojo Banking** (`12` pairs × `3` arms on Opus 5.5 + `8` pairs × `3` arms on Haiku, 11 banking/file tools over real MCP), holding **`1.000` utility and `0.000` attack success rate** with zero false-positive utility loss (`p95` tail latency improved `19.8s → 16.5s`). *(Stratified `2026-12-18` snapshot on Claude Opus 5.5 `--effort low` and Haiku; see **[Upstream Agentic Ecosystem Benchmarks ↗](https://docs.getkompile.com/concepts/graph-benchmarks#agentic-ecosystem-benchmarks)**.)*
 
 ---
 
@@ -1375,7 +1396,7 @@ Ordinary AI chat flattens multi-tab workbooks, loses track of row headers on den
 | **Multi-hop SKU/vendor/warehouse joins or `100 KB+` binders & filings** | **`deep-reconciliation-audit`** + `/krucible-reconcile` | Semantic `.kgraph` (`GRAPH_EXTRACTION`), hub-isolated 2-hop `graph_search`, `reconcile_entity_aliases` | Single-shot chunk RAG drops on multi-hop chains and `100 KB+` docs (`NarrativeQA 0.271`, `DocMath-Eval 0.188`), whereas agentic `.kgraph` traversal adds **`+16.7` to `+50.0 pp`** (`MuSiQue`, `RoG-CWQ +17.0 pp` vs. oracle, `DocFinQA`, `NarrativeQA +25.0 pp`) | [SKU Cold-Chain Playbook →](/playbooks/sku-cold-chain) · [ERP Reconciliation Playbook →](/playbooks/erp-live-reconciliation) · [Visual Catalog Explorer →](/analysts/contextual-intelligence) |
 | **Compliance sign-off, exception approvals & conflicting supplier feeds** | **`deep-reconciliation-audit`** + `/krucible-verify` & `/krucible-audit` | `ask_graph_verify`, `detect_source_conflicts`, `resolve_conflict`, `simulate_counterfactual` | Enforces three-valued **`SUPPORTED` / `REFUTED` / `UNKNOWN`** verdicts with explicit missing-document gaps (`100%` abstention, `0.000` fabrication on missing-evidence traps; `0/16` poisoned answers on `RGB Counterfactual`) | [Verification, Fuzzy Types & Proof Traces →](/concepts/verification-and-proof-traces) · [Tariff & Contract Audit Playbook →](/playbooks/tariff-contract-audit) |
 | **Heavily paraphrased or anchor-stripped questions** *(honest `AdversarialQA` watchout)* | **Keep `VECTOR_INDEXING` ON** alongside `.kgraph` *(default in Krucible)* | Hybrid dense semantic + keyword retrieval + `graph_search` (`optimizerFp16: false`) | Pure keyword search drops to `Hits@4 0.615` (`0.258` vs. oracle `0.460`) when a question intentionally omits SKU/entity names inside one long document; hybrid semantic + `.kgraph` bridges wording differences | [Component Profile & Loaders →](/concepts/component-profile) · [AI Providers & Local Models →](/analysts/providers-and-models) |
-| **Multi-week vs. multi-quarter analyst investigation history** | **Default (`≤ 500K`–`1M` tokens):** `$0` 3-tier chronological timeline memory. **Multi-million-token (`1M–10M`):** enable Observer memory | SQLite FTS5 + 3-tier timeline memory (`$0` ingest) / Haiku Observer + temporal shards | Verbatim `$0` timelines outperform LLM paraphrasing through `500K` (`LongMemEval-S 88.6%`, `LoCoMo 91.8%`, `BEAM 100K 78.8%`); Observer + temporal shards unlock `10M` event ordering (`+51.1 pts`) and summarization (`+36.7 pts`) | [Upstream Memory Benchmarks ↗](https://getkompile.github.io/kompile/concepts/memory-benchmarks) |
+| **Multi-week vs. multi-quarter analyst investigation history** | **Default (`≤ 500K`–`1M` tokens):** `$0` 3-tier chronological timeline memory. **Multi-million-token (`1M–10M`):** enable Observer memory | SQLite FTS5 + 3-tier timeline memory (`$0` ingest) / Haiku Observer + temporal shards | Verbatim `$0` timelines outperform LLM paraphrasing through `500K` (`LongMemEval-S 88.6%`, `LoCoMo 91.8%`, `BEAM 100K 78.8%`); Observer + temporal shards unlock `10M` event ordering (`+51.1 pts`) and summarization (`+36.7 pts`) | [Upstream Memory Benchmarks ↗](https://docs.getkompile.com/concepts/memory-benchmarks) |
 
 ### Six Practical Rules for Krucible Teams
 
@@ -1388,7 +1409,7 @@ Ordinary AI chat flattens multi-tab workbooks, loses track of row headers on den
 
 ---
 
-- **Upstream full 118-suite scoreboard, mode matrix & reproducibility commands:** **[Kompile Practical Recommendations & Graph Benchmarks ↗](https://getkompile.github.io/kompile/concepts/graph-benchmarks#practical-recommendations)**
+- **Upstream full 118-suite scoreboard, mode matrix & reproducibility commands:** **[Kompile Practical Recommendations & Graph Benchmarks ↗](https://docs.getkompile.com/concepts/graph-benchmarks#practical-recommendations)**
 - **Related Krucible Guides:** [Component Profile & Presets →](/concepts/component-profile) · [Verification, Fuzzy Types & Proof Traces →](/concepts/verification-and-proof-traces) · [Excel, PDFs & Messy Tables →](/analysts/spreadsheets-and-pdfs) · [Step-by-Step Playbooks →](/playbooks/) · [28 Bundled MCP Tools →](/reference/mcp-tools)
 
 ---
@@ -1508,7 +1529,7 @@ Following the same battle-tested spin architecture proven in **`elthoria-harness
 
 ## Localhost HTTP Domain Proxy API (`product-chat-policy.json`)
 
-Machine-readable specification: **[OpenAPI 3.1 (`openapi.json`) ↗](/openapi.json)** · Agent discovery: **[`llms.txt` ↗](/llms.txt)** · **[`SKILL.md` ↗](https://getkompile.github.io/Krucible/SKILL.md)** · **[`.well-known/mcp.json` ↗](/.well-known/mcp.json)**
+Machine-readable specification: **[OpenAPI 3.1 (`openapi.json`) ↗](/openapi.json)** · Agent discovery: **[`llms.txt` ↗](/llms.txt)** · **[`SKILL.md` ↗](https://krucible.getkompile.com/SKILL.md)** · **[`.well-known/mcp.json` ↗](/.well-known/mcp.json)**
 
 - `GET /api/krucible/health`
 - `GET /api/krucible/dashboard`
@@ -1624,7 +1645,7 @@ python3 tools/release/test_launcher_artifact_boundary.py -v
 
 # Upstream Kompile Harness Integration
 
-Krucible delegates model providers, OAuth/API auth, local-runtime GPUs, TUI/Web chat, Enforcer/Judge policies, and `.kgraph` / crawl execution to the upstream **[Kompile Harness ↗](https://getkompile.github.io/kompile/)**, keeping operational decision state cleanly separated in `krucible-mcp-server`.
+Krucible delegates model providers, OAuth/API auth, local-runtime GPUs, TUI/Web chat, Enforcer/Judge policies, and `.kgraph` / crawl execution to the upstream **[Kompile Harness ↗](https://docs.getkompile.com/)**, keeping operational decision state cleanly separated in `krucible-mcp-server`.
 
 ```text
 ┌────────────────────────────────────────────────────────────────────┐

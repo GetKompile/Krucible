@@ -1,18 +1,23 @@
-# Visual Workspace: Contextual Intelligence (`:8083`)
+# Visual Catalog Explorer (Contextual Intelligence)
 
-When you want to visually explore how vendors, SKUs, warehouses, invoices, and contracts connect — or manage file uploads and live connectors in a dedicated browser UI — launch **Contextual Intelligence (`:8083`)** directly against your Krucible workspace:
+Sometimes you want to **see** how thousands of SKUs, parts, suppliers, warehouses, invoices, and contracts connect instead of reading rows in a spreadsheet.
+
+Krucible includes a dedicated browser workspace — called **Contextual Intelligence** — that opens your saved catalog (`.kgraph`) visually:
 
 ```bash
 krucible ci
 ```
 
-*(First time opening the visual workspace? Install the optional add-on once with `kompile install local-runtime` and `kompile install contextual-intelligence`.)*
+*(First time opening the visual explorer? Install the optional visual add-on once with `kompile install local-runtime` and `kompile install contextual-intelligence`.)*
 
-## What You Can Do Visually in Contextual Intelligence
+---
 
-- **Manage Sources & Live Connectors (`/#/fact-sheets`):** Upload spreadsheets, PDFs, and scanned documents, paste ad-hoc notes, or connect Slack, Google Drive, Email, Jira, Confluence, and 11 ERPs with one-click connection tests.
-- **Filter Discrepancies & Risk Categories (`/#/kgraph`):** Switch between Visual, Ontology, Logic, and Artifacts views, filter specifically for **Conflicted** or **Borderline / Multi-Type** records, and open saved `.kgraph` snapshots across investigations.
-- **Trace Connections & Ask Grounded Questions (`/#/explore` & `/#/ask`):** Click from any order, bundle, or vendor straight through linked documents to the exact source excerpt, and ask multi-file questions with supporting and contradicting evidence shown inline.
-- **Review Business Rules & Audit Scenarios (`/#/ontology`, `/#/reasoning`, `/#/audit`):** Merge duplicate entities visually, inspect which policy rules fired on a verdict, and test operational "what-if" checks in plain tables.
+## What You Can Do Visually
 
-Want a full visual tour? See the **[Contextual Intelligence Walkthrough ↗](https://getkompile.github.io/kompile/getting-started/contextual-intelligence-walkthrough)**.
+- **Upload Files & Connect Team Tools (Fact Sheets):** Drop in spreadsheets, CSV catalogs, and scanned PDFs, paste ad-hoc notes, or connect Slack, Google Drive, Email, Jira, Confluence, and 11 ERPs with one-click connection tests.
+- **Filter Conflicts & Borderline Items:** Switch between visual map and table views, filter specifically for **Conflicted** rows or **Borderline / Multi-Category** SKUs, and open saved `.kgraph` snapshots across projects.
+- **Click Through Connections & Ask Questions:** Click from any bundle, part, or vendor straight through linked documents to the exact source row or PDF excerpt, and ask multi-file questions with supporting and contradicting evidence shown side by side.
+- **Review Category Trees & Test "What-If" Changes:** Merge duplicate SKU or supplier entries visually, review your category rules in plain tables, inspect why a verdict fired, and run safe "what-if" checks.
+
+- **New to `.kgraph`, Fact Sheets, or category trees?** See **[Key Concepts in Plain English →](/analysts/key-concepts)**.
+- **Want a full screen-by-screen tour?** See the **[Contextual Intelligence Walkthrough ↗](https://docs.getkompile.com/getting-started/contextual-intelligence-walkthrough)**.
